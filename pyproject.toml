@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lgd-passport"
-version = "2.0.0"
+version = "2.0.1"
 description = "Offline verifier and negative-control vector set for agent passports, delegation chains and signed requests"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -22,11 +22,11 @@ urls = { Homepage = "https://github.com/zhaoxinghua09-cell/lgd-passport" }
 
 [project.scripts]
 lgd-passport = "lgd_passport:main"
+lgd-zc = "lgd_zc.__main__:main"
 
 [tool.setuptools]
-package-dir = { "" = "src" }
-packages = ["lgd_passport"]
+package-dir = { "" = "src", "lgd_zc" = "zc" }
+packages = ["lgd_passport", "lgd_zc"]
 
-
-
-
+[tool.setuptools.package-data]
+lgd_zc = ["*.md", "*.pem", "*.crt", "conformance/*.json", "conformance/*.md", "conformance_js/*.mjs", "spec/*.md", "v2_candidates/*.py", "v2_candidates/*.mjs", "v2_candidates/*.md"]

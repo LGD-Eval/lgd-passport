@@ -11,10 +11,13 @@ pip install lgd-passport        # on PyPI since 2026-11-27
 lgd-passport selftest           # 30 checks; exit 1 if anything that must fail does not fail
 lgd-passport demo               # one positive chain: issue → delegate → verify per request
 lgd-passport selftest --json    # machine-readable
+lgd-zc                          # 106 conformance cases, Python side + Node side, then VERDICT
 # no PyPI? same wheel without the index:
-# pip install https://github.com/zhaoxinghua09-cell/lgd-passport/releases/download/v1.2.2/lgd_passport-1.2.2-py3-none-any.whl
+# pip install https://github.com/zhaoxinghua09-cell/lgd-passport/releases/download/v2.0.1/lgd_passport-2.0.1-py3-none-any.whl
 # or from this repo: pip install -e .
 ```
+
+`lgd-zc` (also `python -m lgd_zc`) ships the conformance suite inside the wheel — the 106 cases, the specs and the eight `.mjs` cross-check scripts — so the two-implementation agreement can be reproduced without cloning the repo. It needs `node ≥ 18` on PATH, or pass `--node <path>`.
 
 Node side (no dependencies, Node ≥ 18):
 

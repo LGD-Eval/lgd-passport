@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.1 — 2026-11-27
+
+`zc/` 以模块名 `lgd_zc` 进入 wheel，`pip install lgd-passport` 从这一版起不再只拿到 1.2.2 那套校验器。至此 `2.0.x` 的版本号与能力才真正一致。
+
+- 新增 `python -m lgd_zc` 与 `lgd-zc` 两个等价入口，一条命令跑 Python 侧与 Node 侧全量并判一致性；最后一行仍是 `VERDICT MATCH/MISMATCH/INCOMPLETE`。
+- wheel 内含 106 条验收用例与 8 个 `.mjs` 交叉校验脚本（`conformance/`、`conformance_js/`、`spec/`、`v2_candidates/`），安装后无需仓库即可自跑。
+- 干净虚拟环境实测：`python -m lgd_zc` → `PY 106/106 | JS 106/106`、`VERDICT MATCH`、exit 0；`lgd_passport selftest` 30/30；`didwba_check.py --selftest` PASS（20/20 解析、20/20 绑定、1/1 篡改、20/20 陷阱，derive 记 BY-DESIGN）。
+- 目录未改名：仓库里仍叫 `zc/`，只在打包时映射为 `lgd_zc`，避免占用顶级模块名。
+
 ## 2.0.0 — 2026-11-27
 
 版本号在 `pyproject.toml` 与 `js/package.json` 两处统一到 `2.0.0`，与仓库 tag `v2.0.0` 对齐；**PyPI 尚未发布 2.0.0**，`pip install lgd-passport` 目前仍装到 1.2.2。本条只理顺版本账，不代表已发版。
@@ -28,5 +37,6 @@ First public release. Everything below was previously run only on the author's m
 ## Unreleased
 
 - Nothing yet.
+
 
 
