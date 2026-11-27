@@ -52,9 +52,13 @@ function gate(c) {
   if (r3.verdict === "invalid") return { verdict: "DENY", layer: "L3", code: r3.reasons[0], also: [] };
   if (r3.verdict === "indeterminate") return { verdict: "INDETERMINATE", layer: "L3", code: r3.reasons[0], also: [] };
 
-  // L4 收窄：policy ≤ 根授权
+  // L4 收窄：两道闸——策略 ≤ 根授权，且策略 ≤ 该跳被授予的 authority
   const r4 = narrow(c.root_authority, c.policy);
   if (r4.verdict === "REJECT") return { verdict: "DENY", layer: "L4", code: r4.reasons[0], also: r4.reasons.slice(1) };
+  const leafAuth = c.chain[c.chain.length - 1].rec.authority || {};
+  const r4b = narrow(leafAuth, c.policy);
+  if (r4b.verdict === "REJECT")
+    return { verdict: "DENY", layer: "L4", code: "POLICY_WIDENS_DELEGATED: 策略比该跳被授予的更宽 —— " + r4b.reasons[0], also: r4b.reasons.slice(1) };
 
   // L5 派发
   const r5 = predispatch(c.policy, c.call, c.state);
