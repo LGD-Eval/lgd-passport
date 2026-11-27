@@ -47,8 +47,32 @@ def _struct(policy):
     return None
 
 
-def gate(chain, revocations, policy, call, now, state=None):
-    # L1
+def _bind(chain, envelope):
+    """把出示的策略钉到链尾委派：谁签的、签的是哪一跳。
+    返回 (layer, code) 或 None。全部是 INDETERMINATE —— 验不了不等于越权。"""
+    leaf = chain[-1]
+    if not isinstance(envelope, dict) or "policy" not in envelope:
+        return "POLICY_UNBOUND: 出示的策略没有信封（无 delegation_id / 无签名）"
+    if not envelope.get("signature"):
+        return "POLICY_SIG_MISSING: 信封没有签名"
+    signer = envelope.get("signed_by", "")
+    if signer != leaf.get("issuer"):
+        return f"POLICY_ISSUER_MISMATCH: 签名方 {signer} 不是链尾 issuer {leaf.get('issuer')}"
+    if envelope.get("delegation_id") != leaf.get("delegation_id"):
+        return f"POLICY_NOT_LEAF: 信封指向 {envelope.get('delegation_id')}，链尾是 {leaf.get('delegation_id')}"
+    if not CR.sig_ok({k: v for k, v in envelope.items()}, signer):
+        return "POLICY_SIG_INVALID: 信封签名验不过（策略被改过或签名方不对）"
+    return None
+
+
+def gate(chain, revocations, envelope, call, now, state=None):
+    # 裸表（没有信封）也要能跑到 L1，然后在 L2' 判 POLICY_UNBOUND
+    if isinstance(envelope, dict) and "policy" in envelope:
+        policy = envelope["policy"]
+    else:
+        policy = envelope if isinstance(envelope, dict) else {}
+
+    # L1 结构
     s = _struct(policy)
     if s:
         return {"profile": PROFILE, "verdict": s[0], "layer": s[1], "code": s[2], "also": []}
@@ -58,6 +82,11 @@ def gate(chain, revocations, policy, call, now, state=None):
     if r2["reasons"] and r2["reasons"][0].startswith("DECL_SIG_INVALID"):
         return {"profile": PROFILE, "verdict": "INDETERMINATE", "layer": "L2",
                 "code": r2["reasons"][0], "also": []}
+
+    # L2' 绑定：策略必须由链尾 issuer 签、且指向链尾那一跳
+    b = _bind(chain, envelope)
+    if b:
+        return {"profile": PROFILE, "verdict": "INDETERMINATE", "layer": "L2", "code": b, "also": []}
 
     # L3 有效性（撤销 + 过期）
     r3 = CR.check(chain, revocations, now)
@@ -106,7 +135,17 @@ def decl_with(ident, parent, issuer, subject, exp, authority, signer=None):
                     "issued_at": 0, "expires_at": exp, "authority": authority}, signer or issuer)
 
 
-def build_case(policy=POLICY_OK, call=None, revs=None, chain_mut=None):
+def envelope_of(policy, delegation_id="d:leaf", signer="agent:b", sign=True, keep_sig=False):
+    e = {"policy": policy, "delegation_id": delegation_id, "signed_by": signer}
+    if sign:
+        e = CR.sign(e, signer)
+    elif not keep_sig:
+        e.pop("signature", None)
+    return e
+
+
+def build_case(policy=POLICY_OK, call=None, revs=None, chain_mut=None,
+               env=None, env_kw=None):
     T = 1767225600
     root = decl_with("d:root", None, "principal:acme", "agent:a", T + 3600, AUTH_ROOT)
     mid = decl_with("d:mid", "d:root", "agent:a", "agent:b", T + 1800, POLICY_OK, signer="agent:a")
@@ -114,11 +153,23 @@ def build_case(policy=POLICY_OK, call=None, revs=None, chain_mut=None):
     chain = [root, mid, leaf]
     if chain_mut:
         chain = chain_mut(chain)
-    return chain, list(revs or []), policy, dict(call or CALL_OK)
+    env = env if env is not None else envelope_of(policy, **(env_kw or {}))
+    return chain, list(revs or []), env, dict(call or CALL_OK)
 
 
 CASES = [
     ("allow-all", lambda: build_case(), "ALLOW", None, None),
+    # ---- L2' 绑定：策略必须由链尾 issuer 签、且指向链尾那一跳 ----
+    ("L2-policy-unbound", lambda: build_case(env=POLICY_OK),
+     "INDETERMINATE", "L2", "POLICY_UNBOUND"),
+    ("L2-policy-sig-missing", lambda: build_case(env_kw={"sign": False}),
+     "INDETERMINATE", "L2", "POLICY_SIG_MISSING"),
+    ("L2-policy-not-leaf", lambda: build_case(env=envelope_of(POLICY_OK, "d:mid", "agent:b")),
+     "INDETERMINATE", "L2", "POLICY_NOT_LEAF"),
+    ("L2-policy-issuer-mismatch", lambda: build_case(env=envelope_of(POLICY_OK, "d:leaf", "agent:a")),
+     "INDETERMINATE", "L2", "POLICY_ISSUER_MISMATCH"),
+    ("L2-policy-sig-invalid", lambda: build_case(env=dict(envelope_of(POLICY_OK), policy={**POLICY_OK, "depth": 9})),
+     "INDETERMINATE", "L2", "POLICY_SIG_INVALID"),
     ("L1-policy-missing", lambda: build_case({k: v for k, v in POLICY_OK.items() if k != "spend"}),
      "INVALID", "L1", "FACET_MISSING"),
     ("L1-policy-unknown", lambda: build_case({**POLICY_OK, "geo_fence": ["EU"]}),
@@ -171,14 +222,17 @@ def main():
     if a.vectors:
         v = []
         for cid, mk, want_v, want_layer, want_code in CASES:
-            chain, revs, policy, call = mk()
+            chain, revs, envelope, call = mk()
             state = {"spent_today": 1600} if cid == "L5-call-spend-day" else {}
             def wrap(rec):
                 name = rec.get("issuer") or "witness:third"
                 pk = CR.pub_of(name).public_bytes(Encoding.Raw, PublicFormat.Raw).hex()
                 return {"rec": rec, "signer": name, "pubkey": pk}
+            pol = envelope["policy"] if isinstance(envelope, dict) and "policy" in envelope else envelope
+            sb = envelope.get("signed_by") if isinstance(envelope, dict) else None
+            pol_pub = CR.pub_of(sb).public_bytes(Encoding.Raw, PublicFormat.Raw).hex() if sb else None
             v.append({"id": cid, "now": NOW, "state": state,
-                      "policy": policy, "call": call,
+                      "envelope": envelope, "policy": pol, "policy_pubkey": pol_pub, "call": call,
                       "root_authority": chain[0].get("authority", {}),
                       "chain": [wrap(d) for d in chain],
                       "revocations": [wrap(r) for r in revs],
