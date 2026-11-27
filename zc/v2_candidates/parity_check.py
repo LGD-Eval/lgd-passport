@@ -17,7 +17,7 @@ import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "out")
-NODE = os.environ.get("ZC_NODE") or r"C:\Users\Administrator\AppData\Local\Doubao\User Data\sandbox_runtime\bases\fa694f517e5995233c80a9a8db5212c2\node\node.exe"
+NODE = os.environ.get("ZC_NODE") or "node"
 PY = sys.executable
 
 
