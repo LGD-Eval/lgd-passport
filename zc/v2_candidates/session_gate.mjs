@@ -8,12 +8,28 @@
 // 用法：node session_gate.mjs <vectors.json> [--json]
 
 import fs from "node:fs";
-import { checkCase } from "./cascade_revoke.mjs";
+import { checkCase, verify } from "./cascade_revoke.mjs";
 import { decide as narrow } from "./narrowing_check.mjs";
 import { decide as predispatch } from "./mcp_predispatch.mjs";
 
 const FACETS = ["scope", "spend", "depth", "time", "reputation", "values", "reversibility"];
 const PROFILE = "zc/session-gate-v0";
+
+// 绑定：策略必须由链尾 issuer 签、且指向链尾那一跳。验不了 → INDETERMINATE，不降格成 DENY。
+function bind(chain, c) {
+  const leaf = chain[chain.length - 1].rec;
+  const env = c.envelope;
+  if (!env || typeof env !== "object" || !("policy" in env))
+    return "POLICY_UNBOUND: 出示的策略没有信封（无 delegation_id / 无签名）";
+  if (!env.signature) return "POLICY_SIG_MISSING: 信封没有签名";
+  if ((env.signed_by || "") !== leaf.issuer)
+    return `POLICY_ISSUER_MISMATCH: 签名方 ${env.signed_by} 不是链尾 issuer ${leaf.issuer}`;
+  if (env.delegation_id !== leaf.delegation_id)
+    return `POLICY_NOT_LEAF: 信封指向 ${env.delegation_id}，链尾是 ${leaf.delegation_id}`;
+  if (!c.policy_pubkey || !verify(env, c.policy_pubkey))
+    return "POLICY_SIG_INVALID: 信封签名验不过（策略被改过或签名方不对）";
+  return null;
+}
 
 function gate(c) {
   // L1 结构
@@ -26,6 +42,10 @@ function gate(c) {
   const r2 = checkCase({ chain: c.chain, revocations: [], now: c.now });
   if (r2.reasons.length && r2.reasons[0].startsWith("DECL_SIG_INVALID"))
     return { verdict: "INDETERMINATE", layer: "L2", code: r2.reasons[0], also: [] };
+
+  // L2' 绑定
+  const b = bind(c.chain, c);
+  if (b) return { verdict: "INDETERMINATE", layer: "L2", code: b, also: [] };
 
   // L3 有效性（撤销 + 过期）
   const r3 = checkCase({ chain: c.chain, revocations: c.revocations, now: c.now });
