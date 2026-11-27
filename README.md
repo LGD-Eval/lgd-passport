@@ -19,6 +19,8 @@ lgd-zc                          # 106 conformance cases, Python side + Node side
 
 `lgd-zc` (also `python -m lgd_zc`) ships the conformance suite inside the wheel — the 106 cases, the specs and the eight `.mjs` cross-check scripts — so the two-implementation agreement can be reproduced without cloning the repo. It needs `node ≥ 18` on PATH, or pass `--node <path>`.
 
+`MATCH` is not a count comparison. It requires all three: same number of cases (106), the **same case-id sequence** on both sides, and the **same ok flag case by case**. Anything less prints `MISMATCH`. Add `--json receipt.json` to get a machine-readable receipt — per-case results, the divergence list, a sha256 for every case file plus a manifest root hash, and the Python/Node versions — so a third party can check that you ran the same cases and reached the same verdicts, one line at a time.
+
 Node side (no dependencies, Node ≥ 18):
 
 ```bash
