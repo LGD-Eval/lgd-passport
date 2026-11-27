@@ -50,6 +50,9 @@ function decide(parent, child) {
   return { verdict: reasons.length ? "REJECT" : "ACCEPT", reasons };
 }
 
+export { decide };
+
+function main() {
 const file = process.argv[2];
 if (!file) {
   console.error("用法: node narrowing_check.mjs <vectors.json> [--json]");
@@ -70,3 +73,7 @@ if (process.argv.includes("--json")) {
   console.log(`RESULT: ${passed}/${rows.length}  ${passed === rows.length ? "PASS" : "FAIL"}`);
 }
 process.exit(passed === rows.length ? 0 : 1);
+}
+
+import { pathToFileURL } from "node:url";
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
