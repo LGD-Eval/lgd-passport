@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0 — 2026-11-27
+
+版本号在 `pyproject.toml` 与 `js/package.json` 两处统一到 `2.0.0`，与仓库 tag `v2.0.0` 对齐；**PyPI 尚未发布 2.0.0**，`pip install lgd-passport` 目前仍装到 1.2.2。本条只理顺版本账，不代表已发版。
+
+- `zc/` 第二版候选：十族验收用例 106 条 / 65 条判据，Python 与 Node 两套互不共享代码；`python zc/run_all.py` 出 `PY 106/106 | JS 106/106`、`VERDICT MATCH`。
+- `zc/v2_candidates/` 新增 `didwba_map.py` / `didwba_check.py`：GB/Z 185.2 五段码 ↔ `did:wba` 离线绑定，20 例；`derive-code-from-did` 记 0/20（段 3/4 由注册方分配，推不出，属设计留空）。
+- 文档化陷阱：五段码文本上是 8 个点分部分（首段 `1.2.156.3088` 自带 4 个点），按 5 段切会错位；该用例 20/20 检出。
+
 ## 1.2.2 — 2026-11-27
 
 Now on PyPI (`pip install lgd-passport`). README install line corrected to the index name, with the release wheel kept as the no-index fallback. No verifier logic changed; the four readings below are the same run as 1.2.1.
