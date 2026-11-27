@@ -126,7 +126,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--vectors", help="把 11 例导出成互通向量，供 Node 侧独立判定")
     a = ap.parse_args()
+
+    if a.vectors:
+        v = [{"id": c[0], "parent": c[1], "child": c[2], "expect": c[3]} for c in CASES]
+        with open(a.vectors, "w", encoding="utf-8") as f:
+            json.dump({"profile": PROFILE, "cases": v}, f, ensure_ascii=False, indent=1)
+        print("VECTORS: %d -> %s" % (len(v), a.vectors))
+        return 0
 
     rows, ok = [], True
     for cid, parent, child, want_v, want_reason in CASES:
@@ -145,7 +153,7 @@ def main():
     for x in rows:
         print(("PASS " if x["ok"] else "FAIL ") + x["id"].ljust(20) + x["got"].ljust(12) + " ".join(x["reasons"]))
     print(f"RESULT: {sum(1 for x in rows if x['ok'])}/{len(rows)}  {'PASS' if ok else 'FAIL'}")
-    print("NOTE: 本件只有 Python 侧；Node 侧未做，**不算双实现**。")
+    print("NOTE: 本件为 Python 侧；Node 侧见 narrowing_check.mjs，逐例比对由 parity_check.py 出。")
     return 0 if ok else 1
 
 
