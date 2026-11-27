@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse, hashlib, json, sys
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
 ROOT_TYPE = "zc/cascade-v0"
 FACETS = ("scope", "spend", "depth", "time", "reputation", "values", "reversibility")
@@ -114,6 +115,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--vectors", help="导出全部用例（每条记录附裸公钥），供 Node 侧独立验签与判定")
     a = ap.parse_args()
 
     T = 1_800_000_000            # now
@@ -149,6 +151,20 @@ def main():
     dup = rev("d:root", "principal:acme", T - 10)
     cases.append(("revoke-twice-idempotent", chain, [dup, dup], T, "invalid", "REVOKED_CASCADE"))
 
+    if a.vectors:
+        def wrap(rec, signer=None):
+            name = signer or rec.get("issuer") or "witness:third"
+            pk = pub_of(name).public_bytes(Encoding.Raw, PublicFormat.Raw).hex()
+            return {"rec": rec, "pubkey": pk, "signer": name}
+        out = {"profile": ROOT_TYPE, "now": T, "cases": [
+            {"id": cid, "now": now, "expect": want_v, "want_code": want_code,
+             "chain": [wrap(d) for d in ch], "revocations": [wrap(r) for r in rv]}
+            for cid, ch, rv, now, want_v, want_code in cases]}
+        with open(a.vectors, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, indent=1)
+        print("VECTORS: %d -> %s" % (len(cases), a.vectors))
+        return 0
+
     rows, ok = [], True
     for cid, ch, rv, now, want_v, want_code in cases:
         r = check(ch, rv, now)
@@ -173,7 +189,7 @@ def main():
     for x in rows:
         print(("PASS " if x["ok"] else "FAIL ") + x["id"].ljust(24) + x["got"].ljust(14) + " ".join(x["reasons"]))
     print(f"RESULT: {sum(1 for x in rows if x['ok'])}/{len(rows)}  {'PASS' if ok else 'FAIL'}")
-    print("NOTE: Python 侧单实现；不含 Node 侧，不计入 106 例那套双实现。")
+    print("NOTE: 本件为 Python 侧；Node 侧见 cascade_revoke.mjs（自带验签），逐例比对由 parity_check.py 出。")
     return 0 if ok else 1
 
 
