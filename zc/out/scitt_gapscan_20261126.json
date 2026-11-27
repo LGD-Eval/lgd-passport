@@ -1,0 +1,522 @@
+[
+ {
+  "f": "draft-hillier-scitt-arp-06",
+  "composition": 141,
+  "redaction": 13,
+  "rejection": 0,
+  "testvec": 1,
+  "profile": 0,
+  "interop": 12,
+  "total": 167
+ },
+ {
+  "f": "draft-moore-scitt-ciris-ceg-04",
+  "composition": 58,
+  "redaction": 11,
+  "rejection": 0,
+  "testvec": 2,
+  "profile": 0,
+  "interop": 0,
+  "total": 71
+ },
+ {
+  "f": "draft-munoz-scitt-permit-profile-02",
+  "composition": 25,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 27,
+  "profile": 0,
+  "interop": 12,
+  "total": 64
+ },
+ {
+  "f": "draft-fassbender-scitt-time-anchor-08",
+  "composition": 47,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 14,
+  "profile": 0,
+  "interop": 1,
+  "total": 62
+ },
+ {
+  "f": "draft-nobuo-scitt-composite-evidence-verification-00",
+  "composition": 62,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 62
+ },
+ {
+  "f": "draft-jones-scitt-dual-receipt-02",
+  "composition": 47,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 7,
+  "profile": 0,
+  "interop": 0,
+  "total": 54
+ },
+ {
+  "f": "draft-wilder-scitt-physical-site-engage-receipt-06",
+  "composition": 14,
+  "redaction": 1,
+  "rejection": 0,
+  "testvec": 12,
+  "profile": 0,
+  "interop": 9,
+  "total": 36
+ },
+ {
+  "f": "draft-lemonnier-scitt-decision-provenance-03",
+  "composition": 26,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 2,
+  "profile": 0,
+  "interop": 4,
+  "total": 32
+ },
+ {
+  "f": "draft-nestorov-scitt-p10-underdetermination-03",
+  "composition": 18,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 2,
+  "interop": 10,
+  "total": 30
+ },
+ {
+  "f": "draft-emirdag-scitt-ai-agent-execution-01",
+  "composition": 1,
+  "redaction": 23,
+  "rejection": 0,
+  "testvec": 1,
+  "profile": 0,
+  "interop": 0,
+  "total": 25
+ },
+ {
+  "f": "draft-mih-sokolov-scitt-payload-binding-06",
+  "composition": 18,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 5,
+  "profile": 0,
+  "interop": 2,
+  "total": 25
+ },
+ {
+  "f": "draft-noa-scitt-ai-agent-receipt-01",
+  "composition": 0,
+  "redaction": 1,
+  "rejection": 0,
+  "testvec": 11,
+  "profile": 0,
+  "interop": 12,
+  "total": 24
+ },
+ {
+  "f": "draft-mih-scitt-agent-action-capsule-06",
+  "composition": 10,
+  "redaction": 2,
+  "rejection": 0,
+  "testvec": 7,
+  "profile": 0,
+  "interop": 3,
+  "total": 22
+ },
+ {
+  "f": "draft-templeman-scitt-measurement-capsule-01",
+  "composition": 10,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 5,
+  "profile": 0,
+  "interop": 0,
+  "total": 15
+ },
+ {
+  "f": "draft-moore-scitt-ciris-trace-context-00",
+  "composition": 1,
+  "redaction": 4,
+  "rejection": 0,
+  "testvec": 5,
+  "profile": 0,
+  "interop": 2,
+  "total": 12
+ },
+ {
+  "f": "draft-nobuo-scitt-hardware-iot-cloud-use-cases-00",
+  "composition": 12,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 12
+ },
+ {
+  "f": "draft-nikolaichuk-scitt-continuity-receipts-01",
+  "composition": 1,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 9,
+  "profile": 0,
+  "interop": 1,
+  "total": 11
+ },
+ {
+  "f": "draft-kamimura-scitt-vcp-07",
+  "composition": 0,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 2,
+  "profile": 4,
+  "interop": 4,
+  "total": 10
+ },
+ {
+  "f": "draft-jones-scitt-pain-point-resolutions-00",
+  "composition": 3,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 4,
+  "profile": 0,
+  "interop": 2,
+  "total": 9
+ },
+ {
+  "f": "draft-thaha-scitt-agent-execution-evidence-02",
+  "composition": 3,
+  "redaction": 1,
+  "rejection": 0,
+  "testvec": 4,
+  "profile": 0,
+  "interop": 1,
+  "total": 9
+ },
+ {
+  "f": "draft-dogru-scitt-disclosure-evidence-08",
+  "composition": 1,
+  "redaction": 3,
+  "rejection": 0,
+  "testvec": 1,
+  "profile": 0,
+  "interop": 3,
+  "total": 8
+ },
+ {
+  "f": "draft-le-scitt-derived-subjects-01",
+  "composition": 2,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 2,
+  "profile": 0,
+  "interop": 4,
+  "total": 8
+ },
+ {
+  "f": "draft-birkholz-scitt-architecture-02",
+  "composition": 2,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 5,
+  "total": 7
+ },
+ {
+  "f": "draft-ietf-scitt-architecture-22",
+  "composition": 2,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 5,
+  "total": 7
+ },
+ {
+  "f": "draft-moore-scitt-ciris-trace-00",
+  "composition": 5,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 2,
+  "profile": 0,
+  "interop": 0,
+  "total": 7
+ },
+ {
+  "f": "draft-ietf-scitt-scrapi-11",
+  "composition": 0,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 5,
+  "total": 5
+ },
+ {
+  "f": "draft-mih-scitt-checkpointed-local-log-02",
+  "composition": 1,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 4,
+  "profile": 0,
+  "interop": 0,
+  "total": 5
+ },
+ {
+  "f": "draft-nobuo-scitt-protected-object-binding-00",
+  "composition": 5,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 5
+ },
+ {
+  "f": "draft-ozturk-scitt-prml-profile-00",
+  "composition": 0,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 1,
+  "profile": 0,
+  "interop": 3,
+  "total": 4
+ },
+ {
+  "f": "draft-dawkins-scitt-ai-article50-00",
+  "composition": 1,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 2,
+  "total": 3
+ },
+ {
+  "f": "draft-durga-scitt-model-activation-binding-00",
+  "composition": 1,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 1,
+  "profile": 0,
+  "interop": 1,
+  "total": 3
+ },
+ {
+  "f": "draft-gruszka-scitt-statement-identification-05",
+  "composition": 0,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 3,
+  "total": 3
+ },
+ {
+  "f": "draft-jangra-scitt-digest-evidence-00",
+  "composition": 0,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 3,
+  "profile": 0,
+  "interop": 0,
+  "total": 3
+ },
+ {
+  "f": "draft-kamimura-scitt-refusal-events-04",
+  "composition": 0,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 3,
+  "total": 3
+ },
+ {
+  "f": "draft-bailey-scitt-agent-session-receipt-00",
+  "composition": 0,
+  "redaction": 2,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 2
+ },
+ {
+  "f": "draft-birkholz-scitt-receipts-03",
+  "composition": 2,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 2
+ },
+ {
+  "f": "draft-ietf-scitt-receipts-ccf-profile-06",
+  "composition": 2,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 2
+ },
+ {
+  "f": "draft-malhotra-scitt-oar-01",
+  "composition": 0,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 2,
+  "profile": 0,
+  "interop": 0,
+  "total": 2
+ },
+ {
+  "f": "draft-mih-scitt-agent-action-capsule-sel-disc-00",
+  "composition": 0,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 2,
+  "profile": 0,
+  "interop": 0,
+  "total": 2
+ },
+ {
+  "f": "draft-yetis-scitt-figure-receipts-00",
+  "composition": 2,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 2
+ },
+ {
+  "f": "draft-birkholz-scitt-software-use-cases-01",
+  "composition": 1,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 1
+ },
+ {
+  "f": "draft-ietf-scitt-software-use-cases-03",
+  "composition": 1,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 1
+ },
+ {
+  "f": "draft-rampalli-scitt-capsule-provenance-binding-00",
+  "composition": 1,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 1
+ },
+ {
+  "f": "draft-raskar-scitt-agent-provenance-00",
+  "composition": 0,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 1,
+  "total": 1
+ },
+ {
+  "f": "draft-zhao-scitt-state-comparison-binding-00",
+  "composition": 1,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 1
+ },
+ {
+  "f": "draft-hawkins-scitt-attested-agent-payment-02",
+  "composition": 0,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 0
+ },
+ {
+  "f": "draft-ietf-scitt-receipts-mmr-profile-00",
+  "composition": 0,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 0
+ },
+ {
+  "f": "draft-nobuo-scitt-use-cases-extension-00",
+  "composition": 0,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 0
+ },
+ {
+  "f": "draft-palanisamy-scitt-aac-otel-00",
+  "composition": 0,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 0
+ },
+ {
+  "f": "draft-palanisamy-scitt-aac-runtime-00",
+  "composition": 0,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 0
+ },
+ {
+  "f": "draft-somaratne-scitt-stc-stp-00",
+  "composition": 0,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 0
+ },
+ {
+  "f": "draft-templeman-scitt-framing-space-01",
+  "composition": 0,
+  "redaction": 0,
+  "rejection": 0,
+  "testvec": 0,
+  "profile": 0,
+  "interop": 0,
+  "total": 0
+ }
+]

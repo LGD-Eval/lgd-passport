@@ -1,0 +1,46 @@
+{
+ "verdict": "ACCEPT",
+ "codes": [],
+ "steps": [
+  {
+   "step": "X1 树头签名",
+   "ok": true,
+   "detail": "两棵树头签名可验"
+  },
+  {
+   "step": "X2 不可延展",
+   "ok": true,
+   "detail": "S < L"
+  },
+  {
+   "step": "X3 composite_id",
+   "ok": true,
+   "detail": {
+    "declared": "76c63cddf4ecaf63",
+    "computed": "76c63cddf4ecaf63"
+   }
+  },
+  {
+   "step": "X4 包含证明",
+   "ok": true,
+   "detail": "逐条可验"
+  },
+  {
+   "step": "X5 一致性",
+   "ok": true,
+   "detail": "只凭两树头+证明"
+  },
+  {
+   "step": "X6 结论一致 + 不越界",
+   "ok": true,
+   "detail": {
+    "computed": "Incomplete",
+    "declared": "Incomplete",
+    "overclaim": false
+   }
+  }
+ ],
+ "aggregate": "Incomplete",
+ "report_sha256": "7c92a0c57c5a271e0f511ee26c9e619b1175892e373600963d88a5e044ba40fa",
+ "limits": "只核这一份证据的内部自洽与其在两棵树头之间的位置；不核内容真假，也不证明树外无其他判定"
+}

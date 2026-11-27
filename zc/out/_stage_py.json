@@ -1,0 +1,642 @@
+{
+ "passed": 106,
+ "total": 106,
+ "rows": [
+  {
+   "id": "bind-ok",
+   "family": "binding",
+   "ok": true,
+   "detail": "aggregate=Passed reasons="
+  },
+  {
+   "id": "bind-object-mix",
+   "family": "binding",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=OBJECT_MIX"
+  },
+  {
+   "id": "bind-stale",
+   "family": "binding",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=STALE"
+  },
+  {
+   "id": "bind-issuer-unauthorized",
+   "family": "binding",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=ISSUER_UNAUTHORIZED"
+  },
+  {
+   "id": "bind-missing-type",
+   "family": "binding",
+   "ok": true,
+   "detail": "aggregate=Incomplete reasons=MISSING_TYPE"
+  },
+  {
+   "id": "bind-object-unbound",
+   "family": "binding",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=OBJECT_UNBOUND"
+  },
+  {
+   "id": "bind-stale-advisory",
+   "family": "binding",
+   "ok": true,
+   "detail": "aggregate=Incomplete reasons=STALE-WARN"
+  },
+  {
+   "id": "bind-unknown-profile",
+   "family": "binding",
+   "ok": true,
+   "detail": "aggregate=Unsupported reasons=PROFILE_UNKNOWN"
+  },
+  {
+   "id": "canon-ok",
+   "family": "canon",
+   "ok": true,
+   "detail": "aggregate=Passed reasons="
+  },
+  {
+   "id": "canon-null",
+   "family": "canon",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=NULL_PRESENT"
+  },
+  {
+   "id": "canon-float",
+   "family": "canon",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=FLOAT_PRESENT"
+  },
+  {
+   "id": "canon-set-unordered",
+   "family": "canon",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=SET_UNORDERED"
+  },
+  {
+   "id": "canon-empty-set",
+   "family": "canon",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=EMPTY_SET"
+  },
+  {
+   "id": "canon-set-duplicate",
+   "family": "canon",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=SET_DUPLICATE"
+  },
+  {
+   "id": "canon-parse-error",
+   "family": "canon",
+   "ok": true,
+   "detail": "aggregate=Unestablished reasons=PARSE_ERROR"
+  },
+  {
+   "id": "canon-hex-malformed",
+   "family": "canon",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=HEX_MALFORMED"
+  },
+  {
+   "id": "canon-ver-ok",
+   "family": "canon",
+   "ok": true,
+   "detail": "aggregate=Passed reasons="
+  },
+  {
+   "id": "canon-ver-absent",
+   "family": "canon",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=CANON_VERSION_ABSENT"
+  },
+  {
+   "id": "canon-ver-revoked",
+   "family": "canon",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=CANON_VERSION_REVOKED"
+  },
+  {
+   "id": "canon-ver-unknown",
+   "family": "canon",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=CANON_VERSION_UNKNOWN"
+  },
+  {
+   "id": "ckpt-append-with-proof",
+   "family": "checkpoint",
+   "ok": true,
+   "detail": "accepted=True rule=None"
+  },
+  {
+   "id": "ckpt-rollback",
+   "family": "checkpoint",
+   "ok": true,
+   "detail": "accepted=False rule=C2-ROLLBACK"
+  },
+  {
+   "id": "ckpt-no-proof",
+   "family": "checkpoint",
+   "ok": true,
+   "detail": "accepted=False rule=C3-NO-PROOF"
+  },
+  {
+   "id": "ckpt-duplicate",
+   "family": "checkpoint",
+   "ok": true,
+   "detail": "accepted=False rule=C2-DUPLICATE"
+  },
+  {
+   "id": "ckpt-fork",
+   "family": "checkpoint",
+   "ok": true,
+   "detail": "accepted=False rule=C2-FORK"
+  },
+  {
+   "id": "ckpt-c1-invalid-sth",
+   "family": "checkpoint",
+   "ok": true,
+   "detail": "accepted=False rule=C1-STH-INVALID"
+  },
+  {
+   "id": "ckpt-reject-receipt",
+   "family": "checkpoint",
+   "ok": true,
+   "detail": "accepted=False rule=C2-ROLLBACK receipt_missing=none"
+  },
+  {
+   "id": "ckpt-replay-same-ledger",
+   "family": "checkpoint",
+   "ok": true,
+   "detail": "accepted=False rule=C2-ROLLBACK replay_same=True"
+  },
+  {
+   "id": "comp-sample-ok",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Passed reasons="
+  },
+  {
+   "id": "comp-sample-missing-proof",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=S5"
+  },
+  {
+   "id": "comp-sample-stale-seed",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=S8"
+  },
+  {
+   "id": "comp-sample-plan-swapped",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=S7"
+  },
+  {
+   "id": "comp-chain-ok",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Passed reasons="
+  },
+  {
+   "id": "comp-chain-gap",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=C1,C2,C5"
+  },
+  {
+   "id": "comp-chain-left-out",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=C6"
+  },
+  {
+   "id": "comp-chain-size-unsigned",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=C1"
+  },
+  {
+   "id": "comp-s1-head-unsigned",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=S1"
+  },
+  {
+   "id": "comp-s2-count-over",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=S2"
+  },
+  {
+   "id": "comp-s3-index-out",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=S3,S5"
+  },
+  {
+   "id": "comp-s4-path-corrupt",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=S4"
+  },
+  {
+   "id": "comp-s6-range-short",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=S2,S6"
+  },
+  {
+   "id": "comp-c4-inclusion-fail",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=C4"
+  },
+  {
+   "id": "comp-c5-links-digest",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=C1,C5"
+  },
+  {
+   "id": "comp-c3-digest-mismatch",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=C3,C4"
+  },
+  {
+   "id": "comp-c7-append-reject",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=C7"
+  },
+  {
+   "id": "comp-c7-tag-stolen",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Failed reasons=C7"
+  },
+  {
+   "id": "comp-c7-append-ok",
+   "family": "completeness",
+   "ok": true,
+   "detail": "aggregate=Passed reasons="
+  },
+  {
+   "id": "composite-ok",
+   "family": "composite",
+   "ok": true,
+   "detail": "accepted=True"
+  },
+  {
+   "id": "composite-id-mismatch",
+   "family": "composite",
+   "ok": true,
+   "detail": "accepted=False failing=V2 身份"
+  },
+  {
+   "id": "composite-extra-member",
+   "family": "composite",
+   "ok": true,
+   "detail": "accepted=False failing=V1 结构"
+  },
+  {
+   "id": "composite-missing-member",
+   "family": "composite",
+   "ok": true,
+   "detail": "accepted=False failing=V1 结构"
+  },
+  {
+   "id": "composite-declared-mismatch",
+   "family": "composite",
+   "ok": true,
+   "detail": "accepted=False failing=V6 一致性"
+  },
+  {
+   "id": "composite-non-monotonic",
+   "family": "composite",
+   "ok": true,
+   "detail": "accepted=False failing=V4 收据"
+  },
+  {
+   "id": "composite-overclaim-complete",
+   "family": "composite",
+   "ok": true,
+   "detail": "accepted=False failing=V6 一致性"
+  },
+  {
+   "id": "composite-unsigned",
+   "family": "composite",
+   "ok": true,
+   "detail": "accepted=False failing=V3 签名"
+  },
+  {
+   "id": "composite-no-receipt",
+   "family": "composite",
+   "ok": true,
+   "detail": "accepted=False failing=V4 收据"
+  },
+  {
+   "id": "composite-receipt-dangling",
+   "family": "composite",
+   "ok": true,
+   "detail": "accepted=False failing=V4 收据,V5 绑定"
+  },
+  {
+   "id": "composite-receipt-no-logid",
+   "family": "composite",
+   "ok": true,
+   "detail": "accepted=False failing=V5 绑定"
+  },
+  {
+   "id": "composite-bad-signature",
+   "family": "composite",
+   "ok": true,
+   "detail": "accepted=False failing=V7 真签"
+  },
+  {
+   "id": "composite-sig-skipped-explicit",
+   "family": "composite",
+   "ok": true,
+   "detail": "accepted=True skipped=V7 真签,V8 日志"
+  },
+  {
+   "id": "composite-sig-half-open",
+   "family": "composite",
+   "ok": true,
+   "detail": "accepted=False failing=V7 真签"
+  },
+  {
+   "id": "composite-log-view-ok",
+   "family": "composite",
+   "ok": true,
+   "detail": "accepted=True"
+  },
+  {
+   "id": "composite-log-proof-fail",
+   "family": "composite",
+   "ok": true,
+   "detail": "accepted=False failing=V8 日志"
+  },
+  {
+   "id": "C1-clean",
+   "family": "coverage",
+   "ok": true,
+   "detail": "outcome=no-exceptions counts={'matched': 1, 'observed-without-receipt': 0, 'receipted-without-observation': 0, 'excluded': 0, 'indeterminate': 0}"
+  },
+  {
+   "id": "C2-source-no-receipt",
+   "family": "coverage",
+   "ok": true,
+   "detail": "outcome=exceptions counts={'matched': 0, 'observed-without-receipt': 1, 'receipted-without-observation': 1, 'excluded': 0, 'indeterminate': 0}"
+  },
+  {
+   "id": "C3-receipt-no-observation",
+   "family": "coverage",
+   "ok": true,
+   "detail": "outcome=exceptions counts={'matched': 0, 'observed-without-receipt': 0, 'receipted-without-observation': 1, 'excluded': 0, 'indeterminate': 0}"
+  },
+  {
+   "id": "C4-bound-undeclared-must-not-match",
+   "family": "coverage",
+   "ok": true,
+   "detail": "outcome=exceptions counts={'matched': 0, 'observed-without-receipt': 0, 'receipted-without-observation': 0, 'excluded': 0, 'indeterminate': 1}"
+  },
+  {
+   "id": "C5-no-profile-all-indeterminate",
+   "family": "coverage",
+   "ok": true,
+   "detail": "outcome=exceptions counts={'matched': 0, 'observed-without-receipt': 0, 'receipted-without-observation': 0, 'excluded': 0, 'indeterminate': 1}"
+  },
+  {
+   "id": "C6-receipt-just-outside-within-skew",
+   "family": "coverage",
+   "ok": true,
+   "detail": "outcome=exceptions counts={'matched': 0, 'observed-without-receipt': 0, 'receipted-without-observation': 0, 'excluded': 0, 'indeterminate': 1}"
+  },
+  {
+   "id": "C7-receipt-far-outside-beyond-skew",
+   "family": "coverage",
+   "ok": true,
+   "detail": "outcome=exceptions counts={'matched': 0, 'observed-without-receipt': 1, 'receipted-without-observation': 0, 'excluded': 0, 'indeterminate': 0}"
+  },
+  {
+   "id": "C8-exclusion-by-declared-rule",
+   "family": "coverage",
+   "ok": true,
+   "detail": "outcome=no-exceptions counts={'matched': 1, 'observed-without-receipt': 0, 'receipted-without-observation': 0, 'excluded': 1, 'indeterminate': 0}"
+  },
+  {
+   "id": "C9-unreliable-window",
+   "family": "coverage",
+   "ok": true,
+   "detail": "outcome=invalid-window counts={'matched': 0, 'observed-without-receipt': 0, 'receipted-without-observation': 0, 'excluded': 0, 'indeterminate': 0}"
+  },
+  {
+   "id": "C10-exclusion-rule-not-in-profile",
+   "family": "coverage",
+   "ok": true,
+   "detail": "rejected=EXCLUDE_RULE_NOT_IN_PROFILE"
+  },
+  {
+   "id": "disp-current",
+   "family": "display",
+   "ok": true,
+   "detail": "aggregate=Passed state=current reasons="
+  },
+  {
+   "id": "disp-altered",
+   "family": "display",
+   "ok": true,
+   "detail": "aggregate=Failed state=altered reasons=DISPLAY_MISMATCH"
+  },
+  {
+   "id": "disp-superseded",
+   "family": "display",
+   "ok": true,
+   "detail": "aggregate=Failed state=superseded reasons=SUPERSEDED"
+  },
+  {
+   "id": "disp-unrecognized",
+   "family": "display",
+   "ok": true,
+   "detail": "aggregate=Failed state=unrecognized reasons=UNRECOGNIZED"
+  },
+  {
+   "id": "disp-statement-digest-tampered",
+   "family": "display",
+   "ok": true,
+   "detail": "aggregate=Failed state=unrecognized reasons=STATEMENT_DIGEST_MISMATCH,UNRECOGNIZED"
+  },
+  {
+   "id": "disp-token-shape",
+   "family": "display",
+   "ok": true,
+   "detail": "aggregate=Failed state=unrecognized reasons=TOKEN_SHAPE,UNRECOGNIZED"
+  },
+  {
+   "id": "disp-contradiction",
+   "family": "display",
+   "ok": true,
+   "detail": "aggregate=Failed state=current reasons=CONTRADICTION"
+  },
+  {
+   "id": "graph-pass",
+   "family": "graph",
+   "ok": true,
+   "detail": "aggregate=Passed"
+  },
+  {
+   "id": "graph-silent-supersede",
+   "family": "graph",
+   "ok": true,
+   "detail": "aggregate=Incomplete"
+  },
+  {
+   "id": "graph-derived-undeclared",
+   "family": "graph",
+   "ok": true,
+   "detail": "aggregate=Incomplete"
+  },
+  {
+   "id": "graph-derived-ok",
+   "family": "graph",
+   "ok": true,
+   "detail": "aggregate=Passed"
+  },
+  {
+   "id": "graph-attenuation-no-comparator",
+   "family": "graph",
+   "ok": true,
+   "detail": "aggregate=Incomplete"
+  },
+  {
+   "id": "graph-unknown-edge",
+   "family": "graph",
+   "ok": true,
+   "detail": "aggregate=Incomplete"
+  },
+  {
+   "id": "graph-references-missing-is-pass",
+   "family": "graph",
+   "ok": true,
+   "detail": "aggregate=Passed"
+  },
+  {
+   "id": "graph-derived-no-source",
+   "family": "graph",
+   "ok": true,
+   "detail": "aggregate=Incomplete"
+  },
+  {
+   "id": "graph-attenuation-comparator-mismatch",
+   "family": "graph",
+   "ok": true,
+   "detail": "aggregate=Incomplete"
+  },
+  {
+   "id": "graph-requires-unmet",
+   "family": "graph",
+   "ok": true,
+   "detail": "aggregate=Incomplete"
+  },
+  {
+   "id": "graph-contradicts-conflicted",
+   "family": "graph",
+   "ok": true,
+   "detail": "aggregate=Conflicted"
+  },
+  {
+   "id": "graph-attenuation-no-lineage",
+   "family": "graph",
+   "ok": true,
+   "detail": "aggregate=Incomplete"
+  },
+  {
+   "id": "state-ok",
+   "family": "state",
+   "ok": true,
+   "detail": "problems=GO"
+  },
+  {
+   "id": "state-bare-unestablished",
+   "family": "state",
+   "ok": true,
+   "detail": "problems=R1 c2 Unestablished 裸用，未带原因"
+  },
+  {
+   "id": "state-operator-by-requester",
+   "family": "state",
+   "ok": true,
+   "detail": "problems=R2 组合算子来源不可由请求者决定: 'requester'"
+  },
+  {
+   "id": "state-closed-with-open",
+   "family": "state",
+   "ok": true,
+   "detail": "problems=R4 c1 记为 Passed 但 outcome_recorded 未置真（没记录结果不许当已有结果）, R4 记录已 closed，但仍有未决项: c1（关闭时须记为 blocked/refused）"
+  },
+  {
+   "id": "state-redaction-spin",
+   "family": "state",
+   "ok": true,
+   "detail": "problems=R6 脱敏回执判器不可用: ModuleNotFoundError: No module named 'redaction_receipt'"
+  },
+  {
+   "id": "state-no-checks",
+   "family": "state",
+   "ok": true,
+   "detail": "problems=R0 没有 checks 列表（空判定不算通过）"
+  },
+  {
+   "id": "state-retype-no-evidence",
+   "family": "state",
+   "ok": true,
+   "detail": "problems=R3 c1 改型缺留证字段: attested_value,retyped_value,retype_ground"
+  },
+  {
+   "id": "state-refuse-no-receipt",
+   "family": "state",
+   "ok": true,
+   "detail": "problems=R5 c1 拒绝未留回执或缺字段: rule_id,rejected_bytes_sha256,error_code"
+  },
+  {
+   "id": "time-confirmed-anchor",
+   "family": "time",
+   "ok": true,
+   "detail": "temporal=Passed reasons="
+  },
+  {
+   "id": "time-unanchored-claim",
+   "family": "time",
+   "ok": true,
+   "detail": "temporal=Unestablished reasons=TIME_UNANCHORED"
+  },
+  {
+   "id": "time-pending-anchor",
+   "family": "time",
+   "ok": true,
+   "detail": "temporal=Unestablished reasons=ANCHOR_PENDING"
+  },
+  {
+   "id": "time-commit-mismatch",
+   "family": "time",
+   "ok": true,
+   "detail": "temporal=Unestablished reasons=COMMIT_MISMATCH"
+  },
+  {
+   "id": "time-anchor-malformed",
+   "family": "time",
+   "ok": true,
+   "detail": "temporal=Unestablished reasons=ANCHOR_MALFORMED"
+  },
+  {
+   "id": "time-anchor-unsupported",
+   "family": "time",
+   "ok": true,
+   "detail": "temporal=Unestablished reasons=ANCHOR_UNSUPPORTED"
+  }
+ ]
+}

@@ -1,0 +1,575 @@
+{
+ "profile": "zc/coverage-matrix-v1",
+ "rows": [
+  {
+   "family": "composite",
+   "rule": "V1",
+   "cases": [
+    "composite-ok",
+    "composite-extra-member",
+    "composite-missing-member",
+    "composite-sig-skipped-explicit",
+    "composite-log-view-ok"
+   ],
+   "count": 5
+  },
+  {
+   "family": "composite",
+   "rule": "V2",
+   "cases": [
+    "composite-ok",
+    "composite-id-mismatch",
+    "composite-sig-skipped-explicit",
+    "composite-log-view-ok"
+   ],
+   "count": 4
+  },
+  {
+   "family": "composite",
+   "rule": "V3",
+   "cases": [
+    "composite-ok",
+    "composite-unsigned",
+    "composite-sig-skipped-explicit",
+    "composite-log-view-ok"
+   ],
+   "count": 4
+  },
+  {
+   "family": "composite",
+   "rule": "V4",
+   "cases": [
+    "composite-ok",
+    "composite-non-monotonic",
+    "composite-no-receipt",
+    "composite-sig-skipped-explicit",
+    "composite-log-view-ok"
+   ],
+   "count": 5
+  },
+  {
+   "family": "composite",
+   "rule": "V5",
+   "cases": [
+    "composite-ok",
+    "composite-receipt-dangling",
+    "composite-receipt-no-logid",
+    "composite-sig-skipped-explicit",
+    "composite-log-view-ok"
+   ],
+   "count": 5
+  },
+  {
+   "family": "composite",
+   "rule": "V6",
+   "cases": [
+    "composite-ok",
+    "composite-declared-mismatch",
+    "composite-overclaim-complete",
+    "composite-sig-skipped-explicit",
+    "composite-log-view-ok"
+   ],
+   "count": 5
+  },
+  {
+   "family": "composite",
+   "rule": "V7",
+   "cases": [
+    "composite-ok",
+    "composite-bad-signature",
+    "composite-sig-skipped-explicit",
+    "composite-sig-half-open",
+    "composite-log-view-ok"
+   ],
+   "count": 5
+  },
+  {
+   "family": "composite",
+   "rule": "V8",
+   "cases": [
+    "composite-ok",
+    "composite-sig-skipped-explicit",
+    "composite-log-view-ok",
+    "composite-log-proof-fail"
+   ],
+   "count": 4
+  },
+  {
+   "family": "checkpoint",
+   "rule": "C1",
+   "cases": [
+    "ckpt-append-with-proof",
+    "ckpt-c1-invalid-sth"
+   ],
+   "count": 2
+  },
+  {
+   "family": "checkpoint",
+   "rule": "C2",
+   "cases": [
+    "ckpt-append-with-proof",
+    "ckpt-rollback",
+    "ckpt-duplicate",
+    "ckpt-fork",
+    "ckpt-reject-receipt",
+    "ckpt-replay-same-ledger"
+   ],
+   "count": 6
+  },
+  {
+   "family": "checkpoint",
+   "rule": "C3",
+   "cases": [
+    "ckpt-append-with-proof",
+    "ckpt-no-proof"
+   ],
+   "count": 2
+  },
+  {
+   "family": "checkpoint",
+   "rule": "C4",
+   "cases": [
+    "ckpt-append-with-proof",
+    "ckpt-reject-receipt"
+   ],
+   "count": 2
+  },
+  {
+   "family": "checkpoint",
+   "rule": "C5",
+   "cases": [
+    "ckpt-append-with-proof"
+   ],
+   "count": 1
+  },
+  {
+   "family": "checkpoint",
+   "rule": "C6",
+   "cases": [
+    "ckpt-append-with-proof",
+    "ckpt-replay-same-ledger"
+   ],
+   "count": 2
+  },
+  {
+   "family": "binding",
+   "rule": "B1",
+   "cases": [
+    "bind-object-mix"
+   ],
+   "count": 1
+  },
+  {
+   "family": "binding",
+   "rule": "B2",
+   "cases": [
+    "bind-object-unbound"
+   ],
+   "count": 1
+  },
+  {
+   "family": "binding",
+   "rule": "B3",
+   "cases": [
+    "bind-stale",
+    "bind-stale-advisory"
+   ],
+   "count": 2
+  },
+  {
+   "family": "binding",
+   "rule": "B4",
+   "cases": [
+    "bind-issuer-unauthorized"
+   ],
+   "count": 1
+  },
+  {
+   "family": "binding",
+   "rule": "B5",
+   "cases": [
+    "bind-unknown-profile"
+   ],
+   "count": 1
+  },
+  {
+   "family": "time",
+   "rule": "T1",
+   "cases": [
+    "time-commit-mismatch"
+   ],
+   "count": 1
+  },
+  {
+   "family": "time",
+   "rule": "T2",
+   "cases": [
+    "time-unanchored-claim"
+   ],
+   "count": 1
+  },
+  {
+   "family": "time",
+   "rule": "T3",
+   "cases": [
+    "time-pending-anchor",
+    "time-anchor-malformed"
+   ],
+   "count": 2
+  },
+  {
+   "family": "time",
+   "rule": "T4",
+   "cases": [
+    "time-anchor-unsupported"
+   ],
+   "count": 1
+  },
+  {
+   "family": "time",
+   "rule": "T6",
+   "cases": [
+    "time-confirmed-anchor"
+   ],
+   "count": 1
+  },
+  {
+   "family": "state",
+   "rule": "R0",
+   "cases": [
+    "state-no-checks"
+   ],
+   "count": 1
+  },
+  {
+   "family": "state",
+   "rule": "R1",
+   "cases": [
+    "state-bare-unestablished"
+   ],
+   "count": 1
+  },
+  {
+   "family": "state",
+   "rule": "R2",
+   "cases": [
+    "state-operator-by-requester"
+   ],
+   "count": 1
+  },
+  {
+   "family": "state",
+   "rule": "R3",
+   "cases": [
+    "state-retype-no-evidence"
+   ],
+   "count": 1
+  },
+  {
+   "family": "state",
+   "rule": "R4",
+   "cases": [
+    "state-closed-with-open"
+   ],
+   "count": 1
+  },
+  {
+   "family": "state",
+   "rule": "R5",
+   "cases": [
+    "state-refuse-no-receipt"
+   ],
+   "count": 1
+  },
+  {
+   "family": "state",
+   "rule": "R6",
+   "cases": [
+    "state-redaction-spin"
+   ],
+   "count": 1
+  },
+  {
+   "family": "graph",
+   "rule": "requires",
+   "cases": [
+    "graph-requires-unmet"
+   ],
+   "count": 1
+  },
+  {
+   "family": "graph",
+   "rule": "supersedes",
+   "cases": [
+    "graph-silent-supersede"
+   ],
+   "count": 1
+  },
+  {
+   "family": "graph",
+   "rule": "derived-from",
+   "cases": [
+    "graph-derived-undeclared",
+    "graph-derived-ok",
+    "graph-derived-no-source"
+   ],
+   "count": 3
+  },
+  {
+   "family": "graph",
+   "rule": "attenuation",
+   "cases": [
+    "graph-attenuation-no-comparator",
+    "graph-attenuation-comparator-mismatch",
+    "graph-attenuation-no-lineage"
+   ],
+   "count": 3
+  },
+  {
+   "family": "graph",
+   "rule": "references",
+   "cases": [
+    "graph-references-missing-is-pass"
+   ],
+   "count": 1
+  },
+  {
+   "family": "graph",
+   "rule": "contradicts",
+   "cases": [
+    "graph-contradicts-conflicted"
+   ],
+   "count": 1
+  },
+  {
+   "family": "display",
+   "rule": "D1",
+   "cases": [
+    "disp-statement-digest-tampered"
+   ],
+   "count": 1
+  },
+  {
+   "family": "display",
+   "rule": "D2",
+   "cases": [
+    "disp-token-shape"
+   ],
+   "count": 1
+  },
+  {
+   "family": "display",
+   "rule": "D3",
+   "cases": [
+    "disp-altered"
+   ],
+   "count": 1
+  },
+  {
+   "family": "display",
+   "rule": "D4",
+   "cases": [
+    "disp-superseded"
+   ],
+   "count": 1
+  },
+  {
+   "family": "display",
+   "rule": "D5",
+   "cases": [
+    "disp-unrecognized",
+    "disp-statement-digest-tampered",
+    "disp-token-shape"
+   ],
+   "count": 3
+  },
+  {
+   "family": "display",
+   "rule": "D6",
+   "cases": [
+    "disp-contradiction"
+   ],
+   "count": 1
+  },
+  {
+   "family": "completeness",
+   "rule": "S1",
+   "cases": [
+    "comp-s1-head-unsigned"
+   ],
+   "count": 1
+  },
+  {
+   "family": "completeness",
+   "rule": "S2",
+   "cases": [
+    "comp-s2-count-over"
+   ],
+   "count": 1
+  },
+  {
+   "family": "completeness",
+   "rule": "S3",
+   "cases": [
+    "comp-s3-index-out"
+   ],
+   "count": 1
+  },
+  {
+   "family": "completeness",
+   "rule": "S4",
+   "cases": [
+    "comp-s4-path-corrupt"
+   ],
+   "count": 1
+  },
+  {
+   "family": "completeness",
+   "rule": "S5",
+   "cases": [
+    "comp-sample-missing-proof"
+   ],
+   "count": 1
+  },
+  {
+   "family": "completeness",
+   "rule": "S6",
+   "cases": [
+    "comp-s6-range-short"
+   ],
+   "count": 1
+  },
+  {
+   "family": "completeness",
+   "rule": "S7",
+   "cases": [
+    "comp-sample-plan-swapped"
+   ],
+   "count": 1
+  },
+  {
+   "family": "completeness",
+   "rule": "S8",
+   "cases": [
+    "comp-sample-stale-seed"
+   ],
+   "count": 1
+  },
+  {
+   "family": "completeness",
+   "rule": "C1",
+   "cases": [
+    "comp-chain-size-unsigned"
+   ],
+   "count": 1
+  },
+  {
+   "family": "completeness",
+   "rule": "C2",
+   "cases": [
+    "comp-chain-gap"
+   ],
+   "count": 1
+  },
+  {
+   "family": "completeness",
+   "rule": "C3",
+   "cases": [
+    "comp-c3-digest-mismatch"
+   ],
+   "count": 1
+  },
+  {
+   "family": "completeness",
+   "rule": "C4",
+   "cases": [
+    "comp-c4-inclusion-fail"
+   ],
+   "count": 1
+  },
+  {
+   "family": "completeness",
+   "rule": "C5",
+   "cases": [
+    "comp-c5-links-digest"
+   ],
+   "count": 1
+  },
+  {
+   "family": "completeness",
+   "rule": "C6",
+   "cases": [
+    "comp-chain-left-out"
+   ],
+   "count": 1
+  },
+  {
+   "family": "completeness",
+   "rule": "C7",
+   "cases": [
+    "comp-c7-append-reject",
+    "comp-c7-tag-stolen"
+   ],
+   "count": 2
+  },
+  {
+   "family": "canon",
+   "rule": "SET_UNORDERED",
+   "cases": [
+    "canon-set-unordered"
+   ],
+   "count": 1
+  },
+  {
+   "family": "canon",
+   "rule": "EMPTY_SET",
+   "cases": [
+    "canon-empty-set"
+   ],
+   "count": 1
+  },
+  {
+   "family": "canon",
+   "rule": "SET_DUPLICATE",
+   "cases": [
+    "canon-set-duplicate"
+   ],
+   "count": 1
+  },
+  {
+   "family": "canon",
+   "rule": "NULL_PRESENT",
+   "cases": [
+    "canon-null"
+   ],
+   "count": 1
+  },
+  {
+   "family": "canon",
+   "rule": "FLOAT_PRESENT",
+   "cases": [
+    "canon-float"
+   ],
+   "count": 1
+  },
+  {
+   "family": "canon",
+   "rule": "PARSE_ERROR",
+   "cases": [
+    "canon-parse-error"
+   ],
+   "count": 1
+  },
+  {
+   "family": "canon",
+   "rule": "HEX_MALFORMED",
+   "cases": [
+    "canon-hex-malformed"
+   ],
+   "count": 1
+  }
+ ],
+ "uncovered": [],
+ "rules": 65,
+ "covered": 65
+}

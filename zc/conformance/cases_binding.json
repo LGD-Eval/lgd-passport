@@ -1,0 +1,341 @@
+[
+ {
+  "id": "bind-ok",
+  "family": "binding",
+  "input": {
+   "profile": "zc/bind-v1",
+   "now": "2026-11-27T00:00:00+00:00",
+   "profile_spec": {
+    "required_types": [
+     "sbom",
+     "attestation"
+    ],
+    "freshness_seconds": {
+     "sbom": 86400,
+     "attestation": 3600
+    },
+    "default_window_seconds": 86400,
+    "relation_asserters": {
+     "describes": [
+      "manufacturer"
+     ]
+    }
+   },
+   "object": {
+    "object_id": "dev:1",
+    "bytes_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "statements": [
+    {
+     "id": "s1",
+     "type": "sbom",
+     "issuer": "manufacturer",
+     "object_id": "dev:1",
+     "object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "issued_at": "2026-11-26T23:00:00+00:00"
+    },
+    {
+     "id": "s2",
+     "type": "attestation",
+     "issuer": "manufacturer",
+     "object_id": "dev:1",
+     "object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "issued_at": "2026-11-26T23:30:00+00:00"
+    }
+   ],
+   "edges": [
+    {
+     "from": "s1",
+     "to": "s2",
+     "relation": "describes",
+     "asserted_by": "manufacturer"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Passed"
+  }
+ },
+ {
+  "id": "bind-object-mix",
+  "family": "binding",
+  "input": {
+   "profile": "zc/bind-v1",
+   "now": "2026-11-27T00:00:00+00:00",
+   "profile_spec": {
+    "required_types": [
+     "sbom"
+    ]
+   },
+   "object": {
+    "object_id": "dev:1",
+    "bytes_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "statements": [
+    {
+     "id": "s1",
+     "type": "sbom",
+     "issuer": "manufacturer",
+     "object_id": "dev:1",
+     "object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "issued_at": "2026-11-26T23:00:00+00:00"
+    },
+    {
+     "id": "s2",
+     "type": "sbom",
+     "issuer": "manufacturer",
+     "object_id": "dev:2",
+     "object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "issued_at": "2026-11-26T23:00:00+00:00"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "reasons": [
+    "OBJECT_MIX"
+   ]
+  }
+ },
+ {
+  "id": "bind-stale",
+  "family": "binding",
+  "input": {
+   "profile": "zc/bind-v1",
+   "now": "2026-11-27T00:00:00+00:00",
+   "profile_spec": {
+    "required_types": [
+     "attestation"
+    ],
+    "freshness_seconds": {
+     "attestation": 3600
+    }
+   },
+   "object": {
+    "object_id": "dev:1",
+    "bytes_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "statements": [
+    {
+     "id": "s1",
+     "type": "attestation",
+     "issuer": "acme",
+     "object_id": "dev:1",
+     "object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "issued_at": "2026-11-26T20:00:00+00:00"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "reasons": [
+    "STALE"
+   ]
+  }
+ },
+ {
+  "id": "bind-issuer-unauthorized",
+  "family": "binding",
+  "input": {
+   "profile": "zc/bind-v1",
+   "now": "2026-11-27T00:00:00+00:00",
+   "profile_spec": {
+    "required_types": [
+     "sbom"
+    ],
+    "relation_asserters": {
+     "describes": [
+      "manufacturer"
+     ]
+    }
+   },
+   "statements": [
+    {
+     "id": "s1",
+     "type": "sbom",
+     "issuer": "manufacturer",
+     "object_id": "dev:1",
+     "object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "issued_at": "2026-11-26T23:00:00+00:00"
+    }
+   ],
+   "edges": [
+    {
+     "from": "s1",
+     "to": "s1",
+     "relation": "describes",
+     "asserted_by": "reseller"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "reasons": [
+    "ISSUER_UNAUTHORIZED"
+   ]
+  }
+ },
+ {
+  "id": "bind-missing-type",
+  "family": "binding",
+  "input": {
+   "profile": "zc/bind-v1",
+   "now": "2026-11-27T00:00:00+00:00",
+   "profile_spec": {
+    "required_types": [
+     "sbom",
+     "vulnerability-status"
+    ]
+   },
+   "statements": [
+    {
+     "id": "s1",
+     "type": "sbom",
+     "issuer": "manufacturer",
+     "object_id": "dev:1",
+     "object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "issued_at": "2026-11-26T23:00:00+00:00"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Incomplete",
+   "reasons": [
+    "MISSING_TYPE"
+   ]
+  }
+ },
+ {
+  "id": "bind-object-unbound",
+  "family": "binding",
+  "input": {
+   "profile": "zc/bind-v1",
+   "now": "2026-11-27T00:00:00+00:00",
+   "profile_spec": {
+    "required_types": [
+     "sbom"
+    ]
+   },
+   "object": {
+    "object_id": "dev:1",
+    "bytes_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+   },
+   "statements": [
+    {
+     "id": "s1",
+     "type": "sbom",
+     "issuer": "m",
+     "object_id": "dev:1",
+     "object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "issued_at": "2026-11-26T23:00:00+00:00"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "reasons": [
+    "OBJECT_UNBOUND"
+   ]
+  }
+ },
+ {
+  "id": "bind-stale-advisory",
+  "family": "binding",
+  "input": {
+   "profile": "zc/bind-v1",
+   "now": "2026-11-27T00:00:00+00:00",
+   "profile_spec": {
+    "required_types": [
+     "attestation"
+    ],
+    "freshness_seconds": {
+     "attestation": 3600
+    },
+    "freshness_advisory": true
+   },
+   "object": {
+    "object_id": "dev:1",
+    "bytes_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "statements": [
+    {
+     "id": "s1",
+     "type": "attestation",
+     "issuer": "acme",
+     "object_id": "dev:1",
+     "object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "issued_at": "2026-11-26T20:00:00+00:00"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Incomplete",
+   "reasons": [
+    "STALE-WARN"
+   ]
+  }
+ },
+ {
+  "id": "bind-unknown-profile",
+  "family": "binding",
+  "input": {
+   "profile": "zc/bind-v9",
+   "now": "2026-11-27T00:00:00+00:00",
+   "profile_spec": {
+    "required_types": [
+     "sbom",
+     "attestation"
+    ],
+    "freshness_seconds": {
+     "sbom": 86400,
+     "attestation": 3600
+    },
+    "default_window_seconds": 86400,
+    "relation_asserters": {
+     "describes": [
+      "manufacturer"
+     ]
+    }
+   },
+   "object": {
+    "object_id": "dev:1",
+    "bytes_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "statements": [
+    {
+     "id": "s1",
+     "type": "sbom",
+     "issuer": "manufacturer",
+     "object_id": "dev:1",
+     "object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "issued_at": "2026-11-26T23:00:00+00:00"
+    },
+    {
+     "id": "s2",
+     "type": "attestation",
+     "issuer": "manufacturer",
+     "object_id": "dev:1",
+     "object_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "issued_at": "2026-11-26T23:30:00+00:00"
+    }
+   ],
+   "edges": [
+    {
+     "from": "s1",
+     "to": "s2",
+     "relation": "describes",
+     "asserted_by": "manufacturer"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Unsupported",
+   "reasons": [
+    "PROFILE_UNKNOWN"
+   ]
+  },
+  "covers": [
+   "B5"
+  ]
+ }
+]

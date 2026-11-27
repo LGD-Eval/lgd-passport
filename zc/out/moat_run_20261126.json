@@ -1,0 +1,65 @@
+{
+ "profile": "zc/moat-chain-v1",
+ "verdict": "OK",
+ "stages": [
+  {
+   "stage": "L1 判定记录 R0–R6",
+   "ok": true,
+   "detail": "GO"
+  },
+  {
+   "stage": "L2 单记录合成",
+   "ok": true,
+   "detail": {
+    "aggregate": "Incomplete",
+    "declared": "Incomplete"
+   }
+  },
+  {
+   "stage": "L3 跨陈述图 graph-v4",
+   "ok": true,
+   "detail": {
+    "aggregate": "Incomplete",
+    "sha": "712e7e25c5d10a13"
+   }
+  },
+  {
+   "stage": "L4 容器 V1–V8",
+   "ok": true,
+   "detail": {
+    "steps": "V1–V8 全过"
+   }
+  },
+  {
+   "stage": "L5 检查点 C1–C6",
+   "ok": true,
+   "detail": "consistent-with-8"
+  },
+  {
+   "stage": "L6 一致性（三方只凭证明）",
+   "ok": true,
+   "detail": "proof_len=1"
+  }
+ ],
+ "ts": "2026-11-26T21:27:12+08:00",
+ "aggregate": "Incomplete",
+ "composite_id": "1c39bfa56823c704c01decdb795eb297790b0ddc0677c08d53093f4baa4a66a0",
+ "tree_root": "f47af434e4e135e615b3274d6fdc890ec4ff20fab98abf4cb404dbf0e3ee6901",
+ "tree_size": 12,
+ "sth_verified": true,
+ "audit_sha256": "8790c717988a29927daa0ec02459cd093b0a992b63f317cc00b36f971c5e443e",
+ "outsider_inputs": [
+  "composite",
+  "sth",
+  "consistency_proof"
+ ],
+ "limits": "证明该次判定存在、可复算、未被改写；不证明该日志之外不存在其他判定",
+ "chain_sha256": "a4aa8eb82f90bb4322e20029afc6319ff908fe88dcf696fc44de1e26e2f959ff",
+ "run_time_commit": "b398f275836a8500066095a89585eef291c4dfc4527b43f0714bead6faebd329",
+ "time_check": {
+  "temporal": "Unestablished",
+  "temporal_basis": "none",
+  "reason": "NO_EXTERNAL_ANCHOR",
+  "limits": "ts 是本机读数，未绑定任何外部时间锚；不得作为存在时刻的证据。"
+ }
+}

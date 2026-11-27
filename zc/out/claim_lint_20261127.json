@@ -1,0 +1,83 @@
+{
+ "profile": "zc/claim-lint-v1",
+ "truth": {
+  "cases": 66,
+  "py_pass": 66,
+  "js_pass": 66,
+  "js_total": 66,
+  "chain": "a4aa8eb82f90bb4322e20029afc6319ff908fe88dcf696fc44de1e26e2f959ff",
+  "ct_cases": 820,
+  "judges": 12,
+  "selftest": 136
+ },
+ "doc_counts_at_run": "件数/字节/根一律不写入（清单含本文件，写进去即自指，两次跑必然对不上）",
+ "docs": [
+  {
+   "doc": "封存声明_20261127.md",
+   "drift": 0,
+   "items": []
+  },
+  {
+   "doc": "收尾_20261127.md",
+   "drift": 0,
+   "items": []
+  },
+  {
+   "doc": "P0进度_20261127.md",
+   "drift": 0,
+   "items": []
+  },
+  {
+   "doc": "spec/README_索引.md",
+   "drift": 0,
+   "items": []
+  },
+  {
+   "doc": "conformance/README_用例格式.md",
+   "drift": 0,
+   "items": []
+  },
+  {
+   "doc": "双实现记录_20261127.md",
+   "drift": 0,
+   "items": []
+  },
+  {
+   "doc": "整链双实现_20261127.md",
+   "drift": 0,
+   "items": []
+  },
+  {
+   "doc": "交接说明_给外部实现者_20261127.md",
+   "drift": 0,
+   "items": []
+  },
+  {
+   "doc": "outsider_README.md",
+   "drift": 0,
+   "items": []
+  },
+  {
+   "doc": "红队自查_用例覆盖_20261127.md",
+   "drift": 0,
+   "items": []
+  },
+  {
+   "doc": "生态壁垒_一页.html",
+   "drift": 0,
+   "items": []
+  },
+  {
+   "doc": "对外口径卡_20261127.md",
+   "drift": 0,
+   "items": []
+  },
+  {
+   "doc": "判据覆盖矩阵_20261127.md",
+   "drift": 0,
+   "items": []
+  }
+ ],
+ "drift_total": 0,
+ "note": "文档里的可量化主张必须能被现场复算；对不上即红。历史语气（当时/此前/上一版/曾）的行不判红。"
+}

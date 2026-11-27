@@ -1,0 +1,206 @@
+[
+ {
+  "id": "canon-ok",
+  "family": "canon",
+  "input": {
+   "text": "{\"edges\":[{\"from\":\"a\",\"to\":\"b\"}],\"x_sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "spec": {
+    "set_keys": [
+     "edges"
+    ]
+   }
+  },
+  "expect": {
+   "aggregate": "Passed"
+  }
+ },
+ {
+  "id": "canon-null",
+  "family": "canon",
+  "input": {
+   "text": "{\"edges\":[{\"from\":\"a\",\"to\":null}]}",
+   "spec": {
+    "set_keys": [
+     "edges"
+    ]
+   }
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "reasons": [
+    "NULL_PRESENT"
+   ]
+  }
+ },
+ {
+  "id": "canon-float",
+  "family": "canon",
+  "input": {
+   "text": "{\"edges\":[{\"weight\":1.0}]}",
+   "spec": {
+    "set_keys": [
+     "edges"
+    ]
+   }
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "reasons": [
+    "FLOAT_PRESENT"
+   ]
+  }
+ },
+ {
+  "id": "canon-set-unordered",
+  "family": "canon",
+  "input": {
+   "text": "{\"edges\":[{\"from\":\"b\"},{\"from\":\"a\"}]}",
+   "spec": {
+    "set_keys": [
+     "edges"
+    ]
+   }
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "reasons": [
+    "SET_UNORDERED"
+   ]
+  }
+ },
+ {
+  "id": "canon-empty-set",
+  "family": "canon",
+  "input": {
+   "text": "{\"edges\":[]}",
+   "spec": {
+    "set_keys": [
+     "edges"
+    ]
+   }
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "reasons": [
+    "EMPTY_SET"
+   ]
+  }
+ },
+ {
+  "id": "canon-set-duplicate",
+  "family": "canon",
+  "input": {
+   "text": "{\"edges\":[{\"from\":\"a\"},{\"from\":\"a\"}]}",
+   "spec": {
+    "set_keys": [
+     "edges"
+    ]
+   }
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "reasons": [
+    "SET_DUPLICATE"
+   ]
+  }
+ },
+ {
+  "id": "canon-parse-error",
+  "family": "canon",
+  "input": {
+   "text": "{",
+   "spec": {}
+  },
+  "expect": {
+   "aggregate": "Unestablished",
+   "reasons": [
+    "PARSE_ERROR"
+   ]
+  }
+ },
+ {
+  "id": "canon-hex-malformed",
+  "family": "canon",
+  "input": {
+   "text": "{\"x_sha256\":\"ABC\"}",
+   "spec": {}
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "reasons": [
+    "HEX_MALFORMED"
+   ]
+  }
+ },
+ {
+  "id": "canon-ver-ok",
+  "family": "canon",
+  "input": {
+   "text": "{\"canonicalization_id\":\"jcs-v1\",\"edges\":[{\"from\":\"a\",\"to\":\"b\"}],\"x_sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "spec": {
+    "set_keys": [
+     "edges"
+    ],
+    "require_version": true
+   }
+  },
+  "expect": {
+   "aggregate": "Passed"
+  }
+ },
+ {
+  "id": "canon-ver-absent",
+  "family": "canon",
+  "input": {
+   "text": "{\"edges\":[{\"from\":\"a\",\"to\":\"b\"}],\"x_sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "spec": {
+    "set_keys": [
+     "edges"
+    ],
+    "require_version": true
+   }
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "reasons": [
+    "CANON_VERSION_ABSENT"
+   ]
+  }
+ },
+ {
+  "id": "canon-ver-revoked",
+  "family": "canon",
+  "input": {
+   "text": "{\"canonicalization_id\":\"jcs-n\",\"edges\":[{\"from\":\"a\",\"to\":\"b\"}],\"x_sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "spec": {
+    "set_keys": [
+     "edges"
+    ]
+   }
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "reasons": [
+    "CANON_VERSION_REVOKED"
+   ]
+  }
+ },
+ {
+  "id": "canon-ver-unknown",
+  "family": "canon",
+  "input": {
+   "text": "{\"canonicalization_id\":\"jcs-9\",\"edges\":[{\"from\":\"a\",\"to\":\"b\"}],\"x_sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "spec": {
+    "set_keys": [
+     "edges"
+    ]
+   }
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "reasons": [
+    "CANON_VERSION_UNKNOWN"
+   ]
+  }
+ }
+]

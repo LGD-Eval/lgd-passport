@@ -1,0 +1,348 @@
+[
+ {
+  "id": "graph-pass",
+  "family": "graph",
+  "input": {
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "s/s1",
+     "aggregate": "Passed"
+    },
+    {
+     "id": "s2",
+     "subject": "s/s2",
+     "aggregate": "Passed"
+    }
+   ],
+   "edges": []
+  },
+  "expect": {
+   "aggregate": "Passed"
+  }
+ },
+ {
+  "id": "graph-silent-supersede",
+  "family": "graph",
+  "input": {
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "s/s1",
+     "aggregate": "Passed"
+    },
+    {
+     "id": "s2",
+     "subject": "s/s2",
+     "aggregate": "Failed"
+    }
+   ],
+   "edges": [
+    {
+     "from": "s1",
+     "to": "s2",
+     "type": "supersedes"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Incomplete"
+  }
+ },
+ {
+  "id": "graph-derived-undeclared",
+  "family": "graph",
+  "input": {
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "s/s1",
+     "aggregate": "Passed"
+    },
+    {
+     "id": "s2",
+     "subject": "s/s2",
+     "aggregate": "Passed"
+    }
+   ],
+   "edges": [
+    {
+     "from": "s1",
+     "to": "s2",
+     "type": "derived-from"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Incomplete"
+  }
+ },
+ {
+  "id": "graph-derived-ok",
+  "family": "graph",
+  "input": {
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "s/s1",
+     "aggregate": "Passed"
+    },
+    {
+     "id": "s2",
+     "subject": "s/s2",
+     "aggregate": "Passed"
+    }
+   ],
+   "edges": [
+    {
+     "from": "s1",
+     "to": "s2",
+     "type": "derived-from",
+     "derivation": {
+      "domain": "graph/demo",
+      "encoding": "utf8-canonical-json",
+      "derived_subject": "statement:s1",
+      "derived_sha256": "c499a67b300adcdbf6ee1b1bcd3cbd173b83a5665663775aba048d5e61fab5cb",
+      "source_subject": "statement:s2",
+      "source_sha256": "3fed956248cacfea034b4628157ee6baad919ee70d3725da403be3de179107d3"
+     }
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Passed"
+  }
+ },
+ {
+  "id": "graph-attenuation-no-comparator",
+  "family": "graph",
+  "input": {
+   "statements": [
+    {
+     "id": "c1",
+     "subject": "auth/c1",
+     "aggregate": "Passed",
+     "authority_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "comparator_profile": "cmp/1"
+    },
+    {
+     "id": "p1",
+     "subject": "auth/p1",
+     "aggregate": "Passed",
+     "authority_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "comparator_profile": "cmp/1"
+    }
+   ],
+   "edges": [
+    {
+     "from": "c1",
+     "to": "p1",
+     "type": "attenuation"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Incomplete"
+  }
+ },
+ {
+  "id": "graph-unknown-edge",
+  "family": "graph",
+  "input": {
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "s/s1",
+     "aggregate": "Passed"
+    }
+   ],
+   "edges": [
+    {
+     "from": "s1",
+     "to": "s9",
+     "type": "sameAs"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Incomplete"
+  }
+ },
+ {
+  "id": "graph-references-missing-is-pass",
+  "family": "graph",
+  "input": {
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "s/s1",
+     "aggregate": "Passed"
+    }
+   ],
+   "edges": [
+    {
+     "from": "s1",
+     "to": "s9",
+     "type": "references"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Passed"
+  }
+ },
+ {
+  "id": "graph-derived-no-source",
+  "family": "graph",
+  "input": {
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "s/s1",
+     "aggregate": "Passed"
+    },
+    {
+     "id": "s2",
+     "subject": "s/s2",
+     "aggregate": "Passed"
+    }
+   ],
+   "edges": [
+    {
+     "from": "s1",
+     "to": "s2",
+     "type": "derived-from",
+     "derivation": {
+      "domain": "graph/demo",
+      "encoding": "utf8-canonical-json",
+      "derived_subject": "statement:s1",
+      "derived_sha256": "c499a67b300adcdbf6ee1b1bcd3cbd173b83a5665663775aba048d5e61fab5cb"
+     }
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Incomplete"
+  }
+ },
+ {
+  "id": "graph-attenuation-comparator-mismatch",
+  "family": "graph",
+  "input": {
+   "statements": [
+    {
+     "id": "c1",
+     "subject": "auth/c1",
+     "aggregate": "Passed",
+     "authority_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "comparator_profile": "cmp-wide/1"
+    },
+    {
+     "id": "p1",
+     "subject": "auth/p1",
+     "aggregate": "Passed",
+     "authority_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+     "comparator_profile": "cmp/1"
+    }
+   ],
+   "edges": [
+    {
+     "from": "c1",
+     "to": "p1",
+     "type": "attenuation",
+     "comparator_profile": "cmp/1"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Incomplete"
+  }
+ },
+ {
+  "id": "graph-requires-unmet",
+  "family": "graph",
+  "input": {
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "s/s1",
+     "aggregate": "Passed"
+    },
+    {
+     "id": "s2",
+     "subject": "s/s2",
+     "aggregate": "Failed"
+    }
+   ],
+   "edges": [
+    {
+     "from": "s1",
+     "to": "s2",
+     "type": "requires"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Incomplete"
+  }
+ },
+ {
+  "id": "graph-contradicts-conflicted",
+  "family": "graph",
+  "input": {
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "s/s1",
+     "aggregate": "Passed"
+    },
+    {
+     "id": "s2",
+     "subject": "s/s2",
+     "aggregate": "Passed"
+    }
+   ],
+   "edges": [
+    {
+     "from": "s1",
+     "to": "s2",
+     "type": "contradicts"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Conflicted"
+  }
+ },
+ {
+  "id": "graph-attenuation-no-lineage",
+  "family": "graph",
+  "input": {
+   "statements": [
+    {
+     "id": "c1",
+     "subject": "auth/c1",
+     "aggregate": "Passed",
+     "comparator_profile": "cmp/1"
+    },
+    {
+     "id": "p1",
+     "subject": "auth/p1",
+     "aggregate": "Passed",
+     "comparator_profile": "cmp/1"
+    }
+   ],
+   "edges": [
+    {
+     "from": "c1",
+     "to": "p1",
+     "type": "attenuation",
+     "comparator_profile": "cmp/1"
+    }
+   ]
+  },
+  "expect": {
+   "aggregate": "Incomplete"
+  }
+ }
+]

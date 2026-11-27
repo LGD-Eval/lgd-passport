@@ -1,0 +1,109 @@
+[
+ {
+  "id": "time-confirmed-anchor",
+  "family": "time",
+  "input": {
+   "chain_sha256": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
+   "ts": "2026-11-27T05:10:00+08:00",
+   "verify_time": true,
+   "anchor": {
+    "kind": "ots-btc",
+    "status": "confirmed",
+    "height": 957289,
+    "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   }
+  },
+  "expect": {
+   "temporal": "Passed"
+  }
+ },
+ {
+  "id": "time-unanchored-claim",
+  "family": "time",
+  "input": {
+   "chain_sha256": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
+   "ts": "2026-11-27T05:10:00+08:00",
+   "verify_time": true
+  },
+  "expect": {
+   "temporal": "Unestablished",
+   "reasons": [
+    "TIME_UNANCHORED"
+   ]
+  }
+ },
+ {
+  "id": "time-pending-anchor",
+  "family": "time",
+  "input": {
+   "chain_sha256": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
+   "ts": "2026-11-27T05:10:00+08:00",
+   "anchor": {
+    "kind": "ots-btc",
+    "status": "pending"
+   }
+  },
+  "expect": {
+   "temporal": "Unestablished",
+   "reasons": [
+    "ANCHOR_PENDING"
+   ]
+  }
+ },
+ {
+  "id": "time-commit-mismatch",
+  "family": "time",
+  "input": {
+   "chain_sha256": "XYZ",
+   "ts": "2026-11-27T05:10:00+08:00"
+  },
+  "expect": {
+   "temporal": "Unestablished",
+   "reasons": [
+    "COMMIT_MISMATCH"
+   ]
+  }
+ },
+ {
+  "id": "time-anchor-malformed",
+  "family": "time",
+  "input": {
+   "chain_sha256": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
+   "ts": "2026-11-27T05:10:00+08:00",
+   "anchor": {
+    "kind": "rfc3161",
+    "status": "confirmed"
+   }
+  },
+  "expect": {
+   "temporal": "Unestablished",
+   "reasons": [
+    "ANCHOR_MALFORMED"
+   ]
+  }
+ },
+ {
+  "id": "time-anchor-unsupported",
+  "family": "time",
+  "input": {
+   "chain_sha256": "4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b",
+   "ts": "2026-11-27T05:10:00+08:00",
+   "verify_time": true,
+   "anchor": {
+    "kind": "x509-not-registered",
+    "status": "confirmed",
+    "height": 957289,
+    "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+   }
+  },
+  "expect": {
+   "temporal": "Unestablished",
+   "reasons": [
+    "ANCHOR_UNSUPPORTED"
+   ]
+  },
+  "covers": [
+   "T4"
+  ]
+ }
+]
