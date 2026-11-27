@@ -43,12 +43,14 @@ def one(name, py_script, js_script, vectors):
     for r in py["rows"]:
         j = by_id_js.get(r["id"])
         same_v = j is not None and j["got"] == r["got"]
-        # reasons 逐字比：Node 侧理由串与 Python 侧同格式时才比；差一条即记差异
-        same_r = j is not None and sorted(j["reasons"]) == sorted(r["reasons"])
+        # 理由串逐字比：有的件用 reasons，有的件用 code+also，统一摊平成字符串列表再比
+        pr = list(r.get("reasons") or ([r.get("code")] + list(r.get("also") or [])))
+        jr = list(j.get("reasons") or ([j.get("code")] + list(j.get("also") or []))) if j else None
+        same_r = j is not None and sorted(map(str, jr)) == sorted(map(str, pr))
         good = same_v and same_r
         ok &= good
         rows.append({"id": r["id"], "py": r["got"], "js": j["got"] if j else None,
-                     "py_reasons": r["reasons"], "js_reasons": j["reasons"] if j else None,
+                     "py_reasons": pr, "js_reasons": jr,
                      "same_verdict": same_v, "same_reasons": same_r, "ok": good})
 
     # 反例注入：把 expect 改错，两侧都必须判不过
@@ -71,7 +73,8 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     res = {"time": __import__("datetime").datetime.now().isoformat(timespec="seconds"),
            "pairs": [one("narrowing", "narrowing_check.py", "narrowing_check.mjs", "narrowing_vectors.json"),
-                     one("cascade", "cascade_revoke.py", "cascade_revoke.mjs", "cascade_vectors.json")]}
+                     one("cascade", "cascade_revoke.py", "cascade_revoke.mjs", "cascade_vectors.json"),
+                     one("predispatch", "mcp_predispatch.py", "mcp_predispatch.mjs", "predispatch_vectors.json")]}
     res["verdict"] = "PASS" if all(p.get("all_same") for p in res["pairs"]) else "FAIL"
     path = os.path.join(OUT, "parity_20261127.json")
     json.dump(res, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
