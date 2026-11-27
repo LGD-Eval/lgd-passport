@@ -96,12 +96,18 @@ def gate(chain, revocations, envelope, call, now, state=None):
         return {"profile": PROFILE, "verdict": "INDETERMINATE", "layer": "L3",
                 "code": r3["reasons"][0], "also": []}
 
-    # L4 收窄：policy ≤ 根授权
+    # L4 收窄：两道闸——策略 ≤ 根授权，且策略 ≤ 该跳被授予的 authority
+    # （只查第一道会放过「签发方签过头」：签名真、却没权签这么宽）
     root_auth = chain[0].get("authority", {})
     r4 = NC.check(root_auth, policy)
     if r4["verdict"] == "REJECT":
         return {"profile": PROFILE, "verdict": "DENY", "layer": "L4",
                 "code": r4["reasons"][0], "also": r4["reasons"][1:]}
+    r4b = NC.check(chain[-1].get("authority", {}), policy)
+    if r4b["verdict"] == "REJECT":
+        return {"profile": PROFILE, "verdict": "DENY", "layer": "L4",
+                "code": "POLICY_WIDENS_DELEGATED: 策略比该跳被授予的更宽 —— " + r4b["reasons"][0],
+                "also": r4b["reasons"][1:]}
 
     # L5 派发
     r5 = PD.decide(policy, call, state or {})
@@ -145,11 +151,12 @@ def envelope_of(policy, delegation_id="d:leaf", signer="agent:b", sign=True, kee
 
 
 def build_case(policy=POLICY_OK, call=None, revs=None, chain_mut=None,
-               env=None, env_kw=None):
+               env=None, env_kw=None, leaf_auth=None):
     T = 1767225600
+    leaf_auth = POLICY_OK if leaf_auth is None else leaf_auth
     root = decl_with("d:root", None, "principal:acme", "agent:a", T + 3600, AUTH_ROOT)
-    mid = decl_with("d:mid", "d:root", "agent:a", "agent:b", T + 1800, POLICY_OK, signer="agent:a")
-    leaf = decl_with("d:leaf", "d:mid", "agent:b", "agent:c", T + 600, POLICY_OK, signer="agent:b")
+    mid = decl_with("d:mid", "d:root", "agent:a", "agent:b", T + 1800, leaf_auth, signer="agent:a")
+    leaf = decl_with("d:leaf", "d:mid", "agent:b", "agent:c", T + 600, leaf_auth, signer="agent:b")
     chain = [root, mid, leaf]
     if chain_mut:
         chain = chain_mut(chain)
@@ -170,6 +177,10 @@ CASES = [
      "INDETERMINATE", "L2", "POLICY_ISSUER_MISMATCH"),
     ("L2-policy-sig-invalid", lambda: build_case(env=dict(envelope_of(POLICY_OK), policy={**POLICY_OK, "depth": 9})),
      "INDETERMINATE", "L2", "POLICY_SIG_INVALID"),
+    # 签发方签出比该跳授权更宽的策略（签名是真的，但签过了头）→ 由 L4 第二道闸判
+    ("L4-policy-widens-delegated",
+     lambda: build_case({**POLICY_OK, "spend": {"currency": "USD", "max_per_tx": 300, "daily_cap": 500}}),
+     "DENY", "L4", "POLICY_WIDENS_DELEGATED"),
     ("L1-policy-missing", lambda: build_case({k: v for k, v in POLICY_OK.items() if k != "spend"}),
      "INVALID", "L1", "FACET_MISSING"),
     ("L1-policy-unknown", lambda: build_case({**POLICY_OK, "geo_fence": ["EU"]}),
@@ -182,9 +193,9 @@ CASES = [
      "DENY", "L3", "REVOKED_CASCADE"),
     ("L3-revoke-forged", lambda: build_case(revs=[CR.rev("d:mid", "agent:a", NOW - 10, signer="agent:b")]),
      "INDETERMINATE", "L3", "REVOCATION_UNESTABLISHED"),
-    ("L4-policy-widen-scope", lambda: build_case({**POLICY_OK, "scope": ["tools:read", "payments:wire"]}),
+    ("L4-policy-widen-scope", lambda: build_case({**POLICY_OK, "scope": ["tools:read", "payments:wire"]}, leaf_auth=AUTH_ROOT),
      "DENY", "L4", "NARROW_SCOPE"),
-    ("L4-policy-widen-spend", lambda: build_case({**POLICY_OK, "spend": {"currency": "USD", "max_per_tx": 800, "daily_cap": 2000}}),
+    ("L4-policy-widen-spend", lambda: build_case({**POLICY_OK, "spend": {"currency": "USD", "max_per_tx": 800, "daily_cap": 2000}}, leaf_auth=AUTH_ROOT),
      "DENY", "L4", "NARROW_SPEND"),
     ("L5-call-scope-out", lambda: build_case(call={**CALL_OK, "scope_tag": "payments:wire"}),
      "DENY", "L5", "PREDISPATCH_SCOPE"),
