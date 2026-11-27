@@ -1,0 +1,32 @@
+{
+  "name": "lgd-passport",
+  "version": "1.2.1",
+  "description": "Independent Node implementation of an offline agent-passport verifier — the second implementation behind lgd-passport's cross-check numbers",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "lgd-passport-ts": "bin/lgd-passport-ts.mjs"
+  },
+  "files": [
+    "lgd_passport_ts.mjs",
+    "bin/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "agent-passport",
+    "agent-identity",
+    "jwt",
+    "rfc9421",
+    "verification",
+    "test-vectors"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhaoxinghua09-cell/lgd-passport.git"
+  },
+  "author": "Xinghua Zhao (赵兴华)"
+}
+
+
