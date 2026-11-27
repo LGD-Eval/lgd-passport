@@ -7,10 +7,12 @@ The whole point is not that it passes. The point is that **every rejection happe
 ## Run it in 30 seconds
 
 ```bash
-pip install lgd-passport        # or: pip install -e . from this repo
+# not on PyPI yet — install straight from the release wheel, then run it
+pip install https://github.com/zhaoxinghua09-cell/lgd-passport/releases/download/v1.2.1/lgd_passport-1.2.1-py3-none-any.whl
 lgd-passport selftest           # 30 checks; exit 1 if anything that must fail does not fail
 lgd-passport demo               # one positive chain: issue → delegate → verify per request
 lgd-passport selftest --json    # machine-readable
+# or, from this repo: pip install -e .
 ```
 
 Node side (no dependencies, Node ≥ 18):
