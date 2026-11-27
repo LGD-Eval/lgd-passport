@@ -1,0 +1,34 @@
+{
+ "profile": "zc/ct-crosscheck-v1",
+ "impl_a": "Python merkle_log（我方自有实现）",
+ "impl_b": "transparency-dev/merkle v0.0.2 / rfc6962",
+ "headline_case": {
+  "leaves": 12,
+  "index": 5,
+  "consistency": "8->12",
+  "root": "59e0ae2ba4163c5e670413869fa662ba0e0d8299f23d454d54ac5941d24dcfee",
+  "root_m": "6eeebcd5dd92064d04926ef2ce355893eff1aeb59634d9df2ded4133bb3c26c5"
+ },
+ "dir1_py_verifies_go": {
+  "inclusion": true,
+  "consistency": true,
+  "same_root": true
+ },
+ "dir2_go_verifies_py": {
+  "ok": true,
+  "err": ""
+ },
+ "negative_tampered_node": {
+  "py_rejects": true,
+  "go_rejects": true
+ },
+ "shape_sweep": {
+  "sizes": "1..40",
+  "cases": 820,
+  "failures": [],
+  "ok": true
+ },
+ "verdict": "CROSS-OK",
+ "limits": "两向一致只说明 RFC 6962 的字节约定对上了。不说明 SCITT 语义、不说明时间、不构成协议互认；对 Rekor 那种自定义叶编码仍不成立。",
+ "found_by_this_test": "我方 verify_inclusion 与 RFC 6962 interchange 的叶层约定错位（把叶哈希当原始数据再哈希一次），已拆出 verify_inclusion_hash 并补两条守门用例。这个错在我方自洽复跑里永远不暴露。"
+}

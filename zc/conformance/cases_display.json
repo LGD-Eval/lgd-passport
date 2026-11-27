@@ -1,0 +1,184 @@
+[
+ {
+  "id": "disp-current",
+  "family": "display",
+  "input": {
+   "statement": {
+    "value": "5.2%",
+    "claim": {
+     "metric": "delinquency_rate",
+     "period": "2026-Q1",
+     "value": "5.2%"
+    }
+   },
+   "token": {
+    "value": "5.2%",
+    "digest8": "7cede823"
+   }
+  },
+  "expect": {
+   "aggregate": "Passed",
+   "state": "current"
+  }
+ },
+ {
+  "id": "disp-altered",
+  "family": "display",
+  "input": {
+   "statement": {
+    "value": "5.2%",
+    "claim": {
+     "metric": "delinquency_rate",
+     "period": "2026-Q1",
+     "value": "5.2%"
+    }
+   },
+   "token": {
+    "value": "3.1%",
+    "digest8": "7cede823"
+   }
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "state": "altered",
+   "reasons": [
+    "DISPLAY_MISMATCH"
+   ]
+  }
+ },
+ {
+  "id": "disp-superseded",
+  "family": "display",
+  "input": {
+   "statement": {
+    "value": "5.2%",
+    "claim": {
+     "metric": "delinquency_rate",
+     "period": "2026-Q1",
+     "value": "5.2%"
+    }
+   },
+   "token": {
+    "value": "4.8%",
+    "digest8": "9f9f9f9f"
+   },
+   "issued_history": [
+    "9f9f9f9f"
+   ]
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "state": "superseded",
+   "reasons": [
+    "SUPERSEDED"
+   ]
+  }
+ },
+ {
+  "id": "disp-unrecognized",
+  "family": "display",
+  "input": {
+   "statement": {
+    "value": "5.2%",
+    "claim": {
+     "metric": "delinquency_rate",
+     "period": "2026-Q1",
+     "value": "5.2%"
+    }
+   },
+   "token": {
+    "value": "5.2%",
+    "digest8": "abababab"
+   }
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "state": "unrecognized",
+   "reasons": [
+    "UNRECOGNIZED"
+   ]
+  }
+ },
+ {
+  "id": "disp-statement-digest-tampered",
+  "family": "display",
+  "input": {
+   "statement": {
+    "value": "5.2%",
+    "digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "claim": {
+     "metric": "delinquency_rate",
+     "period": "2026-Q1",
+     "value": "5.2%"
+    }
+   },
+   "token": {
+    "value": "5.2%",
+    "digest8": "00000000"
+   }
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "state": "unrecognized",
+   "reasons": [
+    "STATEMENT_DIGEST_MISMATCH",
+    "UNRECOGNIZED"
+   ]
+  }
+ },
+ {
+  "id": "disp-token-shape",
+  "family": "display",
+  "input": {
+   "statement": {
+    "value": "5.2%",
+    "claim": {
+     "metric": "delinquency_rate",
+     "period": "2026-Q1",
+     "value": "5.2%"
+    }
+   },
+   "token": {
+    "value": "5.2%",
+    "digest8": "abc"
+   }
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "state": "unrecognized",
+   "reasons": [
+    "TOKEN_SHAPE",
+    "UNRECOGNIZED"
+   ]
+  }
+ },
+ {
+  "id": "disp-contradiction",
+  "family": "display",
+  "input": {
+   "statement": {
+    "value": "5.2%",
+    "claim": {
+     "metric": "delinquency_rate",
+     "period": "2026-Q1",
+     "value": "5.2%"
+    }
+   },
+   "token": {
+    "value": "5.2%",
+    "digest8": "7cede823"
+   },
+   "record": {
+    "verdict_class": "executed",
+    "divergence_class": "scope_creep"
+   }
+  },
+  "expect": {
+   "aggregate": "Failed",
+   "state": "current",
+   "reasons": [
+    "CONTRADICTION"
+   ]
+  }
+ }
+]

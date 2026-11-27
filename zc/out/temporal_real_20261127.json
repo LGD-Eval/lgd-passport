@@ -1,0 +1,11 @@
+{
+ "profile": "zc/time-v1",
+ "temporal": "Passed",
+ "temporal_basis": "anchor",
+ "chain_sha256": "a4aa8eb82f90bb4322e20029afc6319ff908fe88dcf696fc44de1e26e2f959ff",
+ "run_time_commit": "c68c2d8ce25d482a37329116d975c2d4546cbdc4fc8978befef3d07ba5011e97",
+ "reasons": [],
+ "problems": [],
+ "limits": "run_time_commit 只承诺本机记录的 ts；无外部锚时不证明该 ts 真实。",
+ "time_sha256": "673c18661ed49bac46ffbccb460828bf37a83f432fb52ab02496c410244f19e3"
+}

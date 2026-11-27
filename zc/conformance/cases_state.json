@@ -1,0 +1,219 @@
+[
+ {
+  "id": "state-ok",
+  "family": "state",
+  "input": {
+   "checks": [
+    {
+     "id": "c1",
+     "state": "Passed",
+     "outcome_recorded": true
+    },
+    {
+     "id": "c2",
+     "state": "Unestablished",
+     "reason": "evidence_absent",
+     "outcome_recorded": true
+    }
+   ],
+   "combination": {
+    "policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "combination_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "operator_source": "policy"
+   }
+  },
+  "expect": {
+   "contains": []
+  }
+ },
+ {
+  "id": "state-bare-unestablished",
+  "family": "state",
+  "input": {
+   "checks": [
+    {
+     "id": "c1",
+     "state": "Passed",
+     "outcome_recorded": true
+    },
+    {
+     "id": "c2",
+     "state": "Unestablished"
+    }
+   ],
+   "combination": {
+    "policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "combination_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "operator_source": "policy"
+   }
+  },
+  "expect": {
+   "contains": [
+    "R1"
+   ]
+  }
+ },
+ {
+  "id": "state-operator-by-requester",
+  "family": "state",
+  "input": {
+   "checks": [
+    {
+     "id": "c1",
+     "state": "Passed",
+     "outcome_recorded": true
+    },
+    {
+     "id": "c2",
+     "state": "Unestablished",
+     "reason": "evidence_absent",
+     "outcome_recorded": true
+    }
+   ],
+   "combination": {
+    "policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "combination_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "operator_source": "requester"
+   }
+  },
+  "expect": {
+   "contains": [
+    "R2"
+   ]
+  }
+ },
+ {
+  "id": "state-closed-with-open",
+  "family": "state",
+  "input": {
+   "checks": [
+    {
+     "id": "c1",
+     "state": "Passed"
+    }
+   ],
+   "closed": true,
+   "combination": {
+    "policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "combination_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "operator_source": "policy"
+   }
+  },
+  "expect": {
+   "contains": [
+    "R4"
+   ]
+  }
+ },
+ {
+  "id": "state-redaction-spin",
+  "family": "state",
+  "input": {
+   "checks": [
+    {
+     "id": "c1",
+     "state": "Passed",
+     "outcome_recorded": true
+    },
+    {
+     "id": "c2",
+     "state": "Unestablished",
+     "reason": "evidence_absent",
+     "outcome_recorded": true
+    }
+   ],
+   "combination": {
+    "policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "combination_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "operator_source": "policy"
+   },
+   "redactions": [
+    {
+     "path": "x",
+     "rule_id": "PII-EMAIL",
+     "pre_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "post_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   ]
+  },
+  "expect": {
+   "contains": [
+    "R6"
+   ]
+  }
+ },
+ {
+  "id": "state-no-checks",
+  "family": "state",
+  "input": {
+   "combination": {
+    "policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "combination_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "operator_source": "policy"
+   }
+  },
+  "covers": [
+   "R0"
+  ],
+  "expect": {
+   "contains": [
+    "R0"
+   ]
+  }
+ },
+ {
+  "id": "state-retype-no-evidence",
+  "family": "state",
+  "input": {
+   "checks": [
+    {
+     "id": "c1",
+     "state": "Passed",
+     "outcome_recorded": true,
+     "retyped_from": "attested/1",
+     "retyped_to": "typed/1"
+    }
+   ],
+   "combination": {
+    "policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "combination_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "operator_source": "policy"
+   }
+  },
+  "covers": [
+   "R3"
+  ],
+  "expect": {
+   "contains": [
+    "R3"
+   ]
+  }
+ },
+ {
+  "id": "state-refuse-no-receipt",
+  "family": "state",
+  "input": {
+   "checks": [
+    {
+     "id": "c1",
+     "state": "Failed",
+     "outcome_recorded": true,
+     "refused": true
+    }
+   ],
+   "combination": {
+    "policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "combination_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "operator_source": "policy"
+   }
+  },
+  "covers": [
+   "R5"
+  ],
+  "expect": {
+   "contains": [
+    "R5"
+   ]
+  }
+ }
+]

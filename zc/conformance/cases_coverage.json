@@ -1,0 +1,314 @@
+[
+ {
+  "id": "C1-clean",
+  "family": "coverage",
+  "input": {
+   "profile": {
+    "id": "p1",
+    "multiplicity_bound": 1,
+    "skew_seconds": 0
+   },
+   "window": {
+    "start": "2026-11-26T00:00:00Z",
+    "end": "2026-11-26T01:00:00Z"
+   },
+   "activity": [
+    {
+     "object": "orders",
+     "statements": 1
+    }
+   ],
+   "receipts": [
+    {
+     "receipt_id": "R1",
+     "in_window": true,
+     "objects": [
+      "orders"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "outcome": "no-exceptions"
+  }
+ },
+ {
+  "id": "C2-source-no-receipt",
+  "family": "coverage",
+  "input": {
+   "profile": {
+    "id": "p1",
+    "multiplicity_bound": 1,
+    "skew_seconds": 0
+   },
+   "window": {
+    "start": "2026-11-26T00:00:00Z",
+    "end": "2026-11-26T01:00:00Z"
+   },
+   "activity": [
+    {
+     "object": "orders",
+     "statements": 2
+    },
+    {
+     "object": "customers",
+     "statements": 0
+    }
+   ],
+   "receipts": [
+    {
+     "receipt_id": "R1",
+     "in_window": true,
+     "objects": [
+      "orders"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "outcome": "exceptions"
+  }
+ },
+ {
+  "id": "C3-receipt-no-observation",
+  "family": "coverage",
+  "input": {
+   "profile": {
+    "id": "p1",
+    "multiplicity_bound": 1,
+    "skew_seconds": 0
+   },
+   "window": {
+    "start": "2026-11-26T00:00:00Z",
+    "end": "2026-11-26T01:00:00Z"
+   },
+   "activity": [],
+   "receipts": [
+    {
+     "receipt_id": "R1",
+     "in_window": true,
+     "objects": [
+      "orders"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "outcome": "exceptions"
+  }
+ },
+ {
+  "id": "C4-bound-undeclared-must-not-match",
+  "family": "coverage",
+  "input": {
+   "profile": {
+    "id": "p1",
+    "skew_seconds": 0
+   },
+   "window": {
+    "start": "2026-11-26T00:00:00Z",
+    "end": "2026-11-26T01:00:00Z"
+   },
+   "activity": [
+    {
+     "object": "orders",
+     "statements": 1
+    }
+   ],
+   "receipts": [
+    {
+     "receipt_id": "R1",
+     "in_window": true,
+     "objects": [
+      "orders"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "outcome": "exceptions"
+  }
+ },
+ {
+  "id": "C5-no-profile-all-indeterminate",
+  "family": "coverage",
+  "input": {
+   "profile": null,
+   "window": {
+    "start": "2026-11-26T00:00:00Z",
+    "end": "2026-11-26T01:00:00Z"
+   },
+   "activity": [
+    {
+     "object": "orders",
+     "statements": 1
+    }
+   ],
+   "receipts": [
+    {
+     "receipt_id": "R1",
+     "in_window": true,
+     "objects": [
+      "orders"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "outcome": "exceptions"
+  }
+ },
+ {
+  "id": "C6-receipt-just-outside-within-skew",
+  "family": "coverage",
+  "input": {
+   "profile": {
+    "id": "p1",
+    "multiplicity_bound": 2,
+    "skew_seconds": 3
+   },
+   "window": {
+    "start": "2026-11-26T00:00:00Z",
+    "end": "2026-11-26T01:00:00Z"
+   },
+   "activity": [
+    {
+     "object": "orders",
+     "statements": 1
+    }
+   ],
+   "receipts": [
+    {
+     "receipt_id": "R9",
+     "in_window": false,
+     "offset_s": 3,
+     "objects": [
+      "orders"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "outcome": "exceptions"
+  }
+ },
+ {
+  "id": "C7-receipt-far-outside-beyond-skew",
+  "family": "coverage",
+  "input": {
+   "profile": {
+    "id": "p1",
+    "multiplicity_bound": 2,
+    "skew_seconds": 3
+   },
+   "window": {
+    "start": "2026-11-26T00:00:00Z",
+    "end": "2026-11-26T01:00:00Z"
+   },
+   "activity": [
+    {
+     "object": "orders",
+     "statements": 1
+    }
+   ],
+   "receipts": [
+    {
+     "receipt_id": "R9",
+     "in_window": false,
+     "offset_s": 82800,
+     "objects": [
+      "orders"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "outcome": "exceptions"
+  }
+ },
+ {
+  "id": "C8-exclusion-by-declared-rule",
+  "family": "coverage",
+  "input": {
+   "profile": {
+    "id": "p1",
+    "multiplicity_bound": 1,
+    "skew_seconds": 0,
+    "exclusions": [
+     {
+      "rule": "counter-reset-at-bound"
+     }
+    ]
+   },
+   "window": {
+    "start": "2026-11-26T00:00:00Z",
+    "end": "2026-11-26T01:00:00Z"
+   },
+   "activity": [
+    {
+     "object": "orders",
+     "statements": 1
+    }
+   ],
+   "receipts": [
+    {
+     "receipt_id": "R1",
+     "in_window": true,
+     "objects": [
+      "orders"
+     ]
+    }
+   ],
+   "exclusions_applied": {
+    "customers": "counter-reset-at-bound"
+   }
+  },
+  "expect": {
+   "outcome": "no-exceptions"
+  }
+ },
+ {
+  "id": "C9-unreliable-window",
+  "family": "coverage",
+  "input": {
+   "profile": {
+    "id": "p1",
+    "multiplicity_bound": 1,
+    "skew_seconds": 0
+   },
+   "window": {
+    "start": "2026-11-26T00:00:00Z",
+    "end": "2026-11-26T01:00:00Z"
+   },
+   "activity": [],
+   "receipts": [],
+   "window_unreliable": true
+  },
+  "expect": {
+   "outcome": "invalid-window"
+  }
+ },
+ {
+  "id": "C10-exclusion-rule-not-in-profile",
+  "family": "coverage",
+  "input": {
+   "profile": {
+    "id": "p1",
+    "multiplicity_bound": 1,
+    "skew_seconds": 0
+   },
+   "window": {
+    "start": "2026-11-26T00:00:00Z",
+    "end": "2026-11-26T01:00:00Z"
+   },
+   "activity": [],
+   "receipts": [],
+   "exclusions_applied": {
+    "orders": "because-i-say-so"
+   }
+  },
+  "expect": {
+   "error": "EXCLUDE_RULE_NOT_IN_PROFILE"
+  }
+ }
+]

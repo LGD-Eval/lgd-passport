@@ -1,0 +1,754 @@
+[
+ {
+  "id": "composite-ok",
+  "family": "composite",
+  "input": {
+   "typ": "zc.composite.v1",
+   "composite_id": "fdeb49b6652fd70c7c3e19ab890c1e10d9e5940211d000b3240eed11499a0a90",
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "gate/s1",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "8dceca9ca723810bba66046faca542cfe6160fd728dbcc756da0ab67bf791d4655f80582d60269ad9322ffde20b7524d9ca91c3c4172e3abec361e4e0bcbe70c"
+    },
+    {
+     "id": "s2",
+     "subject": "gate/s2",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "bf8c9c95e260fed1bc28ca06149a226c3778fb3053ffe1c3510be3903fb84aad3fdfe5f2272103320cf105c60fa20b7cdae9ef8440ff55f3782af2d8fc06e90d"
+    }
+   ],
+   "receipts": [
+    {
+     "for": "s1",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    },
+    {
+     "for": "s2",
+     "leaf_index": 1,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    }
+   ],
+   "declared_aggregate": "Passed",
+   "log_view": false,
+   "pubkey_hex": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61"
+  },
+  "expect": {
+   "accepted": true
+  }
+ },
+ {
+  "id": "composite-id-mismatch",
+  "family": "composite",
+  "input": {
+   "typ": "zc.composite.v1",
+   "composite_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "gate/s1",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "8dceca9ca723810bba66046faca542cfe6160fd728dbcc756da0ab67bf791d4655f80582d60269ad9322ffde20b7524d9ca91c3c4172e3abec361e4e0bcbe70c"
+    },
+    {
+     "id": "s2",
+     "subject": "gate/s2",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "bf8c9c95e260fed1bc28ca06149a226c3778fb3053ffe1c3510be3903fb84aad3fdfe5f2272103320cf105c60fa20b7cdae9ef8440ff55f3782af2d8fc06e90d"
+    }
+   ],
+   "receipts": [
+    {
+     "for": "s1",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    },
+    {
+     "for": "s2",
+     "leaf_index": 1,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    }
+   ],
+   "declared_aggregate": "Passed",
+   "log_view": false,
+   "pubkey_hex": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61"
+  },
+  "expect": {
+   "accepted": false,
+   "failing_step": "V2 身份"
+  }
+ },
+ {
+  "id": "composite-extra-member",
+  "family": "composite",
+  "input": {
+   "typ": "zc.composite.v1",
+   "composite_id": "fdeb49b6652fd70c7c3e19ab890c1e10d9e5940211d000b3240eed11499a0a90",
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "gate/s1",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "8dceca9ca723810bba66046faca542cfe6160fd728dbcc756da0ab67bf791d4655f80582d60269ad9322ffde20b7524d9ca91c3c4172e3abec361e4e0bcbe70c"
+    },
+    {
+     "id": "s2",
+     "subject": "gate/s2",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "bf8c9c95e260fed1bc28ca06149a226c3778fb3053ffe1c3510be3903fb84aad3fdfe5f2272103320cf105c60fa20b7cdae9ef8440ff55f3782af2d8fc06e90d"
+    }
+   ],
+   "receipts": [
+    {
+     "for": "s1",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    },
+    {
+     "for": "s2",
+     "leaf_index": 1,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    }
+   ],
+   "declared_aggregate": "Passed",
+   "log_view": false,
+   "pubkey_hex": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61",
+   "note": "x"
+  },
+  "expect": {
+   "accepted": false,
+   "failing_step": "V1 结构"
+  }
+ },
+ {
+  "id": "composite-missing-member",
+  "family": "composite",
+  "input": {
+   "typ": "zc.composite.v1",
+   "composite_id": "fdeb49b6652fd70c7c3e19ab890c1e10d9e5940211d000b3240eed11499a0a90",
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "gate/s1",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "8dceca9ca723810bba66046faca542cfe6160fd728dbcc756da0ab67bf791d4655f80582d60269ad9322ffde20b7524d9ca91c3c4172e3abec361e4e0bcbe70c"
+    },
+    {
+     "id": "s2",
+     "subject": "gate/s2",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "bf8c9c95e260fed1bc28ca06149a226c3778fb3053ffe1c3510be3903fb84aad3fdfe5f2272103320cf105c60fa20b7cdae9ef8440ff55f3782af2d8fc06e90d"
+    }
+   ],
+   "receipts": [
+    {
+     "for": "s1",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    },
+    {
+     "for": "s2",
+     "leaf_index": 1,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    }
+   ],
+   "declared_aggregate": "Passed",
+   "pubkey_hex": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61"
+  },
+  "expect": {
+   "accepted": false,
+   "failing_step": "V1 结构"
+  }
+ },
+ {
+  "id": "composite-declared-mismatch",
+  "family": "composite",
+  "input": {
+   "typ": "zc.composite.v1",
+   "composite_id": "d7bdf3930e516867625ca339f5577db3c2ffad8ebefaada3d24822024b600885",
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "gate/s1",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "8dceca9ca723810bba66046faca542cfe6160fd728dbcc756da0ab67bf791d4655f80582d60269ad9322ffde20b7524d9ca91c3c4172e3abec361e4e0bcbe70c"
+    },
+    {
+     "id": "s2",
+     "subject": "gate/s2",
+     "aggregate": "Failed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "b92ad4957cf91245575d333d9efb253e551f35c775e8a5164d589279330944ef0e1d404184f7f43eca21f94289a79247acd0548a64790d4d840b3b70a6b2be02"
+    }
+   ],
+   "receipts": [
+    {
+     "for": "s1",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    },
+    {
+     "for": "s2",
+     "leaf_index": 1,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    }
+   ],
+   "declared_aggregate": "Passed",
+   "log_view": false,
+   "pubkey_hex": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61"
+  },
+  "expect": {
+   "accepted": false,
+   "failing_step": "V6 一致性"
+  }
+ },
+ {
+  "id": "composite-non-monotonic",
+  "family": "composite",
+  "input": {
+   "typ": "zc.composite.v1",
+   "composite_id": "2582f78ecdd509ef3f1aa7609b7596843f61f95e1d112cc9f5f16b1fadb3de4f",
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "gate/s1",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "8dceca9ca723810bba66046faca542cfe6160fd728dbcc756da0ab67bf791d4655f80582d60269ad9322ffde20b7524d9ca91c3c4172e3abec361e4e0bcbe70c"
+    },
+    {
+     "id": "s2",
+     "subject": "gate/s2",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "bf8c9c95e260fed1bc28ca06149a226c3778fb3053ffe1c3510be3903fb84aad3fdfe5f2272103320cf105c60fa20b7cdae9ef8440ff55f3782af2d8fc06e90d"
+    }
+   ],
+   "receipts": [
+    {
+     "for": "s1",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    },
+    {
+     "for": "s2",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    }
+   ],
+   "declared_aggregate": "Passed",
+   "log_view": false,
+   "pubkey_hex": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61"
+  },
+  "expect": {
+   "accepted": false,
+   "failing_step": "V4 收据"
+  }
+ },
+ {
+  "id": "composite-overclaim-complete",
+  "family": "composite",
+  "input": {
+   "typ": "zc.composite.v1",
+   "composite_id": "fdeb49b6652fd70c7c3e19ab890c1e10d9e5940211d000b3240eed11499a0a90",
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "gate/s1",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "8dceca9ca723810bba66046faca542cfe6160fd728dbcc756da0ab67bf791d4655f80582d60269ad9322ffde20b7524d9ca91c3c4172e3abec361e4e0bcbe70c"
+    },
+    {
+     "id": "s2",
+     "subject": "gate/s2",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "bf8c9c95e260fed1bc28ca06149a226c3778fb3053ffe1c3510be3903fb84aad3fdfe5f2272103320cf105c60fa20b7cdae9ef8440ff55f3782af2d8fc06e90d"
+    }
+   ],
+   "receipts": [
+    {
+     "for": "s1",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    },
+    {
+     "for": "s2",
+     "leaf_index": 1,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    }
+   ],
+   "declared_aggregate": "Passed",
+   "log_view": false,
+   "pubkey_hex": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61",
+   "claims_complete": true
+  },
+  "expect": {
+   "accepted": false,
+   "failing_step": "V6 一致性"
+  }
+ },
+ {
+  "id": "composite-unsigned",
+  "family": "composite",
+  "input": {
+   "typ": "zc.composite.v1",
+   "composite_id": "cc26e4a1265c933e87de464ea5e44732fb35f28fe1e68f110454fb1085af4ea1",
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "gate/s1",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    {
+     "id": "s2",
+     "subject": "gate/s2",
+     "aggregate": "Passed"
+    }
+   ],
+   "receipts": [
+    {
+     "for": "s1",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    },
+    {
+     "for": "s2",
+     "leaf_index": 1,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    }
+   ],
+   "declared_aggregate": "Passed",
+   "log_view": false
+  },
+  "expect": {
+   "accepted": false,
+   "failing_step": "V3 签名"
+  }
+ },
+ {
+  "id": "composite-no-receipt",
+  "family": "composite",
+  "input": {
+   "typ": "zc.composite.v1",
+   "composite_id": "06e6e30d6d2c3398db01a16d9d19d025333200708c5050c20183e26438c15a89",
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "gate/s1",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "8dceca9ca723810bba66046faca542cfe6160fd728dbcc756da0ab67bf791d4655f80582d60269ad9322ffde20b7524d9ca91c3c4172e3abec361e4e0bcbe70c"
+    },
+    {
+     "id": "s2",
+     "subject": "gate/s2",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "bf8c9c95e260fed1bc28ca06149a226c3778fb3053ffe1c3510be3903fb84aad3fdfe5f2272103320cf105c60fa20b7cdae9ef8440ff55f3782af2d8fc06e90d"
+    }
+   ],
+   "receipts": [
+    {
+     "for": "s1",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    }
+   ],
+   "declared_aggregate": "Passed",
+   "log_view": false,
+   "pubkey_hex": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61"
+  },
+  "expect": {
+   "accepted": false,
+   "failing_step": "V4 收据"
+  }
+ },
+ {
+  "id": "composite-receipt-dangling",
+  "family": "composite",
+  "input": {
+   "typ": "zc.composite.v1",
+   "composite_id": "99ac905757f7b3a9a6d418b3a0335c4a2131e2d48d677addf36c32343b4f0986",
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "gate/s1",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "8dceca9ca723810bba66046faca542cfe6160fd728dbcc756da0ab67bf791d4655f80582d60269ad9322ffde20b7524d9ca91c3c4172e3abec361e4e0bcbe70c"
+    },
+    {
+     "id": "s2",
+     "subject": "gate/s2",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "bf8c9c95e260fed1bc28ca06149a226c3778fb3053ffe1c3510be3903fb84aad3fdfe5f2272103320cf105c60fa20b7cdae9ef8440ff55f3782af2d8fc06e90d"
+    }
+   ],
+   "receipts": [
+    {
+     "for": "s1",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    },
+    {
+     "for": "s9",
+     "leaf_index": 1,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    }
+   ],
+   "declared_aggregate": "Passed",
+   "log_view": false,
+   "pubkey_hex": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61"
+  },
+  "expect": {
+   "accepted": false,
+   "failing_step": "V5 绑定"
+  }
+ },
+ {
+  "id": "composite-receipt-no-logid",
+  "family": "composite",
+  "input": {
+   "typ": "zc.composite.v1",
+   "composite_id": "344d407493b0dfc307aa10cd5f7796caf0eed5b7b70e751c817dcdf315e7713b",
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "gate/s1",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "8dceca9ca723810bba66046faca542cfe6160fd728dbcc756da0ab67bf791d4655f80582d60269ad9322ffde20b7524d9ca91c3c4172e3abec361e4e0bcbe70c"
+    },
+    {
+     "id": "s2",
+     "subject": "gate/s2",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "bf8c9c95e260fed1bc28ca06149a226c3778fb3053ffe1c3510be3903fb84aad3fdfe5f2272103320cf105c60fa20b7cdae9ef8440ff55f3782af2d8fc06e90d"
+    }
+   ],
+   "receipts": [
+    {
+     "for": "s1",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    },
+    {
+     "for": "s2",
+     "leaf_index": 1,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    }
+   ],
+   "declared_aggregate": "Passed",
+   "log_view": false,
+   "pubkey_hex": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61"
+  },
+  "expect": {
+   "accepted": false,
+   "failing_step": "V5 绑定"
+  }
+ },
+ {
+  "id": "composite-bad-signature",
+  "family": "composite",
+  "input": {
+   "typ": "zc.composite.v1",
+   "composite_id": "3a6943c5ebc60bb67daa09912209b46d90839c67ee7e03877db85c66adb19940",
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "gate/s1",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "8dceca9ca723810bba66046faca542cfe6160fd728dbcc756da0ab67bf791d4655f80582d60269ad9322ffde20b7524d9ca91c3c4172e3abec361e4e0bcbe70c"
+    },
+    {
+     "id": "s2",
+     "subject": "gate/s2",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+   ],
+   "receipts": [
+    {
+     "for": "s1",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    },
+    {
+     "for": "s2",
+     "leaf_index": 1,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    }
+   ],
+   "declared_aggregate": "Passed",
+   "log_view": false,
+   "pubkey_hex": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61"
+  },
+  "expect": {
+   "accepted": false,
+   "failing_step": "V7 真签"
+  }
+ },
+ {
+  "id": "composite-sig-skipped-explicit",
+  "family": "composite",
+  "input": {
+   "typ": "zc.composite.v1",
+   "composite_id": "97be554d888ce74371de5c1c8c3d59fc0db64b2229b772caa7c13392be11f488",
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "gate/s1",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    {
+     "id": "s2",
+     "subject": "gate/s2",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+   ],
+   "receipts": [
+    {
+     "for": "s1",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    },
+    {
+     "for": "s2",
+     "leaf_index": 1,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    }
+   ],
+   "declared_aggregate": "Passed",
+   "log_view": false
+  },
+  "expect": {
+   "accepted": true,
+   "skipped_step": "V7 真签"
+  }
+ },
+ {
+  "id": "composite-sig-half-open",
+  "family": "composite",
+  "input": {
+   "typ": "zc.composite.v1",
+   "composite_id": "0b6cbcd0444b75aa47316f57f6d6f1ce2f42acb3b085de2d6d151f49d052d236",
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "gate/s1",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "8dceca9ca723810bba66046faca542cfe6160fd728dbcc756da0ab67bf791d4655f80582d60269ad9322ffde20b7524d9ca91c3c4172e3abec361e4e0bcbe70c"
+    },
+    {
+     "id": "s2",
+     "subject": "gate/s2",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+   ],
+   "receipts": [
+    {
+     "for": "s1",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    },
+    {
+     "for": "s2",
+     "leaf_index": 1,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    }
+   ],
+   "declared_aggregate": "Passed",
+   "log_view": false,
+   "pubkey_hex": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61"
+  },
+  "expect": {
+   "accepted": false,
+   "failing_step": "V7 真签"
+  }
+ },
+ {
+  "id": "composite-log-view-ok",
+  "family": "composite",
+  "input": {
+   "typ": "zc.composite.v1",
+   "composite_id": "fdeb49b6652fd70c7c3e19ab890c1e10d9e5940211d000b3240eed11499a0a90",
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "gate/s1",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "8dceca9ca723810bba66046faca542cfe6160fd728dbcc756da0ab67bf791d4655f80582d60269ad9322ffde20b7524d9ca91c3c4172e3abec361e4e0bcbe70c"
+    },
+    {
+     "id": "s2",
+     "subject": "gate/s2",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "bf8c9c95e260fed1bc28ca06149a226c3778fb3053ffe1c3510be3903fb84aad3fdfe5f2272103320cf105c60fa20b7cdae9ef8440ff55f3782af2d8fc06e90d"
+    }
+   ],
+   "receipts": [
+    {
+     "for": "s1",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    },
+    {
+     "for": "s2",
+     "leaf_index": 1,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    }
+   ],
+   "declared_aggregate": "Passed",
+   "log_view": false,
+   "pubkey_hex": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61",
+   "log": {
+    "sth": {
+     "tree_size": 2,
+     "root": "edcee4d15139bd5e0b53593a5af89f40fed7b167de9ce6c709691f82809624e7",
+     "ts": "2026-11-27T00:30:00+08:00",
+     "signature": "8e02417beaf67d73e18cf7999604fda550af5483c36668097edd0c45065db9292538dd6389fb980f4dd67cde1d939a502bda02a1102e116d08d35f1f4df4c206"
+    },
+    "pubkey_hex": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61",
+    "entries": [
+     {
+      "for": "s1",
+      "index": 0,
+      "proof": [
+       "39ffbc0eaa95970865e43750149f22ab5791c65ff4f8ea12985639974e10fcfe"
+      ]
+     },
+     {
+      "for": "s2",
+      "index": 1,
+      "proof": [
+       "d4544609dec6141b52af6a932ce69bc53dc92ea5eb8b0bf17c705218b16be8f5"
+      ]
+     }
+    ]
+   }
+  },
+  "expect": {
+   "accepted": true
+  }
+ },
+ {
+  "id": "composite-log-proof-fail",
+  "family": "composite",
+  "input": {
+   "typ": "zc.composite.v1",
+   "composite_id": "fdeb49b6652fd70c7c3e19ab890c1e10d9e5940211d000b3240eed11499a0a90",
+   "statements": [
+    {
+     "id": "s1",
+     "subject": "gate/s1",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "8dceca9ca723810bba66046faca542cfe6160fd728dbcc756da0ab67bf791d4655f80582d60269ad9322ffde20b7524d9ca91c3c4172e3abec361e4e0bcbe70c"
+    },
+    {
+     "id": "s2",
+     "subject": "gate/s2",
+     "aggregate": "Passed",
+     "signature_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+     "sig_hex": "bf8c9c95e260fed1bc28ca06149a226c3778fb3053ffe1c3510be3903fb84aad3fdfe5f2272103320cf105c60fa20b7cdae9ef8440ff55f3782af2d8fc06e90d"
+    }
+   ],
+   "receipts": [
+    {
+     "for": "s1",
+     "leaf_index": 0,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    },
+    {
+     "for": "s2",
+     "leaf_index": 1,
+     "receipt_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+     "log_id": "l"
+    }
+   ],
+   "declared_aggregate": "Passed",
+   "log_view": false,
+   "pubkey_hex": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61",
+   "log": {
+    "sth": {
+     "tree_size": 2,
+     "root": "edcee4d15139bd5e0b53593a5af89f40fed7b167de9ce6c709691f82809624e7",
+     "ts": "2026-11-27T00:30:00+08:00",
+     "signature": "8e02417beaf67d73e18cf7999604fda550af5483c36668097edd0c45065db9292538dd6389fb980f4dd67cde1d939a502bda02a1102e116d08d35f1f4df4c206"
+    },
+    "pubkey_hex": "197f6b23e16c8532c6abc838facd5ea789be0c76b2920334039bfa8b3d368d61",
+    "entries": [
+     {
+      "for": "s1",
+      "index": 0,
+      "proof": [
+       "39ffbc0eaa95970865e43750149f22ab5791c65ff4f8ea12985639974e10fcfe"
+      ]
+     },
+     {
+      "for": "s2",
+      "index": 1,
+      "proof": []
+     }
+    ]
+   }
+  },
+  "expect": {
+   "accepted": false,
+   "failing_step": "V8 日志"
+  }
+ }
+]
