@@ -21,6 +21,16 @@ MUTANTS = [
      "验签整体短路，12 项负控应失败"),
     ("M4-包涵恒真", "return set(child_scopes).issubset(set(parent_scopes))", "return True",
      "把 scope 包涵判定改成恒真（签发期与验证期同时失效），'扩权'负控应失败"),
+    ("M5-请求越权不拦", "if not scope_covers(cur_scope, request_scope):",
+     "if False and not scope_covers(cur_scope, request_scope):",
+     "'请求越权'负控应失败（请求层单独一道，签发期不覆盖它）"),
+    ("M6-错误码吞掉", "self.code = code", "self.code = \"X\"",
+     "把所有拒绝码统一改写，凡带期望错误码的负控应因码不符而失败"),
+    ("M7-撤销不查", "        if e in ids:", "        if False and e in ids:",
+     "撤销清单命中不再拒绝，撤主体/撤根负控应失败"),
+    ("M8-过期不拦", "    if int(body.get(\"exp\", 0)) <= now:",
+     "    if False and int(body.get(\"exp\", 0)) <= now:",
+     "过期令牌不再拒绝，所有过期类负控应失败"),
 ]
 
 
