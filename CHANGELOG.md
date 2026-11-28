@@ -7,6 +7,7 @@
 - **CLI 用法错误不再抛裸栈**（红队 RT-12）：`python -m lgd_passport verify` 不带 `path` 时，旧版在 `__init__.py:861` 抛 `TypeError: expected str, bytes or os.PathLike object, not NoneType`，读起来像库的 bug。现改为打印 `usage: python -m lgd_passport verify <path>` 并以 **rc 1** 退出；`jcs` / `export` 同理。业务判定逻辑一行未动。
 - **candidates 层进入 wheel**：`zc/v2_candidates/` 新增 `jcs_check` / `merkle_root` / `action_ref_dual` 的 Python 与 Node 实现（字节级三分：规范化字节、树根、动作引用双形态）及三份向量（`jcs_vectors.json` / `merkle_vectors.json` / `actionref_vectors.json`），`parity_check.py` 同步扩展。
 - **实测**（本机，干净环境）：`selftest` → `RESULT: 30/30 全部符合预期` rc 0；`verify` / `jcs` 无参 → 用法 + rc 1、无栈；2.0.2 的逐例比对口径（`CASE-LEVEL 106/106 agree`）不变。
+- **发布快照边界**：PyPI 上的 2.0.3 wheel/sdist 构建于 `main@4aafe1c`；构建之后 `main` 上另有候选实现提交（`dup-member` / `nonce-replay` / `recompute-41`），**未进入 2.0.3**，留待 2.0.4。仓库领先于已发布版本，此处如实记录，不以后者冒充前者。
 
 ## 2.0.2 — 2026-11-27
 
