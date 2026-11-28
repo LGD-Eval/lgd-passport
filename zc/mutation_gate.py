@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """变异门（最小版）：证明 selftest 本身会红，而不只是"跑一遍全绿"。
 做法：把源码复制到临时目录，逐种变异，断言 selftest 因此失败；
-未变异时断言 30/30 全绿。任一变异"没让 selftest 变红"即判此门不合格。
+未变异时断言 selftest 全绿且用例数不低于 MIN_CASES（防"偷偷减用例"换绿）。
+任一变异"没让 selftest 变红"即判此门不合格。
 
 用法：python zc/mutation_gate.py [--json out.json]
 退出码：0 = MUTATION-GATE OK n/n
@@ -10,6 +11,7 @@ import json, os, re, shutil, subprocess, sys, tempfile, pathlib
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 SRC = REPO / "src" / "lgd_passport" / "__init__.py"
+MIN_CASES = 33  # 基线条数下限；加用例不必改，删用例会在此处被挡
 
 MUTANTS = [
     ("M1-摘要不校", "if req.get(\"content-digest\") != digest_header(body):",
@@ -64,13 +66,25 @@ def build_tree(mutation=None):
     return root
 
 
+def _baseline_ok(rc, fails, tail):
+    """基线判据：退出 0、无 FAIL 行、输出里的 N/N 两数相等且 N ≥ MIN_CASES。"""
+    if rc != 0 or fails != 0:
+        return False
+    m = re.search(r"RESULT: (\d+)/(\d+)", "".join(tail))
+    if not m:
+        return False
+    a, b = int(m.group(1)), int(m.group(2))
+    return a == b and b >= MIN_CASES
+
+
 def main():
     results = []
     # 基线
     root = build_tree()
     rc, fails, tail = run_selftest(root / "src")
     results.append({"id": "M0-基线", "rc": rc, "fails": fails, "tail": tail,
-                    "expected_red": False, "red_ok": rc == 0 and fails == 0 and any("30/30" in t for t in tail)})
+                    "expected_red": False,
+                    "red_ok": _baseline_ok(rc, fails, tail)})
     shutil.rmtree(root, ignore_errors=True)
 
     for name, old, new, note in MUTANTS:

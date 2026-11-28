@@ -84,12 +84,10 @@ def main():
                      "want": want, "layer": layer,
                      "via": sorted({x for x in fn_names if x in FN_LAYER})})
 
-    per = {k: [r for r in rows if r["layer"] == k] for k in LAYERS}
-    negs = [r for r in rows if r["expect_reject"]]
-
     # 若给了最近一次 selftest 的结构化输出，就把"实际拒绝码"并进清单：
     # 源码里只有 3 条负控声明了期望码，其余只能靠观测——如实区分，不假装都声明过。
     obs = {}
+    obs_layer = {}
     if "--codes" in sys.argv:
         cf = pathlib.Path(sys.argv[sys.argv.index("--codes") + 1])
         if cf.is_file():
@@ -100,6 +98,22 @@ def main():
                 m = re.search(r"如期拒绝\[([A-Z_]+)\]", c.get("detail") or "")
                 if m:
                     obs[c["name"]] = m.group(1)
+                if c.get("layer"):
+                    obs_layer[c["name"]] = c["layer"]
+    # 声明层优先（运行时 rows 里的 layer=），AST 推断值保留做对照
+    mism = []
+    for r in rows:
+        r["layer_inferred"] = r["layer"]
+        decl = obs_layer.get(r["name"])
+        r["layer_declared"] = decl
+        if decl:
+            r["layer"] = decl
+            if decl != r["layer_inferred"]:
+                mism.append("%s：声明 %s，AST 推断 %s" % (r["name"], decl, r["layer_inferred"]))
+        r["layer_source"] = "declared" if decl else "inferred"
+
+    per = {k: [r for r in rows if r["layer"] == k] for k in LAYERS}
+    negs = [r for r in rows if r["expect_reject"]]
     for r in negs:
         r["observed_code"] = obs.get(r["name"])
         r["code_source"] = ("declared" if r["code"] else ("observed" if r["observed_code"] else None))
@@ -116,11 +130,14 @@ def main():
 
     declared = len([r for r in negs if r["code"]])
     observed_only = len([r for r in negs if not r["code"] and r["observed_code"]])
+    layer_declared = len([r for r in rows if r.get("layer_source") == "declared"])
     payload = {
         "manifest": "selftest-layers", "version": 2,
         "layers": LAYERS,
         "codes_source": ("selftest_rows" if obs else "declared-only"),
         "negatives": len(negs), "declared_code": declared, "observed_only": observed_only,
+        "layer_declared": layer_declared, "layer_inferred_only": len(rows) - layer_declared,
+        "inferred_mismatch": mism,
         "counts": {k: {"total": len(per[k]), "negatives": len([r for r in per[k] if r["expect_reject"]])}
                    for k in LAYERS},
         "rows": rows, "problems": fails,
@@ -138,6 +155,10 @@ def main():
         print("PROBLEM", p)
     print(payload["verdict"])
     print("声明的期望码 %d 条；只有观测码 %d 条（这些负控只判'拒了'，未源码声明'为什么拒'）" % (declared, observed_only))
+    print("层由用例自己声明 %d 条 / 靠 AST 推断 %d 条；声明与推断不一致 %d 条"
+          % (layer_declared, len(rows) - layer_declared, len(mism)))
+    for x in mism:
+        print("  DIFF", x)
     return 0 if not fails else 1
 
 

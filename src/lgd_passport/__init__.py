@@ -601,7 +601,7 @@ def run_selftest(as_json=False):
     w = build_world()
     T = w["trust"]
 
-    def case(name, fn, expect_reject, want=None, code=None):
+    def case(name, fn, expect_reject, want=None, code=None, layer=None):
         try:
             fn()
             ok = not expect_reject
@@ -621,26 +621,26 @@ def run_selftest(as_json=False):
                 detail = ("如期拒绝[%s]：%s" % (e.code, e)) if ok else ("误拒：%s" % e)
         except Exception as e:
             ok, detail = False, "异常：%s: %s" % (type(e).__name__, e)
-        rows.append((("PASS" if ok else "FAIL"), name, detail))
+        rows.append((("PASS" if ok else "FAIL"), name, detail, layer))
         return ok
 
     def good():
         verify_request(w["req"], w["method"], w["uri"], w["body"], T, now=w["now"])
 
-    case("正向：两跳委派 + 每请求离线验签", good, False)
+    case("正向：两跳委派 + 每请求离线验签", good, False, layer="L-REQUEST")
 
     case("改实体：body 换了，content-digest 必须不认",
          lambda: verify_request(w["req"], w["method"], w["uri"],
                                 b'{"amount":"1.00"}', T, now=w["now"]),
-         True, "content-digest", code="CONTENT_DIGEST_MISMATCH")
+         True, "content-digest", code="CONTENT_DIGEST_MISMATCH", layer="L-REQUEST")
 
     case("改 URI：签名绑定的目标不对",
          lambda: verify_request(w["req"], w["method"], "https://evil.example/book",
-                                w["body"], T, now=w["now"]), True, "签名不成立", code="REQUEST_SIGNATURE_INVALID")
+                                w["body"], T, now=w["now"]), True, "签名不成立", code="REQUEST_SIGNATURE_INVALID", layer="L-REQUEST")
 
     case("改方法：POST 换 GET",
          lambda: verify_request(w["req"], "GET", w["uri"], w["body"], T, now=w["now"]),
-         True, code="REQUEST_SIGNATURE_INVALID")
+         True, code="REQUEST_SIGNATURE_INVALID", layer="L-REQUEST")
 
     head, pay, sig = w["passport"].split(".")
     tampered = head + "." + b64u(jcs({**json.loads(unb64u(pay)),
@@ -648,29 +648,29 @@ def run_selftest(as_json=False):
     case("篡改护照：责任主体被换成别人",
          lambda: verify_request({**w["req"], "agent-passport": tampered},
                                 w["method"], w["uri"], w["body"], T, now=w["now"]),
-         True, "签名不成立", code="SIGNATURE_INVALID")
+         True, "签名不成立", code="SIGNATURE_INVALID", layer="L-CRYPTO")
 
     old = build_world(now=w["now"] - 7200)
     case("过期护照：exp 已过",
          lambda: verify_request(old["req"], old["method"], old["uri"], old["body"],
-                                old["trust"], now=w["now"]), True, "签名不在生效窗口", code="FRESHNESS_OUT_OF_WINDOW")
+                                old["trust"], now=w["now"]), True, "签名不在生效窗口", code="FRESHNESS_OUT_OF_WINDOW", layer="L-PASSPORT")
 
     stranger = Ed25519PrivateKey.generate()
     fake_root = {"issuer.example": stranger.public_key()}
     case("冒充签发方：换了公钥，旧护照立刻不成立",
          lambda: verify_request(w["req"], w["method"], w["uri"], w["body"],
-                                fake_root, now=w["now"]), True, "签名不成立", code="SIGNATURE_INVALID")
+                                fake_root, now=w["now"]), True, "签名不成立", code="SIGNATURE_INVALID", layer="L-CRYPTO")
 
     case("未登记签发方：不在信任根白名单",
-         lambda: verify_passport(w["passport"], {}, now=w["now"]), True, "信任根", code="ISSUER_UNTRUSTED")
+         lambda: verify_passport(w["passport"], {}, now=w["now"]), True, "信任根", code="ISSUER_UNTRUSTED", layer="L-PASSPORT")
 
     case("签发期扩权：子级要 admin（根授权里没有）",
          lambda: issue_delegation_checked(w, ["read", "pay:booking", "admin"]),
-         True, "扩权", code="UNSPECIFIED")
+         True, "扩权", code="UNSPECIFIED", layer="L-CHAIN")
 
     case("委派期超过上级：3600 > 剩余 3600 内的 7200",
          lambda: issue_delegation_checked(w, ["read"], ttl=7200),
-         True, "超过上级", code="UNSPECIFIED")
+         True, "超过上级", code="UNSPECIFIED", layer="L-CHAIN")
 
     case("委派链断：iss 不是护照主体",
          lambda: verify_request({**w["req"],
@@ -679,7 +679,7 @@ def run_selftest(as_json=False):
                                      "agent:booking-sub", w["sub_jwk"], ["read"],
                                      600, root_jti(w), now=w["now"])},
                                 w["method"], w["uri"], w["body"], T, now=w["now"]),
-         True, "签名不成立", code="SIGNATURE_INVALID")
+         True, "签名不成立", code="SIGNATURE_INVALID", layer="L-CHAIN")
 
     case("委派签名伪造：换了私钥签同一条链",
          lambda: verify_chain(w["passport"],
@@ -687,35 +687,61 @@ def run_selftest(as_json=False):
                                                 "agent:travel-main", "agent:booking-sub",
                                                 w["sub_jwk"], ["read"], 600,
                                                 root_jti(w), now=w["now"])],
-                              ["read"], T, now=w["now"]), True, "签名不成立", code="SIGNATURE_INVALID")
+                              ["read"], T, now=w["now"]), True, "签名不成立", code="SIGNATURE_INVALID", layer="L-CRYPTO")
 
     case("请求越权：链里没有 admin",
          lambda: verify_chain(w["passport"], w["chain"], ["admin"], T, now=w["now"]),
-         True, "越权", code="SCOPE_INSUFFICIENT")
+         True, "越权", code="SCOPE_INSUFFICIENT", layer="L-CHAIN")
 
     case("新鲜度越界：窗口 600s > 300s",
          lambda: resign_with_params(w, sig_params(list(REQUIRED_COMPONENTS),
                                                   w["now"], w["now"] + 600,
                                                   "agent:booking-sub")),
-         True, "新鲜度", code="FRESHNESS_WINDOW_EXCEEDED")
+         True, "新鲜度", code="FRESHNESS_WINDOW_EXCEEDED", layer="L-REQUEST")
 
     case("漏覆盖：签名没覆盖 content-digest",
          lambda: resign_with_params(w, sig_params(["agent-passport", "@method", "@target-uri"],
                                                   w["now"], w["now"] + 120,
                                                   "agent:booking-sub"),
                                     comps=["agent-passport", "@method", "@target-uri"]),
-         True, "未覆盖", code="COVERAGE_MISSING")
+         True, "未覆盖", code="COVERAGE_MISSING", layer="L-CRYPTO")
 
     case("keyid 冒充：自称主 Agent，但签名的是子 Agent 身份",
          lambda: resign_with_params(w, sig_params(list(REQUIRED_COMPONENTS),
                                                   w["now"], w["now"] + 120,
                                                   "agent:travel-main"),
                                     kid="agent:travel-main"),
-         True, "授权链末端", code="ACTOR_MISMATCH")
+         True, "授权链末端", code="ACTOR_MISMATCH", layer="L-CRYPTO")
 
     case("alg 降级：header 写 none",
          lambda: verify_passport(forge_none_passport(w), T, now=w["now"]),
-         True, "alg", code="ALG_NOT_ALLOWED")
+         True, "alg", code="ALG_NOT_ALLOWED", layer="L-STRUCT")
+
+    # —— v2.3 加入：密码层独立负控（造的是签名本身的坏法，不走请求/链逻辑）
+    # 目的：把"密码学这一层自己会拒"单独证一遍，不靠上层带出来。
+
+    def flip_sig():
+        h, b, s = w["passport"].split(".")
+        raw_sig = bytearray(unb64u(s))
+        raw_sig[-1] ^= 0x01
+        verify_passport(h + "." + b + "." + b64u(bytes(raw_sig)), T, now=w["now"])
+
+    case("签名字节翻转：末位一比特被改，必须拒",
+         flip_sig, True, "签名不成立", code="SIGNATURE_INVALID", layer="L-CRYPTO")
+
+    case("换钥验签：typ 对、公钥不是这把，必须拒",
+         lambda: jwt_sig_only(w["passport"], PASSPORT_TYP,
+                              Ed25519PrivateKey.generate().public_key()),
+         True, "签名不成立", code="SIGNATURE_INVALID", layer="L-CRYPTO")
+
+    def foreign_sig():
+        h, b, _ = w["passport"].split(".")
+        other = jwt_encode(json.loads(unb64u(b)), Ed25519PrivateKey.generate(),
+                           PASSPORT_TYP, "issuer.example")
+        verify_passport(h + "." + b + "." + other.split(".")[2], T, now=w["now"])
+
+    case("签名段被人家的签名替换：整段有效但钥不对，必须拒",
+         foreign_sig, True, "签名不成立", code="SIGNATURE_INVALID", layer="L-CRYPTO")
 
     # —— v2 加入：C1 标识可解析 与 C6 吊销离线可判
 
@@ -724,15 +750,15 @@ def run_selftest(as_json=False):
            "org:acme-travel": {"subject_type": "org", "controller": "org:acme-travel"}}
 
     case("C1 正向：命名空间+标识符解析出主体类型与责任主体",
-         lambda: resolve_identifier("agent:booking-sub", reg), False)
+         lambda: resolve_identifier("agent:booking-sub", reg), False, layer="L-STRUCT")
 
     case("C1 语法：大写命名空间不属于语法",
          lambda: resolve_identifier("Agent:Booking", reg), True,
-         code="IDENTIFIER_MALFORMED")
+         code="IDENTIFIER_MALFORMED", layer="L-STRUCT")
 
     case("C1 未登记：语法对、没人认领",
          lambda: resolve_identifier("agent:ghost-sub", reg), True,
-         code="IDENTIFIER_UNRESOLVABLE")
+         code="IDENTIFIER_UNRESOLVABLE", layer="L-STRUCT")
 
     rev_fresh = issue_revocation_list(w["issuer_priv"], "issuer.example",
                                      ["agent:someone-else"], w["now"], 600)
@@ -740,32 +766,32 @@ def run_selftest(as_json=False):
 
     case("C6 正向：清单新鲜，请求照常通过",
          lambda: verify_request(w["req"], w["method"], w["uri"], w["body"], T,
-                                now=w["now"], revocation=rev_body), False)
+                                now=w["now"], revocation=rev_body), False, layer="L-STATE")
 
     case("C6 陈旧：清单超过自报 max_age，先拒清单而不是拒请求",
          lambda: verify_request(w["req"], w["method"], w["uri"], w["body"], T,
                                 now=w["now"] + 7200,
                                 revocation=verify_revocation_list(rev_fresh, T,
                                                                   now=w["now"] + 7200)),
-         True, code="REVOCATION_STALE")
+         True, code="REVOCATION_STALE", layer="L-STATE")
 
     case("C6 自报上限过松：清单说能放 24h，本端只认 1h",
          lambda: verify_revocation_list(
              issue_revocation_list(w["issuer_priv"], "issuer.example", [],
                                    w["now"], 86400), T, now=w["now"]),
-         True, code="REVOCATION_MAX_AGE_TOO_LOOSE")
+         True, code="REVOCATION_MAX_AGE_TOO_LOOSE", layer="L-STATE")
 
     case("C6 撤掉链末端：签名全过，仍必须判失效",
          lambda: verify_request(w["req"], w["method"], w["uri"], w["body"], T,
                                 now=w["now"],
                                 revocation={"entries": ["agent:booking-sub"]}),
-         True, code="REVOKED")
+         True, code="REVOKED", layer="L-STATE")
 
     case("C6 撤根：根 jti 进清单，下游整条链一起失效",
          lambda: verify_request(w["req"], w["method"], w["uri"], w["body"], T,
                                 now=w["now"],
                                 revocation={"entries": [root_jti(w)]}),
-         True, code="REVOKED")
+         True, code="REVOKED", layer="L-STATE")
 
     # —— v2.1 加入：TSL 互操作、护照寿命上限、标识=公钥指纹
 
@@ -773,20 +799,20 @@ def run_selftest(as_json=False):
     tsl_body = verify_status_list(tsl, T, now=w["now"])
 
     case("TSL 正向：下标 2 位为 0，仍有效",
-         lambda: status_list_check(tsl_body, 2), False)
+         lambda: status_list_check(tsl_body, 2), False, layer="L-STATE")
 
     case("TSL 撤销位：下标 3 位为 1",
-         lambda: status_list_check(tsl_body, 3), True, code="REVOKED")
+         lambda: status_list_check(tsl_body, 3), True, code="REVOKED", layer="L-STATE")
 
     case("TSL 过期：清单自身 exp 已过",
-         lambda: verify_status_list(tsl, T, now=w["now"] + 7200), True, code="EXPIRED")
+         lambda: verify_status_list(tsl, T, now=w["now"] + 7200), True, code="EXPIRED", layer="L-STATE")
 
     case("护照寿命超上限：ttl=90000 > 86400",
          lambda: verify_passport(
              issue_passport(w["issuer_priv"], "issuer.example", "agent:travel-main",
                             w["main_priv"].public_key(), "org:acme-travel",
                             ["read"], "sha256:" + "aa" * 32, ttl=90000, now=w["now"]),
-             T, now=w["now"]), True, code="PASSPORT_TTL_EXCEEDED")
+             T, now=w["now"]), True, code="PASSPORT_TTL_EXCEEDED", layer="L-PASSPORT")
 
     # 标识冒充要"签得成立、但指纹对不上"——直接改字段只会先撞签名，测不到这一层
     pay_full = json.loads(unb64u(w["passport"].split(".")[1]))
@@ -794,16 +820,17 @@ def run_selftest(as_json=False):
                           w["issuer_priv"], PASSPORT_TYP, "issuer.example")
     case("标识冒充：签发方签了、但 key_thumbprint 不是这把钥匙的指纹",
          lambda: verify_passport(wrong_id, T, now=w["now"]), True,
-         code="KEY_THUMBPRINT_MISMATCH")
+         code="KEY_THUMBPRINT_MISMATCH", layer="L-CRYPTO")
 
     ok_all = all(r[0] == "PASS" for r in rows)
     if as_json:
         print(json.dumps({"ok": ok_all,
-                          "cases": [{"result": r[0], "name": r[1], "detail": r[2]} for r in rows]},
+                          "cases": [{"result": r[0], "name": r[1], "detail": r[2],
+                                     "layer": r[3]} for r in rows]},
                          ensure_ascii=False, indent=2))
     else:
         for r in rows:
-            print("%-4s %-44s %s" % r)
+            print("%-4s %-44s %s" % r[:3])
         passed = sum(1 for r in rows if r[0] == "PASS")
         print("\nRESULT: %d/%d %s" % (passed, len(rows),
               "全部符合预期（该通的通，该红的红）" if ok_all else "有不符合预期的项"))
