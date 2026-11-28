@@ -874,6 +874,10 @@ def main(argv=None):
     ap.add_argument("path", nargs="?")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
+    # 缺 path 时不得抛裸栈（RT-12）：给出用法并以 1 退出，绝不把"用法错"表现为崩溃。
+    if a.cmd in ("jcs", "export", "verify") and not a.path:
+        print("usage: python -m lgd_passport %s <path>" % a.cmd, file=sys.stderr)
+        return 1
     if a.cmd == "demo":
         return run_demo()
     if a.cmd == "selftest":
