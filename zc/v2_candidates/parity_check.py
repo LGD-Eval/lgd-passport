@@ -29,7 +29,9 @@ def run(cmd):
 ALIAS = {"narrowing_vectors.json": "narrowing.json", "cascade_vectors.json": "cascade-revocation.json",
          "predispatch_vectors.json": "pre-dispatch-authorization.json", "session_vectors.json": "session-gate.json",
          "jcs_vectors.json": "jcs.json", "merkle_vectors.json": "merkle.json",
-         "actionref_vectors.json": "action-ref.json"}
+         "actionref_vectors.json": "action-ref.json",
+         "dup_vectors.json": "dup-member.json", "nonce_vectors.json": "nonce-replay.json",
+         "recompute_vectors.json": "recompute-41.json"}
 
 
 def vec_path(vectors):
@@ -100,7 +102,10 @@ PAIRS = [("narrowing", "narrowing_check.py", "narrowing_check.mjs", "narrowing_v
          ("sessiongate", "session_gate.py", "session_gate.mjs", "session_vectors.json"),
          ("jcs", "jcs_check.py", "jcs_check.mjs", "jcs_vectors.json"),
          ("merkle", "merkle_root.py", "merkle_root.mjs", "merkle_vectors.json"),
-         ("actionref", "action_ref_dual.py", "action_ref_dual.mjs", "actionref_vectors.json")]
+         ("actionref", "action_ref_dual.py", "action_ref_dual.mjs", "actionref_vectors.json"),
+         ("dupmember", "dupmember_check.py", "dupmember_check.mjs", "dup_vectors.json"),
+         ("noncereplay", "nonce_replay.py", "nonce_replay.mjs", "nonce_vectors.json"),
+         ("recompute41", "recompute41.py", "recompute41.mjs", "recompute_vectors.json")]
 
 
 def main():
@@ -132,5 +137,6 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
 
 
