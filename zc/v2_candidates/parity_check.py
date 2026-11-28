@@ -31,7 +31,7 @@ ALIAS = {"narrowing_vectors.json": "narrowing.json", "cascade_vectors.json": "ca
          "jcs_vectors.json": "jcs.json", "merkle_vectors.json": "merkle.json",
          "actionref_vectors.json": "action-ref.json",
          "dup_vectors.json": "dup-member.json", "nonce_vectors.json": "nonce-replay.json",
-         "recompute_vectors.json": "recompute-41.json", "actionref_hist_vectors.json": "actionref-historical.json"}
+         "recompute_vectors.json": "recompute-41.json", "actionref_hist_vectors.json": "actionref-historical.json", "actionref_v2_member_vectors.json": "actionref-v2-members.json"}
 
 
 def vec_path(vectors):
@@ -106,7 +106,8 @@ PAIRS = [("narrowing", "narrowing_check.py", "narrowing_check.mjs", "narrowing_v
          ("dupmember", "dupmember_check.py", "dupmember_check.mjs", "dup_vectors.json"),
          ("noncereplay", "nonce_replay.py", "nonce_replay.mjs", "nonce_vectors.json"),
          ("recompute41", "recompute41.py", "recompute41.mjs", "recompute_vectors.json"),
-         ("actionrefhist", "actionref_historical.py", "actionref_historical.mjs", "actionref_hist_vectors.json")]
+         ("actionrefhist", "actionref_historical.py", "actionref_historical.mjs", "actionref_hist_vectors.json"),
+         ("actionrefmembers", "actionref_v2_members.py", "actionref_v2_members.mjs", "actionref_v2_member_vectors.json")]
 
 
 def main():
@@ -117,7 +118,7 @@ def main():
            "pairs": [one(*p) for p in present],
            "families_run": [p[0] for p in present]}
     res["verdict"] = "PASS" if res["pairs"] and all(p.get("all_same") for p in res["pairs"]) else "FAIL"
-    path = os.path.join(os.path.dirname(vec_path("jcs_vectors.json")), "parity_20261127.json")
+    path = os.environ.get("ZC_PARITY_OUT") or os.path.join(os.path.dirname(vec_path("jcs_vectors.json")), "parity_20261127.json")
     json.dump(res, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     for p in res["pairs"]:
@@ -138,6 +139,7 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
 
 
 
