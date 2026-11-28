@@ -102,6 +102,25 @@ function canon(v) {
   return "{" + keys.map(k => '"' + esc(k) + '":' + canon(v[k])).join(",") + "}";
 }
 
+function loneSurrogate(v) {
+  // 未配对代理必须拒；U+FFFD 替换会改掉签名字节而不报错
+  if (typeof v === "string") {
+    for (let i = 0; i < v.length; i++) {
+      const c = v.charCodeAt(i);
+      if (c >= 0xd800 && c <= 0xdbff) {
+        const n = i + 1 < v.length ? v.charCodeAt(i + 1) : 0;
+        if (n >= 0xdc00 && n <= 0xdfff) { i++; continue; }
+        return true;
+      }
+      if (c >= 0xdc00 && c <= 0xdfff) return true;
+    }
+    return false;
+  }
+  if (Array.isArray(v)) return v.some(loneSurrogate);
+  if (v && typeof v === "object") return Object.keys(v).some((k) => loneSurrogate(k) || loneSurrogate(v[k]));
+  return false;
+}
+
 const file = process.argv[2];
 const asJson = process.argv.includes("--json");
 const vec = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -115,7 +134,11 @@ for (const c of vec.cases) {
     const big = dup ? null : unsafeInt(c.input);
     if (dup) { got = "INVALID"; code = "DUPLICATE_KEY"; }
     else if (big) { got = "INVALID"; code = "INT_UNSAFE"; }
-    else got = canon(JSON.parse(c.input));
+    else {
+      const obj = JSON.parse(c.input);
+      if (loneSurrogate(obj)) { got = "INVALID"; code = "LONE_SURROGATE"; }
+      else got = canon(obj);
+    }
   }
   rows.push({ id: c.id, got, code, ok: got === (want === undefined ? null : want) });
 }

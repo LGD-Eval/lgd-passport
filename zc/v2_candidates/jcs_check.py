@@ -110,6 +110,21 @@ def canon(v) -> str:
     raise TypeError(type(v))
 
 
+def _no_lone_surr(v, where=""):
+    """JSON 文本里未配对的代理必须拒：替换成 U+FFFD 会改变签名字节而不报错"""
+    if isinstance(v, str):
+        for ch in v:
+            if 0xD800 <= ord(ch) <= 0xDFFF:
+                raise ValueError("LONE_SURROGATE:" + where)
+    elif isinstance(v, list):
+        for i, x in enumerate(v):
+            _no_lone_surr(x, where + "[%d]" % i)
+    elif isinstance(v, dict):
+        for k, x in v.items():
+            _no_lone_surr(k, where + ".key")
+            _no_lone_surr(x, where + "." + k)
+
+
 def decide(case):
     cid = case["id"]
     want = case.get("expect")
@@ -117,6 +132,7 @@ def decide(case):
         if case.get("raw_invalid"):
             return {"id": cid, "got": "INVALID", "code": case["raw_invalid"], "ok": want == "INVALID"}
         obj = json.loads(case["input"], object_pairs_hook=_pairs, parse_int=_int, parse_float=_num)
+        _no_lone_surr(obj, "$")
         got = canon(obj)
         return {"id": cid, "got": got, "code": None, "ok": got == want}
     except Dup as e:
