@@ -632,15 +632,15 @@ def run_selftest(as_json=False):
     case("改实体：body 换了，content-digest 必须不认",
          lambda: verify_request(w["req"], w["method"], w["uri"],
                                 b'{"amount":"1.00"}', T, now=w["now"]),
-         True, "content-digest")
+         True, "content-digest", code="CONTENT_DIGEST_MISMATCH")
 
     case("改 URI：签名绑定的目标不对",
          lambda: verify_request(w["req"], w["method"], "https://evil.example/book",
-                                w["body"], T, now=w["now"]), True, "签名不成立")
+                                w["body"], T, now=w["now"]), True, "签名不成立", code="REQUEST_SIGNATURE_INVALID")
 
     case("改方法：POST 换 GET",
          lambda: verify_request(w["req"], "GET", w["uri"], w["body"], T, now=w["now"]),
-         True)
+         True, code="REQUEST_SIGNATURE_INVALID")
 
     head, pay, sig = w["passport"].split(".")
     tampered = head + "." + b64u(jcs({**json.loads(unb64u(pay)),
@@ -648,29 +648,29 @@ def run_selftest(as_json=False):
     case("篡改护照：责任主体被换成别人",
          lambda: verify_request({**w["req"], "agent-passport": tampered},
                                 w["method"], w["uri"], w["body"], T, now=w["now"]),
-         True, "签名不成立")
+         True, "签名不成立", code="SIGNATURE_INVALID")
 
     old = build_world(now=w["now"] - 7200)
     case("过期护照：exp 已过",
          lambda: verify_request(old["req"], old["method"], old["uri"], old["body"],
-                                old["trust"], now=w["now"]), True, "签名不在生效窗口")
+                                old["trust"], now=w["now"]), True, "签名不在生效窗口", code="FRESHNESS_OUT_OF_WINDOW")
 
     stranger = Ed25519PrivateKey.generate()
     fake_root = {"issuer.example": stranger.public_key()}
     case("冒充签发方：换了公钥，旧护照立刻不成立",
          lambda: verify_request(w["req"], w["method"], w["uri"], w["body"],
-                                fake_root, now=w["now"]), True, "签名不成立")
+                                fake_root, now=w["now"]), True, "签名不成立", code="SIGNATURE_INVALID")
 
     case("未登记签发方：不在信任根白名单",
-         lambda: verify_passport(w["passport"], {}, now=w["now"]), True, "信任根")
+         lambda: verify_passport(w["passport"], {}, now=w["now"]), True, "信任根", code="ISSUER_UNTRUSTED")
 
     case("签发期扩权：子级要 admin（根授权里没有）",
          lambda: issue_delegation_checked(w, ["read", "pay:booking", "admin"]),
-         True, "扩权")
+         True, "扩权", code="UNSPECIFIED")
 
     case("委派期超过上级：3600 > 剩余 3600 内的 7200",
          lambda: issue_delegation_checked(w, ["read"], ttl=7200),
-         True, "超过上级")
+         True, "超过上级", code="UNSPECIFIED")
 
     case("委派链断：iss 不是护照主体",
          lambda: verify_request({**w["req"],
@@ -679,7 +679,7 @@ def run_selftest(as_json=False):
                                      "agent:booking-sub", w["sub_jwk"], ["read"],
                                      600, root_jti(w), now=w["now"])},
                                 w["method"], w["uri"], w["body"], T, now=w["now"]),
-         True, "签名不成立")
+         True, "签名不成立", code="SIGNATURE_INVALID")
 
     case("委派签名伪造：换了私钥签同一条链",
          lambda: verify_chain(w["passport"],
@@ -687,35 +687,35 @@ def run_selftest(as_json=False):
                                                 "agent:travel-main", "agent:booking-sub",
                                                 w["sub_jwk"], ["read"], 600,
                                                 root_jti(w), now=w["now"])],
-                              ["read"], T, now=w["now"]), True, "签名不成立")
+                              ["read"], T, now=w["now"]), True, "签名不成立", code="SIGNATURE_INVALID")
 
     case("请求越权：链里没有 admin",
          lambda: verify_chain(w["passport"], w["chain"], ["admin"], T, now=w["now"]),
-         True, "越权")
+         True, "越权", code="SCOPE_INSUFFICIENT")
 
     case("新鲜度越界：窗口 600s > 300s",
          lambda: resign_with_params(w, sig_params(list(REQUIRED_COMPONENTS),
                                                   w["now"], w["now"] + 600,
                                                   "agent:booking-sub")),
-         True, "新鲜度")
+         True, "新鲜度", code="FRESHNESS_WINDOW_EXCEEDED")
 
     case("漏覆盖：签名没覆盖 content-digest",
          lambda: resign_with_params(w, sig_params(["agent-passport", "@method", "@target-uri"],
                                                   w["now"], w["now"] + 120,
                                                   "agent:booking-sub"),
                                     comps=["agent-passport", "@method", "@target-uri"]),
-         True, "未覆盖")
+         True, "未覆盖", code="COVERAGE_MISSING")
 
     case("keyid 冒充：自称主 Agent，但签名的是子 Agent 身份",
          lambda: resign_with_params(w, sig_params(list(REQUIRED_COMPONENTS),
                                                   w["now"], w["now"] + 120,
                                                   "agent:travel-main"),
                                     kid="agent:travel-main"),
-         True, "授权链末端")
+         True, "授权链末端", code="ACTOR_MISMATCH")
 
     case("alg 降级：header 写 none",
          lambda: verify_passport(forge_none_passport(w), T, now=w["now"]),
-         True, "alg")
+         True, "alg", code="ALG_NOT_ALLOWED")
 
     # —— v2 加入：C1 标识可解析 与 C6 吊销离线可判
 
