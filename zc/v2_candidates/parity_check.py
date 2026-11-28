@@ -12,7 +12,7 @@
   python parity_check.py            # 跑两侧 + 反例注入，写 out/parity_20261127.json
 """
 from __future__ import annotations
-import json, os, subprocess, sys
+import json, os, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -46,7 +46,12 @@ def vec_path(vectors):
 
 
 def one(name, py_script, js_script, vectors):
-    vpath = vec_path(vectors)
+    src = vec_path(vectors)
+    # 别让「跑比对」写到证据里：三个导出模式的件会把 --vectors 传进来的文件重写一遍，
+    # 一跑清单就对不上。所以先把向量拷进临时目录，两侧只读副本，反例注入也写副本。
+    work = tempfile.mkdtemp(prefix="parity_")
+    vpath = os.path.join(work, "vectors.json")
+    shutil.copyfile(src, vpath)
     rc1, o1, e1 = run([PY, os.path.join(HERE, py_script), "--vectors", vpath])
     rc2, o2, e2 = run([NODE, os.path.join(HERE, js_script), vpath, "--json"])
     if rc1 != 0 or rc2 != 0:
@@ -81,7 +86,7 @@ def one(name, py_script, js_script, vectors):
                      "same_verdict": same_v, "same_reasons": same_r, "same_layer": same_l, "ok": good})
 
     # 反例注入：把 expect 改错，两侧都必须判不过
-    tampered = os.path.join(os.path.dirname(vpath), "_tampered_" + os.path.basename(vpath))
+    tampered = os.path.join(work, "_tampered_vectors.json")
     vec = json.load(open(vpath, encoding="utf-8"))
     for c in vec["cases"]:
         c["expect"] = "__TAMPERED__"
@@ -118,7 +123,7 @@ def main():
            "pairs": [one(*p) for p in present],
            "families_run": [p[0] for p in present]}
     res["verdict"] = "PASS" if res["pairs"] and all(p.get("all_same") for p in res["pairs"]) else "FAIL"
-    path = os.environ.get("ZC_PARITY_OUT") or os.path.join(os.path.dirname(vec_path("jcs_vectors.json")), "parity_20261127.json")
+    path = os.environ.get("ZC_PARITY_OUT") or os.path.join(tempfile.gettempdir(), "parity_20261127.json")
     json.dump(res, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     for p in res["pairs"]:
