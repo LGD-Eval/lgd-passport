@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.3 — 2026-11-29
+
+两件事：修掉一个陌生人第一分钟就会撞上的用法崩溃；把 `zc/v2_candidates` 的字节级实现（JCS / Merkle / action-ref）带进包里。
+
+- **CLI 用法错误不再抛裸栈**（红队 RT-12）：`python -m lgd_passport verify` 不带 `path` 时，旧版在 `__init__.py:861` 抛 `TypeError: expected str, bytes or os.PathLike object, not NoneType`，读起来像库的 bug。现改为打印 `usage: python -m lgd_passport verify <path>` 并以 **rc 1** 退出；`jcs` / `export` 同理。业务判定逻辑一行未动。
+- **candidates 层进入 wheel**：`zc/v2_candidates/` 新增 `jcs_check` / `merkle_root` / `action_ref_dual` 的 Python 与 Node 实现（字节级三分：规范化字节、树根、动作引用双形态）及三份向量（`jcs_vectors.json` / `merkle_vectors.json` / `actionref_vectors.json`），`parity_check.py` 同步扩展。
+- **实测**（本机，干净环境）：`selftest` → `RESULT: 30/30 全部符合预期` rc 0；`verify` / `jcs` 无参 → 用法 + rc 1、无栈；2.0.2 的逐例比对口径（`CASE-LEVEL 106/106 agree`）不变。
+
 ## 2.0.2 — 2026-11-27
 
 判定口径收紧：不再只看"两侧都是 106 条"，改为**逐例比对**。同时把每次跑的结果存成机器可读回执——这是两家外部模型在红队复审里指出的最弱一环（"条数一致 ≠ 内容一致"、"结果不可被第三方逐条核对"），这一版正面回应。

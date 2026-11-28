@@ -39,6 +39,13 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PublicKey,
 )
 
+try:  # 单一真相源：版本只写在 pyproject，运行期从包元数据读回
+    from importlib.metadata import version as _pkg_version
+
+    __version__ = _pkg_version("lgd-passport")
+except Exception:  # 源码目录直跑（未安装）时元数据不存在
+    __version__ = "0.0.0+source"
+
 PASSPORT_TYP = "agent-passport+jwt"
 DELEGATION_TYP = "agent-delegation+jwt"
 MAX_FRESHNESS = 300  # 秒；draft 要求 expires <= created + 300
@@ -873,7 +880,11 @@ def main(argv=None):
                     default="demo", nargs="?")
     ap.add_argument("path", nargs="?")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--version", action="store_true", help="打印版本后退出（rc 0）")
     a = ap.parse_args(argv)
+    if a.version:
+        print(__version__)
+        return 0
     # 缺 path 时不得抛裸栈（RT-12）：给出用法并以 1 退出，绝不把"用法错"表现为崩溃。
     if a.cmd in ("jcs", "export", "verify") and not a.path:
         print("usage: python -m lgd_passport %s <path>" % a.cmd, file=sys.stderr)
