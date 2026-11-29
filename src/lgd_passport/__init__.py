@@ -56,6 +56,10 @@ REQUIRED_COMPONENTS = ("content-digest", "agent-passport", "@method", "@target-u
 
 REVOCATION_TYP = "agent-revocation+jwt"
 MAX_REVOCATION_AGE = 3600  # 本端可接受的最大陈旧度（秒）；清单自己声明的 max_age 不得超过它
+# selftest 的 skip 预算：0 表示"一条都不许跳过"。
+# 允许 skip 的口径必须靠改这个常量 + 在收尾件写明"为什么这条不可断言"，
+# 不许在用例上随手写 skip_reason 换绿——多一条 skip 会让 selftest 直接判红。
+MAX_SKIP = 0
 IDENT_PATTERN = r"^([a-z][a-z0-9-]{1,31}):([a-z0-9][a-z0-9._-]{0,63})$"
 RESOLUTION_METHOD = "local-registry-v1"
 
@@ -601,7 +605,11 @@ def run_selftest(as_json=False):
     w = build_world()
     T = w["trust"]
 
-    def case(name, fn, expect_reject, want=None, code=None, layer=None):
+    def case(name, fn, expect_reject, want=None, code=None, layer=None, skip_reason=None):
+        if skip_reason:
+            # 声明式跳过：必须带理由，且总条数受 MAX_SKIP 限（当前 0，多一条即判红）
+            rows.append(("SKIP", name, "声明跳过：%s" % skip_reason, layer))
+            return True
         try:
             fn()
             ok = not expect_reject
@@ -822,9 +830,11 @@ def run_selftest(as_json=False):
          lambda: verify_passport(wrong_id, T, now=w["now"]), True,
          code="KEY_THUMBPRINT_MISMATCH", layer="L-CRYPTO")
 
-    ok_all = all(r[0] == "PASS" for r in rows)
+    skipped = [r for r in rows if r[0] == "SKIP"]
+    failed = [r for r in rows if r[0] == "FAIL"]
+    ok_all = (not failed) and len(skipped) <= MAX_SKIP
     if as_json:
-        print(json.dumps({"ok": ok_all,
+        print(json.dumps({"ok": ok_all, "skip": len(skipped), "max_skip": MAX_SKIP,
                           "cases": [{"result": r[0], "name": r[1], "detail": r[2],
                                      "layer": r[3]} for r in rows]},
                          ensure_ascii=False, indent=2))
@@ -832,8 +842,12 @@ def run_selftest(as_json=False):
         for r in rows:
             print("%-4s %-44s %s" % r[:3])
         passed = sum(1 for r in rows if r[0] == "PASS")
-        print("\nRESULT: %d/%d %s" % (passed, len(rows),
-              "全部符合预期（该通的通，该红的红）" if ok_all else "有不符合预期的项"))
+        total = len(rows) - len(skipped)
+        msg = "全部符合预期（该通的通，该红的红）" if ok_all else "有不符合预期的项"
+        if skipped or failed:
+            msg += "；skip %d（预算 %d%s）；FAIL %d" % (
+                len(skipped), MAX_SKIP, "，超预算即判红" if len(skipped) > MAX_SKIP else "，在预算内", len(failed))
+        print("\nRESULT: %d/%d %s" % (passed, total, msg))
     return 0 if ok_all else 1
 
 
