@@ -30,6 +30,7 @@ GATE_REGISTRY = {
     "skip": "SKIP-GATE OK 7/7（预算 0，一条跳过即判红）",
     "corpus-digest": "CORPUS-DIGEST OK 4/4（pin e7ee4bc6…；篡改后拒绝打分）",
     "aps-external": "TOTAL: 97 vectors pass=93 fail=0 skip=4（对方的套件，我方当外人跑）",
+    "doi": "DOI-PROBE OK 3/3（34 个 DOI 全过；占位 1 条已列位置；反例 404）",
     "canon": "cases_canon 19 例（JCS 逐字节）",
     "time": "cases_time 10 例",
     "state": "cases_state 10 例（撤销/状态列表）",
@@ -64,6 +65,8 @@ AXES = [
      "note": "预算 0；skip 档存在但多一条即判红，证明不是靠 skip 换绿"},
     {"axis": "对外部实现的套件当外人跑", "status": "claimed", "gate": "aps-external",
      "note": "APS 97/93/0/4 与变异门 PASSED；只记我方读数，不代表对方采信"},
+    {"axis": "对外引用的 DOI 可解析且号对得上", "status": "claimed", "gate": "doi",
+     "note": "34 个 Zenodo DOI：handle 200 + datacite doi 字段一致 + record id/conceptrecid 对上；反例 404"},
 
     {"axis": "外部真值（这笔交易在现实里真的发生了）", "status": "not_claimed", "gate": None,
      "reason": "协议只证明签名与授权链自洽，不证明链外事实；无任何门能断言现实世界状态",
@@ -74,9 +77,12 @@ AXES = [
     {"axis": "跨实现协议互认（别人实现我方协议并互判）", "status": "not_claimed", "gate": None,
      "reason": "无外部实现素材可比；现有双实现是同一作者的两份代码",
      "owner": "等外部参与者按公开草案实现后做交叉判定"},
-    {"axis": "长期锚定与 DOI 可解析", "status": "not_claimed", "gate": None,
-     "reason": "Zenodo 从本机不可达，DOI 未核；G11 记为 0",
-     "owner": "网络可达后核 DOI 解析与版本同号"},
+    {"axis": "我方自有 DOI 登记与版本同号", "status": "not_claimed", "gate": None,
+     "reason": "已能解析他人 DOI，但我方尚无自注册 Zenodo 记录与版本同号回执；站位锚定走 OTS，不等同 DOI 登记",
+     "owner": "线路与许可确定后按站位机制登记，并与版本同号"},
+    {"axis": "专家签字可校验（G11 = 0，与 DOI 无关）", "status": "not_claimed", "gate": None,
+     "reason": "G11 判 expert/<id>.json 里 independent=true 的专家签字绑住产物 sha256；不可自造，不能被 DOI 可解析替代",
+     "owner": "由无关系专家出具签字并绑定每件产物 sha256"},
 ]
 
 
