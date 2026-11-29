@@ -30,6 +30,7 @@ GATE_REGISTRY = {
     "skip": "SKIP-GATE OK 7/7（预算 0，一条跳过即判红）",
     "corpus-digest": "CORPUS-DIGEST OK 4/4（pin e7ee4bc6…；篡改后拒绝打分）",
     "aps-external": "TOTAL: 97 vectors pass=93 fail=0 skip=4（对方的套件，我方当外人跑）",
+    "aps-unreg": "APS-UNREG OK 46/46 家族（38 家自报 N/M 各行之和 666 不作总数；8 家仅报结论；负控翻 1 条 → rc=1）",
     "doi": "DOI-PROBE OK 3/3（34 个 DOI 全过；占位 1 条已列位置；反例 404）",
     "canon": "cases_canon 19 例（JCS 逐字节）",
     "time": "cases_time 10 例",
@@ -65,6 +66,8 @@ AXES = [
      "note": "预算 0；skip 档存在但多一条即判红，证明不是靠 skip 换绿"},
     {"axis": "对外部实现的套件当外人跑", "status": "claimed", "gate": "aps-external",
      "note": "APS 97/93/0/4 与变异门 PASSED；只记我方读数，不代表对方采信"},
+    {"axis": "对方未登记的家族也逐家跑通（不只啃 manifest 那 13 家）", "status": "claimed", "gate": "aps-unreg",
+     "note": "46 家自带 verify.ts 的未登记家族 46/46 rc=0 且有通过结论；38 家自报 N/M（666 为各行之和），8 家仅报 PASSED；负控翻 1 条 → 5/6 rc=1；此读数不计入对方宣称范围"},
     {"axis": "对外引用的 DOI 可解析且号对得上", "status": "claimed", "gate": "doi",
      "note": "34 个 Zenodo DOI：handle 200 + datacite doi 字段一致 + record id/conceptrecid 对上；反例 404"},
 
