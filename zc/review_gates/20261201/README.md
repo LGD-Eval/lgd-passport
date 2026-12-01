@@ -24,8 +24,10 @@ python standards_check_v5.py --ledger <台账.json> --json REQ12_READING.json
 | `standards_check_v5.py` | 十二门判器（本快照含 2026-12-01 的预扫健壮性修复与 3 条回归投毒样本） |
 | `REQ12_READING_20261201.json` | 44 行台账的逐件逐门读数（sent 24 件，12 门全绿 0 件） |
 | `看板_十二门_20261201.html` | 看板：0 外链、内联 SVG、每图 aria-label、断网可读；第七节画可达性（哪几门自己做不出绿） |
-| `竞品对照_发布前审查门禁_20261201.md` | OpenID / W3C CCG / in-toto / Witness / APS / Sigstore / SPIFFE / OpenSSF / SLSA / SCITT 对照，五轮共 43 条链接当场实测（43/44 命中） |
-| `COMPETITOR_LINKS_20261201.json` | 上述链接的逐条 GET 结果（状态码 + 内容命中 + 字节数），44 条记录 |
+| `竞品对照_发布前审查门禁_20261201.md` | OpenID / W3C CCG / in-toto / Witness / APS / Sigstore / SPIFFE / OpenSSF / SLSA / SCITT / C2PA / ToIP / deps.dev / npm 对照，六轮共 50 条链接当场实测（48/50 命中） |
+| `COMPETITOR_LINKS_20261201.json` | 上述链接的逐条 GET 结果（状态码 + 内容命中 + 字节数），50 条记录 |
+| `registry_20261201.json` | 机器可读名册/分数 API（schema `lgd-registry/1`）：逐件 score/scale、十二门布尔、missing_self / missing_outside、判器与读数 sha256；对应 Scorecard 式「拉一次就能自己算」 |
+| `公开名册_20261201.html` | 可枚举名册页：24 件逐门点阵表 + 3 张内联 SVG（各带 aria-label）+ 0 外链 + 断网可读；A 0 / B 1 / C 2 / D 21 |
 | `竞品对齐_第四轮_20261201.md` | 把「信」拆成 5 个可机判能力（公开可复算分数 / 公开名册 / 透明日志 / 准入策略 / 分级），逐格判「已对齐 / 部分 / 未对齐」，并列可推进动作 |
 | `PUBLIC_GREEN_LIST.json` / `PUBLIC_GREEN_LIST_20261201.md` | 公开通过清单：谁 12 门全绿（本轮 0 件）、谁差哪门、补什么；带判器与读数的 sha256 |
 | `PUBLIC_GREEN_LIST_v2.json` | 分级名册 v2：按过了几门分 A/B/C/D 四级公开（A=全绿 0 件、B=11/12 1 件、C=9–10/12 2 件、D=≤8/12 21 件），并列每件「自己能补」与「须外人」两栏；判据未改 |
@@ -43,6 +45,15 @@ python standards_check_v5.py --ledger <台账.json> --json REQ12_READING.json
 | `门可达性_20261201.md` | 可达性结论：已绿 83/204（40.7%）、缺口 121 格、72 格在陌生人手里 |
 | `发布前审查_九条要求本机实况_20261201.md` | 本机实况与本轮红队发现 |
 | `PUSH6_RECEIPT_20261201.md` | 第六批推送回执：提交号、7 件 blob 与本地 sha256、API 读回与匿名 raw 复核、当日判器读数、没解决什么 |
+
+## 想拿自己那件（脚本版）
+
+```bash
+curl -s https://raw.githubusercontent.com/zhaoxinghua09-cell/lgd-passport/main/zc/review_gates/20261201/registry_20261201.json \
+  | python -c "import json,sys; d=json.load(sys.stdin); print([i for i in d['items'] if i['all_green']])"   # 本快照应输出 []
+```
+
+分数是「过了几门 / 12」，不是质量分；全绿才进通过清单。
 
 ## 口径
 

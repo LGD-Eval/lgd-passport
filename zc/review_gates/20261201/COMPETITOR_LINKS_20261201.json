@@ -315,5 +315,47 @@
     "url": "https://opentimestamps.org/",
     "token": "OpenTimestamps",
     "status": 200
+  },
+  {
+    "url": "https://www.bestpractices.dev/en/projects.json",
+    "token": "[",
+    "bytes": 334288,
+    "status": 200,
+    "content_matched": true
+  },
+  {
+    "url": "https://api.deps.dev/v3alpha/systems/npm/packages/express",
+    "token": "versionKey",
+    "bytes": 66083,
+    "status": 200,
+    "content_matched": true
+  },
+  {
+    "url": "https://scorecard.dev/viewer/",
+    "token": "Scorecard",
+    "bytes": 85766,
+    "status": 200,
+    "content_matched": true
+  },
+  {
+    "url": "https://endoflife.date/api/nodejs.json",
+    "token": "cycle",
+    "bytes": 4764,
+    "status": 200,
+    "content_matched": true
+  },
+  {
+    "url": "https://registry.npmjs.org/-/v1/search?text=in-toto",
+    "token": "objects",
+    "bytes": 254243,
+    "status": 200,
+    "content_matched": true
+  },
+  {
+    "url": "https://spdx.github.io/spdx-spec/",
+    "token": "SPDX",
+    "bytes": 374,
+    "status": 200,
+    "content_matched": false
   }
 ]
