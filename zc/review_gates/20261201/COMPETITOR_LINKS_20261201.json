@@ -245,5 +245,75 @@
     "token": "EUDI",
     "content_matched": false,
     "url": "https://eudi.dev/"
+  },
+  {
+    "bytes": 30003,
+    "content_matched": true,
+    "url": "https://www.bestpractices.dev/en/projects",
+    "token": "Projects",
+    "status": 200
+  },
+  {
+    "bytes": 14135,
+    "content_matched": true,
+    "url": "https://api.securityscorecards.dev/projects/github.com/sigstore/cosign",
+    "token": "score",
+    "status": 200
+  },
+  {
+    "bytes": 139755,
+    "content_matched": true,
+    "url": "https://openssf.org/projects/",
+    "token": "OpenSSF",
+    "status": 200
+  },
+  {
+    "bytes": 61068,
+    "content_matched": true,
+    "url": "https://slsa.dev/spec/v1.0/provenance",
+    "token": "provenance",
+    "status": 200
+  },
+  {
+    "bytes": 508802,
+    "content_matched": true,
+    "url": "https://github.com/sigstore/cosign",
+    "token": "cosign",
+    "status": 200
+  },
+  {
+    "bytes": 237717,
+    "content_matched": true,
+    "url": "https://www.w3.org/TR/vc-di-eddsa/",
+    "token": "EdDSA",
+    "status": 200
+  },
+  {
+    "bytes": 222998,
+    "content_matched": true,
+    "url": "https://datatracker.ietf.org/doc/draft-ietf-oauth-selective-disclosure-jwt/",
+    "token": "Selective Disclosure",
+    "status": 200
+  },
+  {
+    "bytes": 59880,
+    "content_matched": true,
+    "url": "https://www.cisa.gov/sbom",
+    "token": "SBOM",
+    "status": 200
+  },
+  {
+    "bytes": 36824,
+    "content_matched": true,
+    "url": "https://cyclonedx.org/specification/overview/",
+    "token": "CycloneDX",
+    "status": 200
+  },
+  {
+    "bytes": 28217,
+    "content_matched": true,
+    "url": "https://opentimestamps.org/",
+    "token": "OpenTimestamps",
+    "status": 200
   }
 ]
