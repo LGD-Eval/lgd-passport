@@ -130,3 +130,23 @@
 **页与 JSON 同源校验**：`公开名册_20261201.html` 的逐门点阵与 `registry` 的 `gates` 由同一份 `REQ12_READING_20261201.json` 生成；页内 A 0 / B 1 / C 2 / D 21、可自证 204 格已绿 83 格（40.7%）、第三方 72 格，与 `FEASIBILITY_20261201.json` 一致。自检：外链 0、svg 3、aria-label 3、title 288、div 24/24 平衡。
 
 **这批没解决什么**：全绿仍是 0 件；G10 3/24、G11 0/24 不变；真外人实跑仍 0 次。形态对齐不等于内容对齐——A 级为空这件事，页面把它明写在第二节下方，没有藏。
+
+## 十、可复算分数 + 第七轮竞品（提交 `3b9da7ca283459c256407ba0f7f4a918ba857616`）
+
+上一条建议是「给 registry 加版本与变更日志、加一个能被外人跑的复算器」。本轮三件都做了，判据仍未动。
+
+| 文件 | 字节 | sha256[:16] | 是什么 |
+|---|---|---|---|
+| `registry_20261201.json` | 22,485 | `1DEF82BC202FBF38` | 加 `version` 1.0.0 与 `changelog`；逐件字段同上一版 |
+| `verify_registry.py` | 8,306 | `DA0F5D772BC51895` | 独立复算器，自测 **7/7**（1 正样本 + 6 投毒：翻门不翻分／分数 +1／tier 抬档／gate_pass 虚报／totals 虚报／版本不同号） |
+| `REGISTRY_CHANGELOG_20261201.md` | 553 | `CF00979680753ED5` | 版本表与规则：判据或读数变 → 版本加一、追加一行、旧版不覆盖 |
+| `公开名册_20261201.html` | 54,503 | `946D361CA07E1664` | 表头加 `registry v1.0.0（changelog 同号）`；其余同上一版 |
+| `COMPETITOR_LINKS_20261201.json` | 9,883 | `AECEEEB9514AD963` | 并入第七轮 6 条，累计 56 条 / 53 命中 |
+| `竞品对照_发布前审查门禁_20261201.md` | 16,658 | `BBE4F11846C8CD76` | 加第十节：验证器形态 + 我们缺的三格 |
+| `看板_十二门_20261201.html` | 46,628 | `4C25A56FAB2487F4` | 竞品口径改「七轮 56 条 / 53 命中，3 条 404 或跳转页记 FAIL」 |
+
+**复算器实跑**：`python verify_registry.py --registry registry_20261201.json --reading <读数> --judge <判器>` → 打印 `version=1.0.0 items=24 all_green=0 verdict=REFUSE`，随后「复算一致：逐件 score / tier / missing / gate_pass / totals / 排序 / 版本 全部吻合」，exit **0**。投毒样本逐条按预期判红，没有一条是"改了还绿"。
+
+**第七轮探测（6 条，5 命中 1 记 FAIL）**：cosign verify 文档 74,289 B、slsa-verifier 仓 482,366 B、scorecard `checks` 目录 API 41,891 B、in-toto `verifylib.py` 源码直链 56,136 B、OSPS Baseline 9,072 B 全部 200 + 内容命中；`www.w3.org/TR/vc-test-suite/` **404**，记 FAIL。累计 56 条 / 53 命中（第一轮至今三次 FAIL：npm 403、eudi.dev 跳转页、vc-test-suite 404）。
+
+**这批没解决什么**：全绿 0 件、G10 3/24、G11 0/24、真外人实跑 0 次，一个数字都没变；透明日志／准入策略／构建分级三格仍不对齐。可复算这一格是"形态 + 工具"补齐，不是内容补齐。
