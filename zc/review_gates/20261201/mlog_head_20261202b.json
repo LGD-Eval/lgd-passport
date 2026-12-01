@@ -1,0 +1,6 @@
+{
+ "size": 10,
+ "root": "abf149ebe9d56fef60bcf6affbcaf3f968dce0864693f05cde459fc87280b499",
+ "leaf_hash_alg": "sha256(0x00||d)",
+ "node_hash_alg": "sha256(0x01||a||b)"
+}

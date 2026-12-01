@@ -97,6 +97,38 @@ def build(entries):
     return head, {"head": head, "proofs": proofs}
 
 
+def prefix_heads(entries):
+    """每个前缀大小的根：size=k 的头 = 前 k 条重算的根。任何人拿到条目都能逐一重算，对不上即红。
+    注意：这不是 RFC 一致性证明（那种证明只需部分条目）；这里是"拿全量条目重算全部前缀根"的等价检查，
+    强度依赖条目公开，我们正是把条目公开。"""
+    leaves = [leaf_hash(canon(e)) for e in entries]
+    return {"size": len(leaves),
+            "heads": [{"size": k, "root": mth(leaves[:k]).hex()} for k in range(1, len(leaves) + 1)]}
+
+
+def verify_prefixes(entries, prefixes):
+    v = []
+    leaves = [leaf_hash(canon(e)) for e in entries]
+    hs = prefixes.get("heads") or []
+    if prefixes.get("size") != len(leaves):
+        v.append("prefixes.size=%s 与条目数 %d 不符" % (prefixes.get("size"), len(leaves)))
+    if len(hs) != len(leaves):
+        v.append("前缀头条数 %d != 条目数 %d" % (len(hs), len(leaves)))
+    prev = 0
+    for h in hs:
+        k = h.get("size")
+        if not isinstance(k, int) or k <= prev:
+            v.append("前缀 size 不单调递增：%s 在 %s 之后" % (k, prev))
+            break
+        prev = k
+        if k > len(leaves):
+            v.append("前缀 size=%d 越界" % k)
+            continue
+        if h.get("root") != mth(leaves[:k]).hex():
+            v.append("size=%d 的前缀根重算不符（历史可能在这一点被改写）" % k)
+    return v
+
+
 def verify(entries, head, proofs):
     v = []
     leaves = [leaf_hash(canon(e)) for e in entries]
@@ -170,6 +202,17 @@ def selftest():
     # 10) 越界索引
     chk(verify_inclusion(leaf_hash(canon(ents[0])), 9, 9, [], mth([leaf_hash(canon(e)) for e in ents])) is False,
         "越界索引 9/9 → False")
+    # 11) 前缀头：1..9 全部重算一致
+    ph = prefix_heads(ents)
+    chk(verify_prefixes(ents, ph) == [], "前缀根：size 1..9 全部重算一致（%d 个前缀头）" % len(ph["heads"]))
+    # 12) 投毒：改写历史（把第 2 条内容换掉，前缀头不变）
+    t = [dict(e) for e in ents]
+    t[1]["sha256"] = H(b"forged").hexdigest()
+    chk(verify_prefixes(t, ph) != [], "投毒7：改写第 2 条 → 前缀根在 size>=2 处全部对不上")
+    # 13) 投毒：prefix 文件里抬一个早期根
+    ph2 = json.loads(json.dumps(ph))
+    ph2["heads"][2]["root"] = "22" * 32
+    chk(verify_prefixes(ents, ph2) != [], "投毒8：抬 size=3 的根 → 判红")
     print("自测结论：%d/%d 通过" % (ok, total))
     return 0 if ok == total else 1
 
@@ -188,6 +231,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", nargs="?", default="--selftest")
     ap.add_argument("--log"); ap.add_argument("--head"); ap.add_argument("--proofs")
+    ap.add_argument("--prefixes")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest or a.cmd == "--selftest":
@@ -201,11 +245,20 @@ def main():
             json.dump(pr, f, ensure_ascii=False, indent=1)
         print("size=%d root=%s… entries=%d proofs=%d" % (head["size"], head["root"][:16], len(ents), len(pr["proofs"])))
         return 0
+    if a.cmd == "heads":
+        ph = prefix_heads(ents)
+        with open(a.prefixes or a.head, "w", encoding="utf-8") as f:
+            json.dump(ph, f, ensure_ascii=False, indent=1)
+        print("prefix heads=%d 末根=%s…" % (len(ph["heads"]), ph["heads"][-1]["root"][:16]))
+        return 0
     if a.cmd == "verify":
         head = json.load(open(a.head, encoding="utf-8"))
         pr = json.load(open(a.proofs, encoding="utf-8"))
         v = verify(ents, head, pr)
-        print("size=%d root=%s… verify=%s" % (head["size"], head["root"][:16], "FAIL" if v else "OK"))
+        if a.prefixes:
+            v += verify_prefixes(ents, json.load(open(a.prefixes, encoding="utf-8")))
+        print("size=%d root=%s… verify=%s%s" % (head["size"], head["root"][:16], "FAIL" if v else "OK",
+                                                 "（含前缀根）" if a.prefixes else ""))
         for x in v:
             print(" - " + x)
         return 1 if v else 0
