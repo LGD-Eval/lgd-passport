@@ -494,5 +494,59 @@
   "status": 200,
   "content_matched": true,
   "token": "timestamp"
+ },
+ {
+  "url": "https://sum.golang.org/latest",
+  "token": "go.sum database tree",
+  "status": 200,
+  "content_matched": true,
+  "bytes": 188,
+  "round": 10,
+  "fail_note": "第 9 轮该条本机超时，第 10 轮在云主机复测 200 命中（同一端点，两机网络差异）"
+ },
+ {
+  "url": "https://datatracker.ietf.org/doc/html/rfc3161",
+  "token": "Time-Stamp Protocol",
+  "status": 200,
+  "content_matched": true,
+  "bytes": 114403,
+  "round": 10,
+  "fail_note": ""
+ },
+ {
+  "url": "https://freetsa.org/",
+  "token": "TSA",
+  "status": 200,
+  "content_matched": true,
+  "bytes": 32770,
+  "round": 10,
+  "fail_note": ""
+ },
+ {
+  "url": "https://www.iso.org/standard/81230.html",
+  "token": "42001",
+  "status": 403,
+  "content_matched": false,
+  "bytes": 5469,
+  "round": 10,
+  "fail_note": "反爬/需人工确认页，按 G7 记 FAIL，未改 token 凑数"
+ },
+ {
+  "url": "https://artificialintelligenceact.eu/",
+  "token": "AI Act",
+  "status": 200,
+  "content_matched": true,
+  "bytes": 316102,
+  "round": 10,
+  "fail_note": ""
+ },
+ {
+  "url": "https://github.com/google/certificate-transparency-go",
+  "token": "consistency",
+  "status": 200,
+  "content_matched": false,
+  "bytes": 351327,
+  "round": 10,
+  "fail_note": "GitHub 仓页 HTML 未含该 token；按 G7 记 FAIL，不事后换 token"
  }
 ]
