@@ -1,0 +1,1782 @@
+{
+ "generated_at": "2026-12-02T07:13:57+08:00",
+ "source": {
+  "reading": "REQ12_READING_20261202.json",
+  "reading_sha256": "4381bd3e5f3f122c32b136df94cdd1a3b7f7a1a18a3d8f23bef4c90089f4e52b",
+  "registry": "registry_20261201.json",
+  "registry_sha256": "1def82bc202fbf3828c23cafd99329c2855b11fb720f78ad74fd2d820f6f09ea"
+ },
+ "totals": {
+  "sent": 24,
+  "all_green": 0,
+  "total_gaps": 189
+ },
+ "by_gate": {
+  "G1": {
+   "need": 21,
+   "self": 21,
+   "out": 0
+  },
+  "G2": {
+   "need": 19,
+   "self": 19,
+   "out": 0
+  },
+  "G3": {
+   "need": 20,
+   "self": 20,
+   "out": 0
+  },
+  "G4": {
+   "need": 19,
+   "self": 19,
+   "out": 0
+  },
+  "G5": {
+   "need": 23,
+   "self": 0,
+   "out": 23
+  },
+  "G6": {
+   "need": 9,
+   "self": 9,
+   "out": 0
+  },
+  "G7": {
+   "need": 14,
+   "self": 14,
+   "out": 0
+  },
+  "G8": {
+   "need": 12,
+   "self": 12,
+   "out": 0
+  },
+  "G9": {
+   "need": 6,
+   "self": 6,
+   "out": 0
+  },
+  "G10": {
+   "need": 21,
+   "self": 0,
+   "out": 21
+  },
+  "G11": {
+   "need": 24,
+   "self": 0,
+   "out": 24
+  },
+  "G12": {
+   "need": 1,
+   "self": 1,
+   "out": 0
+  }
+ },
+ "items": [
+  {
+   "id": "OUT-20261124-01",
+   "score": 5,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261124-02",
+   "score": 4,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G7",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G7",
+     "gate_name": "引用可直达（S7，200 + 内容标记，分母>0）",
+     "who": "自己",
+     "action": "补 S7 引用直达：每条 200 + 内容标记，分母>0 且等于 universe",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261124-03",
+   "score": 1,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G9",
+    "G10",
+    "G11",
+    "G12"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G6",
+     "gate_name": "外部 AI 全量实跑（S6，与 S1 不同供应商）",
+     "who": "自己",
+     "action": "补 S6 外部 AI 全量实跑：与 S1 不同供应商，落请求/响应摘要与 sha256",
+     "reach": "self"
+    },
+    {
+     "gate": "G7",
+     "gate_name": "引用可直达（S7，200 + 内容标记，分母>0）",
+     "who": "自己",
+     "action": "补 S7 引用直达：每条 200 + 内容标记，分母>0 且等于 universe",
+     "reach": "self"
+    },
+    {
+     "gate": "G9",
+     "gate_name": "外部可及（我方 GitHub 资料匿名可 clone / 可读回，rc 全 0）",
+     "who": "自己",
+     "action": "补外部可及：资料匿名可读回（raw 200 + sha256 对上），或按 type=email 走 EXEMPT",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    },
+    {
+     "gate": "G12",
+     "gate_name": "GitHub 实跑可复现（commands + 30 天内 + 陌生人）",
+     "who": "自己",
+     "action": "补 repo commands + 30 天内 checked_at + commit + clone_source + runner_collaborator=false",
+     "reach": "self"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261124-04",
+   "score": 5,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261124-05",
+   "score": 4,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G7",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G7",
+     "gate_name": "引用可直达（S7，200 + 内容标记，分母>0）",
+     "who": "自己",
+     "action": "补 S7 引用直达：每条 200 + 内容标记，分母>0 且等于 universe",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261124-06",
+   "score": 4,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G7",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G7",
+     "gate_name": "引用可直达（S7，200 + 内容标记，分母>0）",
+     "who": "自己",
+     "action": "补 S7 引用直达：每条 200 + 内容标记，分母>0 且等于 universe",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261124-07",
+   "score": 5,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261124-08",
+   "score": 4,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G8",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G8",
+     "gate_name": "可视化做到最好（S8，≥3 图、0 外链）",
+     "who": "自己",
+     "action": "补 S8 可视化：≥3 图、0 外链、每图有替代文本/可枚举",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261124-09",
+   "score": 4,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G8",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G8",
+     "gate_name": "可视化做到最好（S8，≥3 图、0 外链）",
+     "who": "自己",
+     "action": "补 S8 可视化：≥3 图、0 外链、每图有替代文本/可枚举",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261124-10",
+   "score": 4,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G8",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G8",
+     "gate_name": "可视化做到最好（S8，≥3 图、0 外链）",
+     "who": "自己",
+     "action": "补 S8 可视化：≥3 图、0 外链、每图有替代文本/可枚举",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261124-11",
+   "score": 4,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G8",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G8",
+     "gate_name": "可视化做到最好（S8，≥3 图、0 外链）",
+     "who": "自己",
+     "action": "补 S8 可视化：≥3 图、0 外链、每图有替代文本/可枚举",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261124-13",
+   "score": 7,
+   "missing": [
+    "G1",
+    "G5",
+    "G7",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G7",
+     "gate_name": "引用可直达（S7，200 + 内容标记，分母>0）",
+     "who": "自己",
+     "action": "补 S7 引用直达：每条 200 + 内容标记，分母>0 且等于 universe",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261124-14",
+   "score": 7,
+   "missing": [
+    "G1",
+    "G5",
+    "G7",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G7",
+     "gate_name": "引用可直达（S7，200 + 内容标记，分母>0）",
+     "who": "自己",
+     "action": "补 S7 引用直达：每条 200 + 内容标记，分母>0 且等于 universe",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261124-15",
+   "score": 10,
+   "missing": [
+    "G5",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261124-16",
+   "score": 11,
+   "missing": [
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261124-17",
+   "score": 9,
+   "missing": [
+    "G3",
+    "G5",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261126-01",
+   "score": 2,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G6",
+     "gate_name": "外部 AI 全量实跑（S6，与 S1 不同供应商）",
+     "who": "自己",
+     "action": "补 S6 外部 AI 全量实跑：与 S1 不同供应商，落请求/响应摘要与 sha256",
+     "reach": "self"
+    },
+    {
+     "gate": "G7",
+     "gate_name": "引用可直达（S7，200 + 内容标记，分母>0）",
+     "who": "自己",
+     "action": "补 S7 引用直达：每条 200 + 内容标记，分母>0 且等于 universe",
+     "reach": "self"
+    },
+    {
+     "gate": "G8",
+     "gate_name": "可视化做到最好（S8，≥3 图、0 外链）",
+     "who": "自己",
+     "action": "补 S8 可视化：≥3 图、0 外链、每图有替代文本/可枚举",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261126-02",
+   "score": 2,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G6",
+     "gate_name": "外部 AI 全量实跑（S6，与 S1 不同供应商）",
+     "who": "自己",
+     "action": "补 S6 外部 AI 全量实跑：与 S1 不同供应商，落请求/响应摘要与 sha256",
+     "reach": "self"
+    },
+    {
+     "gate": "G7",
+     "gate_name": "引用可直达（S7，200 + 内容标记，分母>0）",
+     "who": "自己",
+     "action": "补 S7 引用直达：每条 200 + 内容标记，分母>0 且等于 universe",
+     "reach": "self"
+    },
+    {
+     "gate": "G8",
+     "gate_name": "可视化做到最好（S8，≥3 图、0 外链）",
+     "who": "自己",
+     "action": "补 S8 可视化：≥3 图、0 外链、每图有替代文本/可枚举",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261126-03",
+   "score": 2,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G6",
+     "gate_name": "外部 AI 全量实跑（S6，与 S1 不同供应商）",
+     "who": "自己",
+     "action": "补 S6 外部 AI 全量实跑：与 S1 不同供应商，落请求/响应摘要与 sha256",
+     "reach": "self"
+    },
+    {
+     "gate": "G7",
+     "gate_name": "引用可直达（S7，200 + 内容标记，分母>0）",
+     "who": "自己",
+     "action": "补 S7 引用直达：每条 200 + 内容标记，分母>0 且等于 universe",
+     "reach": "self"
+    },
+    {
+     "gate": "G8",
+     "gate_name": "可视化做到最好（S8，≥3 图、0 外链）",
+     "who": "自己",
+     "action": "补 S8 可视化：≥3 图、0 外链、每图有替代文本/可枚举",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261127-02",
+   "score": 1,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G6",
+     "gate_name": "外部 AI 全量实跑（S6，与 S1 不同供应商）",
+     "who": "自己",
+     "action": "补 S6 外部 AI 全量实跑：与 S1 不同供应商，落请求/响应摘要与 sha256",
+     "reach": "self"
+    },
+    {
+     "gate": "G7",
+     "gate_name": "引用可直达（S7，200 + 内容标记，分母>0）",
+     "who": "自己",
+     "action": "补 S7 引用直达：每条 200 + 内容标记，分母>0 且等于 universe",
+     "reach": "self"
+    },
+    {
+     "gate": "G8",
+     "gate_name": "可视化做到最好（S8，≥3 图、0 外链）",
+     "who": "自己",
+     "action": "补 S8 可视化：≥3 图、0 外链、每图有替代文本/可枚举",
+     "reach": "self"
+    },
+    {
+     "gate": "G9",
+     "gate_name": "外部可及（我方 GitHub 资料匿名可 clone / 可读回，rc 全 0）",
+     "who": "自己",
+     "action": "补外部可及：资料匿名可读回（raw 200 + sha256 对上），或按 type=email 走 EXEMPT",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261127-04",
+   "score": 1,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G6",
+     "gate_name": "外部 AI 全量实跑（S6，与 S1 不同供应商）",
+     "who": "自己",
+     "action": "补 S6 外部 AI 全量实跑：与 S1 不同供应商，落请求/响应摘要与 sha256",
+     "reach": "self"
+    },
+    {
+     "gate": "G7",
+     "gate_name": "引用可直达（S7，200 + 内容标记，分母>0）",
+     "who": "自己",
+     "action": "补 S7 引用直达：每条 200 + 内容标记，分母>0 且等于 universe",
+     "reach": "self"
+    },
+    {
+     "gate": "G8",
+     "gate_name": "可视化做到最好（S8，≥3 图、0 外链）",
+     "who": "自己",
+     "action": "补 S8 可视化：≥3 图、0 外链、每图有替代文本/可枚举",
+     "reach": "self"
+    },
+    {
+     "gate": "G9",
+     "gate_name": "外部可及（我方 GitHub 资料匿名可 clone / 可读回，rc 全 0）",
+     "who": "自己",
+     "action": "补外部可及：资料匿名可读回（raw 200 + sha256 对上），或按 type=email 走 EXEMPT",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261127-05",
+   "score": 1,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G6",
+     "gate_name": "外部 AI 全量实跑（S6，与 S1 不同供应商）",
+     "who": "自己",
+     "action": "补 S6 外部 AI 全量实跑：与 S1 不同供应商，落请求/响应摘要与 sha256",
+     "reach": "self"
+    },
+    {
+     "gate": "G7",
+     "gate_name": "引用可直达（S7，200 + 内容标记，分母>0）",
+     "who": "自己",
+     "action": "补 S7 引用直达：每条 200 + 内容标记，分母>0 且等于 universe",
+     "reach": "self"
+    },
+    {
+     "gate": "G8",
+     "gate_name": "可视化做到最好（S8，≥3 图、0 外链）",
+     "who": "自己",
+     "action": "补 S8 可视化：≥3 图、0 外链、每图有替代文本/可枚举",
+     "reach": "self"
+    },
+    {
+     "gate": "G9",
+     "gate_name": "外部可及（我方 GitHub 资料匿名可 clone / 可读回，rc 全 0）",
+     "who": "自己",
+     "action": "补外部可及：资料匿名可读回（raw 200 + sha256 对上），或按 type=email 走 EXEMPT",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261127-06",
+   "score": 1,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G6",
+     "gate_name": "外部 AI 全量实跑（S6，与 S1 不同供应商）",
+     "who": "自己",
+     "action": "补 S6 外部 AI 全量实跑：与 S1 不同供应商，落请求/响应摘要与 sha256",
+     "reach": "self"
+    },
+    {
+     "gate": "G7",
+     "gate_name": "引用可直达（S7，200 + 内容标记，分母>0）",
+     "who": "自己",
+     "action": "补 S7 引用直达：每条 200 + 内容标记，分母>0 且等于 universe",
+     "reach": "self"
+    },
+    {
+     "gate": "G8",
+     "gate_name": "可视化做到最好（S8，≥3 图、0 外链）",
+     "who": "自己",
+     "action": "补 S8 可视化：≥3 图、0 外链、每图有替代文本/可枚举",
+     "reach": "self"
+    },
+    {
+     "gate": "G9",
+     "gate_name": "外部可及（我方 GitHub 资料匿名可 clone / 可读回，rc 全 0）",
+     "who": "自己",
+     "action": "补外部可及：资料匿名可读回（raw 200 + sha256 对上），或按 type=email 走 EXEMPT",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  },
+  {
+   "id": "OUT-20261127-07",
+   "score": 1,
+   "missing": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "G11"
+   ],
+   "actions": [
+    {
+     "gate": "G1",
+     "gate_name": "用专家（S1 双角色 + S10 独立身份 + S11 终审）",
+     "who": "自己",
+     "action": "在行内补 source/l3_authorization 原话（谁授权、哪句、日期），格式：quote + url_or_msgid",
+     "reach": "self"
+    },
+    {
+     "gate": "G2",
+     "gate_name": "走流程（S2 L0–L3 + L3 授权原话）",
+     "who": "自己",
+     "action": "补 S2 需求来源：谁提的、什么场景、验收口径",
+     "reach": "self"
+    },
+    {
+     "gate": "G3",
+     "gate_name": "全面调研（S3，含最好的 + 至少一行不如）",
+     "who": "自己",
+     "action": "补 S3 全面调研：≥1 条最好的做法 + ≥1 行「我们不如它」的明写",
+     "reach": "self"
+    },
+    {
+     "gate": "G4",
+     "gate_name": "红队测试（S4，≥1 条打中并已改）",
+     "who": "自己",
+     "action": "补 S4 红队：至少 1 条真打中（含攻击输入与修复前后对比），只列清单不算",
+     "reach": "self"
+    },
+    {
+     "gate": "G5",
+     "gate_name": "外人全量实跑（S5 + S9，分母>0）",
+     "who": "外人",
+     "action": "跑 OUTSIDER_RUNBOOK：S9 由无关系第三方实跑，回执用 external_receipt_check.py 验；S5 分母>0",
+     "reach": "out"
+    },
+    {
+     "gate": "G6",
+     "gate_name": "外部 AI 全量实跑（S6，与 S1 不同供应商）",
+     "who": "自己",
+     "action": "补 S6 外部 AI 全量实跑：与 S1 不同供应商，落请求/响应摘要与 sha256",
+     "reach": "self"
+    },
+    {
+     "gate": "G7",
+     "gate_name": "引用可直达（S7，200 + 内容标记，分母>0）",
+     "who": "自己",
+     "action": "补 S7 引用直达：每条 200 + 内容标记，分母>0 且等于 universe",
+     "reach": "self"
+    },
+    {
+     "gate": "G8",
+     "gate_name": "可视化做到最好（S8，≥3 图、0 外链）",
+     "who": "自己",
+     "action": "补 S8 可视化：≥3 图、0 外链、每图有替代文本/可枚举",
+     "reach": "self"
+    },
+    {
+     "gate": "G9",
+     "gate_name": "外部可及（我方 GitHub 资料匿名可 clone / 可读回，rc 全 0）",
+     "who": "自己",
+     "action": "补外部可及：资料匿名可读回（raw 200 + sha256 对上），或按 type=email 走 EXEMPT",
+     "reach": "self"
+    },
+    {
+     "gate": "G10",
+     "gate_name": "全量：分母等于 universe",
+     "who": "外人",
+     "action": "全量分母=universe；S5/S6/S7/S9 四域齐，S9 必须第三方；对齐器 universe_align.py 出建议，不代填",
+     "reach": "out"
+    },
+    {
+     "gate": "G11",
+     "gate_name": "专家签字可校验（产物 sha256 绑定）",
+     "who": "外人",
+     "action": "expert/<id>.json：真人独立签字、六步 sequence、产物 sha256 前 16 位绑定",
+     "reach": "out"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-02",
+ "attestation": "隔日复验：同一台账、同一判器，门计数是否变",
+ "ledger": {
+  "path": "D:\\Workbuddy\\发布前审查_20261124_公司机\\外发台账_20261124.json",
+  "bytes": 81596,
+  "sha256": "cf6bc81b32f2e3f6a5c710b742f7c1cf09e5f87b57c5d087e30e8d33884bc325"
+ },
+ "reading_1201": {
+  "sha256": "4381bd3e5f3f122c32b136df94cdd1a3b7f7a1a18a3d8f23bef4c90089f4e52b"
+ },
+ "reading_1202": {
+  "sha256": "4381bd3e5f3f122c32b136df94cdd1a3b7f7a1a18a3d8f23bef4c90089f4e52b"
+ },
+ "identical_gate_sums": true,
+ "identical_n_green": true,
+ "sent": 24,
+ "all_green_1202": 0,
+ "gate_sums": {
+  "G1": 3,
+  "G2": 5,
+  "G3": 4,
+  "G4": 5,
+  "G5": 1,
+  "G6": 15,
+  "G7": 10,
+  "G8": 12,
+  "G9": 18,
+  "G10": 3,
+  "G11": 0,
+  "G12": 23
+ },
+ "n_green_total": 99,
+ "note": "两次读数 sha256 不同只因文件内时间戳字段；逐门求和、逐件 n_green、全绿件数完全一致。",
+ "registry": {
+  "file": "registry_20261201.json",
+  "sha256": "1def82bc202fbf3828c23cafd99329c2855b11fb720f78ad74fd2d820f6f09ea",
+  "version": "1.0.0"
+ },
+ "registry_recompute": {
+  "exit": 0,
+  "last_line": "复算一致：逐件 score / tier / missing / gate_pass / totals / 排序 / 版本 全部吻合"
+ },
+ "verdict": {
+  "result": "REFUSE",
+  "reason": "有已外发件未过 12 门"
+ },
+ "generated_at": "2026-12-02T07:14:39+08:00"
+}

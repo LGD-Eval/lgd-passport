@@ -24,8 +24,11 @@ python standards_check_v5.py --ledger <台账.json> --json REQ12_READING.json
 | `standards_check_v5.py` | 十二门判器（本快照含 2026-12-01 的预扫健壮性修复与 3 条回归投毒样本） |
 | `REQ12_READING_20261201.json` | 44 行台账的逐件逐门读数（sent 24 件，12 门全绿 0 件） |
 | `看板_十二门_20261201.html` | 看板：0 外链、内联 SVG、每图 aria-label、断网可读；第七节画可达性（哪几门自己做不出绿） |
-| `竞品对照_发布前审查门禁_20261201.md` | OpenID / W3C CCG / in-toto / Witness / APS / Sigstore / SPIFFE / OpenSSF / SLSA / SCITT / C2PA / ToIP / deps.dev / npm 对照，七轮共 56 条链接当场实测（53/56 命中，3 条跳转页或 404 记 FAIL） |
-| `COMPETITOR_LINKS_20261201.json` | 上述链接的逐条 GET 结果（状态码 + 内容命中 + 字节数），56 条记录 |
+| `竞品对照_发布前审查门禁_20261201.md` | OpenID / W3C CCG / in-toto / Witness / APS / Sigstore / SPIFFE / OpenSSF / SLSA / SCITT / C2PA / ToIP / deps.dev / npm / Rekor / Trillian 对照，八轮共 61 条链接当场实测（57/61 命中，4 条 404／跳转页／token 未命中记 FAIL） |
+| `COMPETITOR_LINKS_20261201.json` | 上述链接的逐条 GET 结果（状态码 + 内容命中 + 字节数），61 条记录 |
+| `GAP_ACTIONS_20261202.json` | 缺口→动作：24 件逐门给出「补什么、落到哪个文件、自己还是外人」，共 189 格；由读数与 registry 只读生成，不代填、不代签 |
+| `缺口清单_20261202.md` | 上一件的可读版：按门聚合（先补哪门最划算）+ 逐件缺口 + 动作口径 + 边界 |
+| `ATTEST_20261202.json` | 隔日复验：12-01 与 12-02 两次读数逐门求和、逐件 n_green、全绿件数完全相同（sha256 不同只因时间戳字段），registry 复算 exit 0 |
 | `registry_20261201.json` | 机器可读名册/分数 API（schema `lgd-registry/1`，version 1.0.0）：逐件 score/scale、十二门布尔、missing_self / missing_outside、判器与读数 sha256；带 changelog |
 | `verify_registry.py` | registry 独立复算器（自测 7/7：1 正样本 + 6 投毒样本）：翻门不翻分、分数 +1、tier 抬档、gate_pass 虚报、totals 虚报、版本不同号，改一格即红 |
 | `REGISTRY_CHANGELOG_20261201.md` | 版本变更表：判据或读数变则版本加一、追加一行、旧版本不覆盖 |

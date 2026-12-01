@@ -399,5 +399,40 @@
     "status": 404,
     "bytes": 21501,
     "content_matched": false
+  },
+  {
+    "url": "https://rekor.sigstore.dev/api/v1/log",
+    "token": "treeSize",
+    "bytes": 1151,
+    "content_matched": true,
+    "status": 200
+  },
+  {
+    "url": "https://www.rfc-editor.org/rfc/rfc9162.html",
+    "token": "Certificate Transparency",
+    "bytes": 293964,
+    "content_matched": true,
+    "status": 200
+  },
+  {
+    "url": "https://github.com/google/trillian",
+    "token": "Trillian",
+    "bytes": 407637,
+    "content_matched": true,
+    "status": 200
+  },
+  {
+    "url": "https://datatracker.ietf.org/doc/draft-ietf-scitt-architecture/",
+    "token": "SCITT",
+    "bytes": 112808,
+    "content_matched": true,
+    "status": 200
+  },
+  {
+    "url": "https://raw.githubusercontent.com/sigstore/rekor/main/openapi.yaml",
+    "token": "openapi",
+    "bytes": 20620,
+    "content_matched": false,
+    "status": 200
   }
 ]
