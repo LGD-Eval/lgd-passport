@@ -1,0 +1,17 @@
+{
+ "run_at": "2026-12-02 (CST)",
+ "env": {"os": "Linux", "python": "Python 3.12.11", "where": "云主机 vm", "crypto": "cryptography 50.0.2"},
+ "method": "匿名 git clone --depth 1（无凭据）拉 main e2165c44，在 zc/review_gates/20261201/ 内直接跑，不下载任何附加材料",
+ "head_commit": "e2165c441a91d410d3038690c9c271740b73ca24",
+ "results": {
+  "mlog_selftest": "17/17 exit 0",
+  "verify_d_size15": "root=2e7eb7cb… OK（含前缀根）（含一致性证明） exit 0",
+  "consistency_12_to_15": "3 个节点，旧根 b7015137… 与新头一致，RFC 校验 True",
+  "witness_selftest": "7/7 exit 0",
+  "witness_verify_demo_d": "verify=OK exit 0",
+  "witness_verify_wrong_head": "FAIL exit 1，报 '签名里的 size/root 与头里的不符'",
+  "verify_registry": "version=1.0.0 items=24 all_green=0 verdict=REFUSE，复算一致，exit 0"
+ },
+ "key_point": "见证工具在另一台机器、无凭据、无本地私钥的情况下，能把'该过的过、该红的红'都做对——第 6 条是负向用例，证明校验不是摆设",
+ "caveat": "同操作者跨机复核；不构成第三方见证，witnesses 仍为空数组"
+}

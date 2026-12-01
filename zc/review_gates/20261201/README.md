@@ -28,6 +28,7 @@ python standards_check_v5.py --ledger <台账.json> --json REQ12_READING.json
 | `COMPETITOR_LINKS_20261201.json` | 上述链接的逐条 GET 结果（状态码 + 内容命中 + 字节数），61 条记录 |
 | `GAP_ACTIONS_20261202.json` | 缺口→动作：24 件逐门给出「补什么、落到哪个文件、自己还是外人」，共 189 格；由读数与 registry 只读生成，不代填、不代签 |
 | `缺口清单_20261202.md` | 上一件的可读版：按门聚合（先补哪门最划算）+ 逐件缺口 + 动作口径 + 边界 |
+| `MACHINE_CHECKS_20261202.md` | 外人可复算清单：7 条命令 + 7 条实测期望输出（含 1 条负向用例），以及"这些证明不了什么" |
 | `witness.py` / `WITNESS_HOWTO_20261202.md` | Ed25519 见证人工具（keygen/sign/verify，自测 7/7，五条投毒）+ 外人三步说明 |
 | `mlog_20261202d.jsonl` / `mlog_head_20261202d.json` | d 版 15 条，新头 size=15 root=2e7eb7cb…；包含证明+前缀根+RFC 一致性证明全部 OK，附 demo 见证签名（非外部背书） |
 | `mlog_consistency_20261202c.json` / `mlog_20261202c.jsonl` | RFC 9162 §2.1.4 一致性证明（生成+校验，三处核对 fr/sr/sn）；c 版 12 条，8→12 只需 1 个节点；自测 17/17 |
