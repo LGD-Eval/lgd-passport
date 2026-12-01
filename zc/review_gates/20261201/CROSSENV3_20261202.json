@@ -1,0 +1,21 @@
+{
+ "run_at": "2026-12-02 (CST)",
+ "env": {"os": "Linux", "python": "Python 3.12.11", "where": "云主机 vm"},
+ "method": "匿名 git clone --depth 1（无任何凭据）拉 main，取 zc/review_gates/20261201/ 全部文件，在仓内目录直接跑",
+ "head_commit": "20338ed0a1d736f5344f7e378886a2e6faef9956",
+ "files_in_repo": 54,
+ "sha256_prefix": {
+  "mlog.py": "c0a2fbb0047876e8",
+  "mlog_20261202c.jsonl": "906537490551119c",
+  "mlog_consistency_20261202c.json": "eb2e82b46a7d024e",
+  "mlog_head_20261202c.json": "71425bef46cf147c"
+ },
+ "results": {
+  "selftest": "17/17",
+  "verify_c_size12": "root=b70151378d53a4e9… OK（含前缀根）（含一致性证明） exit=0",
+  "verify_b_size10": "root=abf149ebe9d56fef… OK（含前缀根） exit=0",
+  "verify_v1_size8": "root=75b24324f9c3af70… OK exit=0",
+  "consistency_8_to_12": "用已公开的 size-8 头 75b24324… + size-12 头 + 1 个 32 字节节点，RFC 校验返回 True；不需下载 12 条条目"
+ },
+ "caveat": "同操作者跨机复核，不记为无关系第三方实测；一致性证明可被任何人离线复算，但见证人仍为 0"
+}
