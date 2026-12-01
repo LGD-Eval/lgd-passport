@@ -28,6 +28,7 @@ python standards_check_v5.py --ledger <台账.json> --json REQ12_READING.json
 | `COMPETITOR_LINKS_20261201.json` | 上述链接的逐条 GET 结果（状态码 + 内容命中 + 字节数），61 条记录 |
 | `GAP_ACTIONS_20261202.json` | 缺口→动作：24 件逐门给出「补什么、落到哪个文件、自己还是外人」，共 189 格；由读数与 registry 只读生成，不代填、不代签 |
 | `缺口清单_20261202.md` | 上一件的可读版：按门聚合（先补哪门最划算）+ 逐件缺口 + 动作口径 + 边界 |
+| `mlog.py` / `mlog_20261202.jsonl` / `mlog_head_20261202.json` / `mlog_proofs_20261202.json` | 最小可验证透明日志（RFC 6962 风格 Merkle 树 + 包含证明，自测 10/10）：8 条已发布产物哈希、树头 `size=8 root=75b24324…`、逐条证明；外人可离线重算 |
 | `ATTEST_20261202.json` | 隔日复验：12-01 与 12-02 两次读数逐门求和、逐件 n_green、全绿件数完全相同（sha256 不同只因时间戳字段），registry 复算 exit 0 |
 | `CROSSENV_RUN_20261202.json` / `.md` | 跨机复核：Linux 云主机 + Python 3.12 + 匿名 clone 复跑，selftest 7/7、registry 复算 exit 0、sha256 与页头一致；明确标注「同操作者，不算外人实测」 |
 | `registry_20261201.json` | 机器可读名册/分数 API（schema `lgd-registry/1`，version 1.0.0）：逐件 score/scale、十二门布尔、missing_self / missing_outside、判器与读数 sha256；带 changelog |
@@ -68,3 +69,4 @@ python -c "import json;d=json.load(open('registry_20261201.json',encoding='utf-8
 - 只判「这一件能不能出」，不判「你尽力了」。
 - 门禁自己也被攻：改判器必须同时加回归投毒样本，否则视为未完成。
 - 对外不写「唯一/首创/无人做到/断崖式领先/全部通过」。
+

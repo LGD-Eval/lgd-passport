@@ -1,0 +1,90 @@
+{
+ "head": {
+  "size": 8,
+  "root": "75b24324f9c3af702060b7ebc82552302b264ba3d4e6ed46210542506cd87d8b",
+  "leaf_hash_alg": "sha256(0x00||d)",
+  "node_hash_alg": "sha256(0x01||a||b)"
+ },
+ "proofs": [
+  {
+   "index": 0,
+   "seq": 0,
+   "size": 8,
+   "path": [
+    "cf9af18633c276b407e5d7659049515e805905ccfce76e5fbb1d586c6375f1d0",
+    "54a442fae4dab3dedeb2460b71b57835887edece2ef3c9ecef0b360f6d1db064",
+    "9c087f8d49330aecc1f32aff9e2ea95dc6c9c01c8ea273c84a31d0fa77a24762"
+   ]
+  },
+  {
+   "index": 1,
+   "seq": 1,
+   "size": 8,
+   "path": [
+    "cef72e289a6ae6a33e242c8ada68103ca5062e2598878554e9fec7d0eb69e5c4",
+    "54a442fae4dab3dedeb2460b71b57835887edece2ef3c9ecef0b360f6d1db064",
+    "9c087f8d49330aecc1f32aff9e2ea95dc6c9c01c8ea273c84a31d0fa77a24762"
+   ]
+  },
+  {
+   "index": 2,
+   "seq": 2,
+   "size": 8,
+   "path": [
+    "6f9058da330836ff8a73835b5c0328db15a6818b4d698f5707bc4148bcdfacfb",
+    "ff9472990cc4e563dfed01a1672d8ad93d7101c31b6c10c887e3458d441fae4a",
+    "9c087f8d49330aecc1f32aff9e2ea95dc6c9c01c8ea273c84a31d0fa77a24762"
+   ]
+  },
+  {
+   "index": 3,
+   "seq": 3,
+   "size": 8,
+   "path": [
+    "58e082b6656e267a5d5fecd0edcdb99a1187de6be620e6f8c1a765e6250e7d23",
+    "ff9472990cc4e563dfed01a1672d8ad93d7101c31b6c10c887e3458d441fae4a",
+    "9c087f8d49330aecc1f32aff9e2ea95dc6c9c01c8ea273c84a31d0fa77a24762"
+   ]
+  },
+  {
+   "index": 4,
+   "seq": 4,
+   "size": 8,
+   "path": [
+    "aabc1ba3c6568e9607fa4b09fa87b9415317ec272863400b20cc82733ca92b68",
+    "f1d0531aef96c9f4d5f693c3cf3cbb4f3391322687602309c5be994cdf401035",
+    "a8e2ab7371ad2cbfb3827f40641c8d44984fac6e6a2b245cf4687ccde87fe9f9"
+   ]
+  },
+  {
+   "index": 5,
+   "seq": 5,
+   "size": 8,
+   "path": [
+    "de01dba9885eaa11ae765adeff7e6f115e70468583f81faea2fe2b5c0ff5bdd5",
+    "f1d0531aef96c9f4d5f693c3cf3cbb4f3391322687602309c5be994cdf401035",
+    "a8e2ab7371ad2cbfb3827f40641c8d44984fac6e6a2b245cf4687ccde87fe9f9"
+   ]
+  },
+  {
+   "index": 6,
+   "seq": 6,
+   "size": 8,
+   "path": [
+    "660efd4369ab3132c443e761e1e976c41e39c5336566d7eeacee504ca6b2aad7",
+    "b0313061518f221aa26d4f557987810672212196aea50bae335cc400bfbbf4bd",
+    "a8e2ab7371ad2cbfb3827f40641c8d44984fac6e6a2b245cf4687ccde87fe9f9"
+   ]
+  },
+  {
+   "index": 7,
+   "seq": 7,
+   "size": 8,
+   "path": [
+    "e78f5d4055d47b6e52ee29faec100b1d1327e70519d5b6a17fa9fa64afe4cefd",
+    "b0313061518f221aa26d4f557987810672212196aea50bae335cc400bfbbf4bd",
+    "a8e2ab7371ad2cbfb3827f40641c8d44984fac6e6a2b245cf4687ccde87fe9f9"
+   ]
+  }
+ ]
+}
