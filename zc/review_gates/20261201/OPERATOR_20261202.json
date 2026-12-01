@@ -9,7 +9,7 @@
   }
  ],
  "witnesses": [],
- "witness_policy": "未设外部见证人。任何人可自行复算全部前缀根与树头；但“第三方独立签署树头”目前为空，故透明日志只算部分对齐。",
+ "witness_policy": "机制已就绪（见证人可自行生成密钥、签树头、验证；自测 7/7），但至今没有任何外部见证人签署，witnesses 仍为空数组。demo 签名由运营方自己的密钥所签，只算演示，不构成第三方背书。",
  "entry_count": 12,
  "heads": {
   "size_8": "75b24324f9c3af702060b7ebc82552302b264ba3d4e6ed46210542506cd87d8b",
@@ -30,5 +30,12 @@
   "consistency_rfc9162": true,
   "external_witness": false,
   "timestamp_anchor": false
+ },
+ "witness_tooling": {
+  "tool": "witness.py (Ed25519)",
+  "howto": "WITNESS_HOWTO_20261202.md",
+  "demo_signature": "witness_demo_sig_20261202.json",
+  "demo_is_external": false,
+  "steps_for_outsider": 3
  }
 }

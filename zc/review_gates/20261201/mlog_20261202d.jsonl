@@ -1,0 +1,15 @@
+{"bytes":22485,"date":"2026-12-02","name":"registry_20261201.json","seq":0,"sha256":"1def82bc202fbf3828c23cafd99329c2855b11fb720f78ad74fd2d820f6f09ea"}
+{"bytes":8306,"date":"2026-12-02","name":"verify_registry.py","seq":1,"sha256":"da0f5d772bc51895eb26e282c750acf98527f56bb4ee77ec2f4f04148ab07dba"}
+{"bytes":54503,"date":"2026-12-02","name":"公开名册_20261201.html","seq":2,"sha256":"946d361ca07e16648e54d78fdb90fd916986484503da2020ba8c9778a1e6324d"}
+{"bytes":55700,"date":"2026-12-02","name":"GAP_ACTIONS_20261202.json","seq":3,"sha256":"3dfd914577784eaaa68e041418bcacf0f386a0c4d6c6e8ee15649499aa0528c0"}
+{"bytes":1411,"date":"2026-12-02","name":"ATTEST_20261202.json","seq":4,"sha256":"e67d22003d73247f62f2d16a1c5a2d0ace64cf01a16c00f019003ed988b9fa08"}
+{"bytes":1267,"date":"2026-12-02","name":"CROSSENV_RUN_20261202.json","seq":5,"sha256":"df286be92885454909d8dd45698422fbadcadcc6c84d7837da57e5a7ee0dd05d"}
+{"bytes":18851,"date":"2026-12-02","name":"竞品对照_发布前审查门禁_20261201.md","seq":6,"sha256":"45192e487785a30f9c9644cf637913b615fc4faf7658b40ab38b526faf4f3576"}
+{"bytes":1270,"date":"2026-12-02","name":"CROSSENV_RUN_20261202.md","seq":7,"sha256":"d3d6a881c91e8d59adae35c882abdfa0d6db41aeb0f123984909a9ce463c9c9a"}
+{"bytes":11007,"date":"2026-12-02","name":"mlog.py@b","seq":8,"sha256":"9e854e71536f389acf9ef9be0e25e57329a48da020f2b0a4d43491fa014a3a67"}
+{"bytes":873,"date":"2026-12-02","name":"mlog_prefix_heads_20261202.json@b","seq":9,"sha256":"00a872d893087244838babd730ba54c7c4f7b2501b39b2425ddf64d0cd7a73f2"}
+{"bytes":17101,"date":"2026-12-02","name":"mlog.py@c","seq":10,"sha256":"c0a2fbb0047876e83cf77dd012230e397fdfb5fcdd9eb42e161e821740ac872a"}
+{"bytes":4590,"date":"2026-12-02","name":"mlog_consistency_20261202.json@c","seq":11,"sha256":"e5e2ead83cdf749fe70ca436c4165ca249384d9e50721c7cb0c7dfc76e7a1962"}
+{"bytes":6650,"date":"2026-12-02","name":"witness.py@d","seq":12,"sha256":"7035ca77686b3d21c3d74b7f05d69247ca6b4e418e0dfcda69607adc543a2f51"}
+{"bytes":2067,"date":"2026-12-02","name":"WITNESS_HOWTO_20261202.md@d","seq":13,"sha256":"fe88ce9f98a11135812c852c41061fcbf1635567eb1258278e90972546c96059"}
+{"bytes":411,"date":"2026-12-02","name":"witness_demo_sig_20261202.json@d","seq":14,"sha256":"3be3b55b53353302bc422f70215733e8e9045b517576fb89a0c5a51e4d414d13"}

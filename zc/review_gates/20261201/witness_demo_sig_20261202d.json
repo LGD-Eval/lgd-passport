@@ -1,0 +1,10 @@
+{
+ "log_id": "lgd-passport-main",
+ "size": 15,
+ "root": "2e7eb7cb284aac3e5d4d320e739a671f09b464a06431f3565d9bf655f65f7ce1",
+ "alg": "Ed25519",
+ "witness_name": "operator-demo",
+ "public_key_hex": "525265bea3f9df68db1ff772a32092e225db1f3e90596e449cb75b100d60bbdb",
+ "signed_at": "2026-12-02",
+ "signature_b64": "uCOvkgS8tGqR+Hosq/0I3i8Ssr9wqnNgg4D8Ig50ntlQXqWplEwqDc1sRZc77DknWWCaflvukAeqV4Ae2R/8Dg=="
+}

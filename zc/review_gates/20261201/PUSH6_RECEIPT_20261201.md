@@ -296,3 +296,23 @@
 这三代同时可验，等于把「追加不破坏历史」从口号变成了别人能复算的事实。记录 `CROSSENV3_20261202.json`；仍属同操作者跨机复核，不是外人实测。
 
 **没变**：见证 0、时间锚 0、全绿 0 件。
+
+## 十九、见证机制 + d 版日志 15 条
+
+**新增能力**：`witness.py`（6,650 B，sha256[:16]=`7035CA77686B3D21`，自测 **7/7**，五条投毒）——见证人可自行 `keygen` → `sign` → `verify`，签名只绑 `log_id/size/root`，不需下载条目。`WITNESS_HOWTO_20261202.md` 给出外人三步。
+
+**演示签名（明确标 demo，不算背书）**：`witness_demo_sig_20261202.json`（size 12）、`witness_demo_sig_20261202d.json`（size 15）；`OPERATOR` 里 `witnesses` 仍空、`demo_is_external=false`。
+
+**d 版日志**：15 条，新头 `size=15 root=2e7eb7cb284aac3e5d4d320e739a671f09b464a06431f3565d9bf655f65f7ce1`；包含证明 15/15、前缀根 1..15、一致性 14 步 → verify OK（exit 0）。
+
+| 文件 | 字节 | sha256[:16] |
+|---|---|---|
+| `mlog_20261202d.jsonl` | 2,305 | `AB92A0DEC33FD11A` |
+| `mlog_head_20261202d.json` | 174 | `61EB56F78829ADDB` |
+| `mlog_proofs_20261202d.json` | 5,669 | `D37431623AC332CF` |
+| `mlog_prefix_heads_20261202d.json` | 1,615 | `67DC7B8AEE76800D` |
+| `mlog_consistency_20261202d.json` | 7,464 | `72C322A832FE0443` |
+| `mlog_latest.txt`（含 witness 命令） | 444 | `1160CF3376E5218F` |
+| `OPERATOR_20261202.json`（witness_tooling） | 1,704 | `A52F14CD870109C8` |
+
+**没变**：见证人 0、时间锚 0、全绿 0 件、G10 3/24、G11 0/24。
