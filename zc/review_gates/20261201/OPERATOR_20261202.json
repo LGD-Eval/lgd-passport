@@ -10,13 +10,25 @@
  ],
  "witnesses": [],
  "witness_policy": "未设外部见证人。任何人可自行复算全部前缀根与树头；但“第三方独立签署树头”目前为空，故透明日志只算部分对齐。",
- "entry_count": 10,
+ "entry_count": 12,
  "heads": {
   "size_8": "75b24324f9c3af702060b7ebc82552302b264ba3d4e6ed46210542506cd87d8b",
-  "size_10": "abf149ebe9d56fef60bcf6affbcaf3f968dce0864693f05cde459fc87280b499"
+  "size_10": "abf149ebe9d56fef60bcf6affbcaf3f968dce0864693f05cde459fc87280b499",
+  "size_12_current": "b70151378d53a4e91e5039fc145ce4e461b17bfdd79df3ac4318fb33e0e5ca52"
  },
  "append_only": true,
  "declared_at": "2026-12-02",
  "machine_readable_head": "mlog_latest.txt",
- "note": "本文件是自报，不是第三方背书；空字段照实留空，不虚构“已有多方见证”。"
+ "note": "本文件是自报，不是第三方背书；空字段照实留空，不虚构“已有多方见证”。一致性证明按 RFC 9162 §2.1.4.1/§2.1.4.2 生成与校验，可只凭旧根新根与 O(log n) 个节点判定；但见证人仍为 0，时间锚仍未打。",
+ "added_since_size_10": [
+  "mlog.py@c（第 3 版，加 RFC 9162 一致性证明）",
+  "mlog_consistency_20261202.json（size 1..10 的一致性证明）"
+ ],
+ "proof_kinds": {
+  "inclusion": true,
+  "prefix_heads": true,
+  "consistency_rfc9162": true,
+  "external_witness": false,
+  "timestamp_anchor": false
+ }
 }

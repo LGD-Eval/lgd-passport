@@ -87,6 +87,122 @@ def verify_inclusion(leaf: bytes, index: int, size: int, proof, root: bytes) -> 
     return sn == 0 and r == root
 
 
+def _sub_consistency(m: int, leaves, b: bool) -> list:
+    """RFC 6962 风格子证明：b=True 表示"调用方已有旧根"，不必把旧根写进证明。"""
+    n = len(leaves)
+    if m == n:
+        return [] if b else [mth(leaves)]
+    k = 1
+    while k * 2 < n:
+        k *= 2
+    if m <= k:
+        return _sub_consistency(m, leaves[:k], b) + [mth(leaves[k:])]
+    return _sub_consistency(m - k, leaves[k:], False) + [mth(leaves[:k])]
+
+
+def consistency_proof(m: int, leaves) -> list:
+    """从旧树（前 m 条）到新树的一致性证明：只给 O(log n) 个节点，验方可自行判定"旧根确实是新树的子前缀\""""
+    n = len(leaves)
+    if m <= 0 or m > n:
+        return []
+    if m == n:
+        return []
+    return _sub_consistency(m, leaves, True)
+
+
+def _consume_consistency(m: int, n: int, proof, pos: int, b: bool, root_if_b):
+    """保留（未用于最终校验），仅作算法演进留痕。"""
+    if m == n:
+        if b:
+            return root_if_b, pos
+        return proof[pos], pos + 1
+    k = 1
+    while k * 2 < n:
+        k *= 2
+    if m <= k:
+        r, pos = _consume_consistency(m, k, proof, pos, b, root_if_b)
+        right = proof[pos]
+        return node_hash(r, right), pos + 1
+    r, pos = _consume_consistency(m - k, n - k, proof, pos, False, None)
+    left = proof[pos]
+    return node_hash(left, r), pos + 1
+
+
+def verify_consistency(m: int, n: int, proof, root_m: bytes, root_n: bytes) -> bool:
+    """RFC 9162 §2.1.4.2 的逐步实现：拿旧根、新根和 O(log n) 个节点，判定旧树是不是新树的前缀。
+    两处都核对：算出的 fr 必须等于旧根，sr 必须等于新根，末尾 sn 必须归零。"""
+    if m <= 0 or n <= 0 or m > n:
+        return False
+    if m == n:
+        return len(proof) == 0 and root_m == root_n
+    path = list(proof)
+    if not path:
+        return False
+    if (m & (m - 1)) == 0:  # 旧 size 是 2 的整数次幂：把旧根当前置节点
+        path = [root_m] + path
+    fn, sn = m - 1, n - 1
+    while fn & 1:
+        fn >>= 1
+        sn >>= 1
+    fr = sr = path[0]
+    for c in path[1:]:
+        if sn == 0:
+            return False
+        if (fn & 1) or (fn == sn):
+            fr = node_hash(c, fr)
+            sr = node_hash(c, sr)
+            if not (fn & 1):
+                while fn and not (fn & 1):
+                    fn >>= 1
+                    sn >>= 1
+        else:
+            sr = node_hash(sr, c)
+        fn >>= 1
+        sn >>= 1
+    return sn == 0 and fr == root_m and sr == root_n
+
+
+def build_consistency(entries):
+    """把所有 m<n 的一致性证明一次产出（m 取 1..n-1），供任何人逐条验。"""
+    leaves = [leaf_hash(canon(e)) for e in entries]
+    n = len(leaves)
+    steps = []
+    for m in range(1, n):
+        steps.append({"from_size": m, "from_root": mth(leaves[:m]).hex(),
+                      "to_size": n, "to_root": mth(leaves).hex(),
+                      "proof": [p.hex() for p in consistency_proof(m, leaves)]})
+    return {"size": n, "root": mth(leaves).hex(), "steps": steps}
+
+
+def verify_consistency_file(entries, cons):
+    v = []
+    leaves = [leaf_hash(canon(e)) for e in entries]
+    n = len(leaves)
+    if cons.get("size") != n:
+        v.append("consistency.size=%s 与条目数 %d 不符" % (cons.get("size"), n))
+    if cons.get("root") != mth(leaves).hex():
+        v.append("consistency.root 与重算的新根不符")
+    steps = cons.get("steps") or []
+    if len(steps) != n - 1:
+        v.append("一致性步骤数 %d != n-1 (%d)" % (len(steps), n - 1))
+    for s in steps:
+        m, t = s.get("from_size"), s.get("to_size")
+        if not isinstance(m, int) or not isinstance(t, int) or m < 1 or t != n or m >= n:
+            v.append("步骤参数非法：from=%s to=%s" % (m, t))
+            continue
+        if s.get("from_root") != mth(leaves[:m]).hex():
+            v.append("from_size=%d 的旧根与重算不符" % m)
+            continue
+        try:
+            pr = [bytes.fromhex(x) for x in s.get("proof") or []]
+        except ValueError:
+            v.append("from_size=%d 的证明含非十六进制元素" % m)
+            continue
+        if not verify_consistency(m, n, pr, mth(leaves[:m]), mth(leaves)):
+            v.append("size %d→%d 的一致性证明验不过（旧树可能不是新树的前缀）" % (m, n))
+    return v
+
+
 def build(entries):
     leaves = [leaf_hash(canon(e)) for e in entries]
     root = mth(leaves)
@@ -213,6 +329,29 @@ def selftest():
     ph2 = json.loads(json.dumps(ph))
     ph2["heads"][2]["root"] = "22" * 32
     chk(verify_prefixes(ents, ph2) != [], "投毒8：抬 size=3 的根 → 判红")
+    # 14) 一致性证明：n=2..9、m=1..n-1 全部验过
+    all_c = True
+    cc = 0
+    for n in range(2, 10):
+        sub = ents[:n]
+        L = [leaf_hash(canon(e)) for e in sub]
+        for m in range(1, n):
+            cc += 1
+            if not verify_consistency(m, n, consistency_proof(m, L), mth(L[:m]), mth(L)):
+                all_c = False
+    chk(all_c, "一致性证明：size 1→n（n=2..9）共 %d 组全部验过" % cc)
+    # 15) 投毒9：改一致性证明里一个节点
+    L = [leaf_hash(canon(e)) for e in ents]
+    pr = consistency_proof(3, L)
+    bad = ["ff" * 32] + [p.hex() for p in pr[1:]]
+    chk(verify_consistency(3, 9, [bytes.fromhex(x) for x in bad], mth(L[:3]), mth(L)) is False,
+        "投毒9：替换一致性证明里一个节点 → 判红")
+    # 16) 投毒10：把旧根换成别的
+    chk(verify_consistency(3, 9, pr, mth(L[:2]), mth(L)) is False,
+        "投毒10：旧根与实际前缀不符 → 判红")
+    # 17) 投毒11：旧新倒置（拿新根当旧根）
+    chk(verify_consistency(3, 9, pr, mth(L), mth(L[:3])) is False,
+        "投毒11：旧根当新根使 → 判红")
     print("自测结论：%d/%d 通过" % (ok, total))
     return 0 if ok == total else 1
 
@@ -232,6 +371,8 @@ def main():
     ap.add_argument("cmd", nargs="?", default="--selftest")
     ap.add_argument("--log"); ap.add_argument("--head"); ap.add_argument("--proofs")
     ap.add_argument("--prefixes")
+    ap.add_argument("--consistency")
+    ap.add_argument("--out")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest or a.cmd == "--selftest":
@@ -251,14 +392,23 @@ def main():
             json.dump(ph, f, ensure_ascii=False, indent=1)
         print("prefix heads=%d 末根=%s…" % (len(ph["heads"]), ph["heads"][-1]["root"][:16]))
         return 0
+    if a.cmd == "consistency":
+        cons = build_consistency(ents)
+        with open(a.out or a.proofs, "w", encoding="utf-8") as f:
+            json.dump(cons, f, ensure_ascii=False, indent=1)
+        print("consistency steps=%d 新根=%s…" % (len(cons["steps"]), cons["root"][:16]))
+        return 0
     if a.cmd == "verify":
         head = json.load(open(a.head, encoding="utf-8"))
         pr = json.load(open(a.proofs, encoding="utf-8"))
         v = verify(ents, head, pr)
         if a.prefixes:
             v += verify_prefixes(ents, json.load(open(a.prefixes, encoding="utf-8")))
-        print("size=%d root=%s… verify=%s%s" % (head["size"], head["root"][:16], "FAIL" if v else "OK",
-                                                 "（含前缀根）" if a.prefixes else ""))
+        if a.consistency:
+            v += verify_consistency_file(ents, json.load(open(a.consistency, encoding="utf-8")))
+        print("size=%d root=%s… verify=%s%s%s" % (head["size"], head["root"][:16], "FAIL" if v else "OK",
+                                                 "（含前缀根）" if a.prefixes else "",
+                                                 "（含一致性证明）" if a.consistency else ""))
         for x in v:
             print(" - " + x)
         return 1 if v else 0

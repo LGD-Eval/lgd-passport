@@ -28,6 +28,7 @@ python standards_check_v5.py --ledger <台账.json> --json REQ12_READING.json
 | `COMPETITOR_LINKS_20261201.json` | 上述链接的逐条 GET 结果（状态码 + 内容命中 + 字节数），61 条记录 |
 | `GAP_ACTIONS_20261202.json` | 缺口→动作：24 件逐门给出「补什么、落到哪个文件、自己还是外人」，共 189 格；由读数与 registry 只读生成，不代填、不代签 |
 | `缺口清单_20261202.md` | 上一件的可读版：按门聚合（先补哪门最划算）+ 逐件缺口 + 动作口径 + 边界 |
+| `mlog_consistency_20261202c.json` / `mlog_20261202c.jsonl` | RFC 9162 §2.1.4 一致性证明（生成+校验，三处核对 fr/sr/sn）；c 版 12 条，8→12 只需 1 个节点；自测 17/17 |
 | `mlog_latest.txt` / `OPERATOR_20261202.json` | 一行机器可读树头（含校验命令）+ 运营方自报（单一运营方、零见证人，空字段照实留空） |
 | `CROSSENV2_20261202.json` | 云主机匿名 clone 复验：自测 13/13、新旧两头同时可验、前缀表逐字段一致（跨机复核，非外人实测） |
 | `mlog_20261202b.jsonl` / `mlog_head_20261202b.json` / `mlog_prefix_heads_20261202b.json` | 日志 v2：只增不改追加到 10 条（旧 size=8 头保留），前缀根 size 1..10 全部公开可重算；自测 13/13，含"改写历史/抬早期根"两条投毒 |
