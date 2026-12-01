@@ -170,3 +170,25 @@
 **第八轮**：`rekor.sigstore.dev/api/v1/log`（1,151 B，`treeSize`）、RFC 9162（293,964 B）、Trillian（407,637 B）、SCITT 架构草案（112,808 B）全 200 命中；`rekor` 的 `openapi.yaml` 200 且确是真文件（Sigstore 版权头），但约定 token `openapi` 未出现 → **记 FAIL，不事后改 token**。
 
 **这批没解决什么**：全绿 0、G10 3/24、G11 0/24、外人实跑 0；③透明日志仍未对齐，且写清了我们能做的只是"时间锚"不是"包含证明"。189 格里 **72 格**仍然只能等无关系第三方。
+
+## 十二、跨机复核（提交 `83fdf121d7d9daef485e150c1d695d5c3be6b4f5`）
+
+前一批解决的是"本机说得清"；这一批解决"换台机器还站得住"。
+
+**做法**：在 Linux 云主机上，只用匿名 `git clone --depth 1`（不带任何凭据）取回 main，直接跑已推送的 `verify_registry.py` 与 `verify_registry.py --registry registry_20261201.json`，全程不碰本地台账、不带读数、不带判器。
+
+| 项 | 结果 |
+|---|---|
+| 取回 | HEAD `7f06999`，目录 33 件 |
+| 环境 | Linux / Python 3.12.11 |
+| `--selftest` | **7/7**（6 条投毒全判红：翻门不翻分／分数 +1／tier 抬档／gate_pass 虚报／totals 虚报／版本不同号） |
+| registry 复算 | **exit 0**，逐件 score / tier / missing / gate_pass / totals / 排序 / 版本全吻合 |
+| registry sha256[:16] | `1def82bc202fbf38`，与页头与 changelog 声明一致 |
+| `GAP_ACTIONS` | 24 件 / 189 格，逐门缺口与回执同数 |
+| `ATTEST` | 逐门求和一致、n_green 一致、全绿 0、复算 exit 0 |
+
+落地 `CROSSENV_RUN_20261202.json`（1,267 B，`DF286BE928854549`）与 `.md`（1,270 B，`D3D6A881C91E8D59`）。
+
+**边界（写死，免得被读成进展）**：这是**同一操作者在另一台机器上**跑的，不是无关系第三方实测，**不计入 S9/G5**。它只证明"产物可移植、自洽、改一格会报红"，全绿仍是 0 件，G10 3/24、G11 0/24、外人实跑 0 次——三个数字一个没动。
+
+**跨机也发现一件事**：同一个 `registry` 在 Windows 与 Linux、Python 3.12 与公司机 Python 上复算结果一致——说明工具链没依赖平台特性，后续换人接手不用重建环境。
