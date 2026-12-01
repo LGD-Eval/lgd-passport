@@ -110,3 +110,23 @@
 **第五轮竞品**（10 条全部 200 + 内容命中，累计 43/44）：`bestpractices.dev` 名册可枚举、Scorecard 公开 JSON 分数 API、SLSA provenance 证明格式、Cosign 验签 CLI、W3C VC-DI-EdDSA、SD-JWT 选择性披露、CISA SBOM、CycloneDX schema、OpenTimestamps 外部锚。给五格补法的结论是：①分数 API、②名册可枚举页、③用 OpenTimestamps 当只增不改登记的锚——三者都属「形态改造」，**不改判据**。
 
 读数不变：sent 24、全绿 0、REFUSE；G10 3/24、G11 0/24；可自证 204 格、已绿 83 格（40.7%）、须外人 72 格。
+## 九、机器可读名册 + 第六轮竞品（提交 `9e3714a8916490db8b8cda244b3c39e847af5986`）
+
+上一条建议是「把名册做成可枚举页面 + 稳定 JSON 分数端点」。判据一个字没动，只换了公开形态。
+
+**落地 4 件新/改文件**
+
+| 文件 | 字节 | sha256[:16] | 是什么 |
+|---|---|---|---|
+| `registry_20261201.json` | 22,085 | `3AC5A5A54B37F17C` | schema `lgd-registry/1`：逐件 score/scale、12 门布尔、missing_self / missing_outside、判器与读数 sha256、verdict（REFUSE/exit 3） |
+| `公开名册_20261201.html` | 54,463 | `92FC1ED21EADF548` | 可枚举页：24 行逐门点阵 + 3 张内联 SVG（各带 aria-label）+ 0 外链 + 断网可读 + 288 处 title |
+| `COMPETITOR_LINKS_20261201.json` | 8,846 | `FB36B26CABC3B077` | 第六轮 6 条并回，累计 50 条 / 48 命中 |
+| `竞品对照_发布前审查门禁_20261201.md` | 14,137 | `E1432B7271FD9592` | 加第九节：机器可读注册形态 + 五格重判（①②形态已对齐、③④⑤未对齐） |
+
+另 `README.md`（5,227 B）加这两件的索引行与一段「想拿自己那件（脚本版）」的 curl 一行命令。
+
+**第六轮探测（6 条，5 命中 1 FAIL）**：bestpractices.dev/en/projects.json 334,288 B / api.deps.dev 66,083 B / scorecard.dev/viewer 85,766 B / endoflife.date/api/nodejs.json 4,764 B / registry.npmjs.org 搜索 254,243 B 全部 200 且内容命中；`spdx.github.io/spdx-spec/` 仅 374 B 跳转页 → 按 G7 判 FAIL，不凑数。
+
+**页与 JSON 同源校验**：`公开名册_20261201.html` 的逐门点阵与 `registry` 的 `gates` 由同一份 `REQ12_READING_20261201.json` 生成；页内 A 0 / B 1 / C 2 / D 21、可自证 204 格已绿 83 格（40.7%）、第三方 72 格，与 `FEASIBILITY_20261201.json` 一致。自检：外链 0、svg 3、aria-label 3、title 288、div 24/24 平衡。
+
+**这批没解决什么**：全绿仍是 0 件；G10 3/24、G11 0/24 不变；真外人实跑仍 0 次。形态对齐不等于内容对齐——A 级为空这件事，页面把它明写在第二节下方，没有藏。
