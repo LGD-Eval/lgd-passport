@@ -24,8 +24,9 @@ python standards_check_v5.py --ledger <台账.json> --json REQ12_READING.json
 | `standards_check_v5.py` | 十二门判器（本快照含 2026-12-01 的预扫健壮性修复与 3 条回归投毒样本） |
 | `REQ12_READING_20261201.json` | 44 行台账的逐件逐门读数（sent 24 件，12 门全绿 0 件） |
 | `看板_十二门_20261201.html` | 看板：0 外链、内联 SVG、每图 aria-label、断网可读；第七节画可达性（哪几门自己做不出绿） |
-| `竞品对照_发布前审查门禁_20261201.md` | OpenID / W3C CCG / in-toto / Witness / APS / Sigstore / SPIFFE 对照，三轮共 22 条链接当场实测 |
-| `COMPETITOR_LINKS_20261201.json` | 上述链接的逐条 GET 结果（状态码 + 内容命中） |
+| `竞品对照_发布前审查门禁_20261201.md` | OpenID / W3C CCG / in-toto / Witness / APS / Sigstore / SPIFFE 对照，四轮共 33 条链接当场实测（33/34 命中） |
+| `COMPETITOR_LINKS_20261201.json` | 上述链接的逐条 GET 结果（状态码 + 内容命中 + 字节数），34 条记录 |
+| `竞品对齐_第四轮_20261201.md` | 把「信」拆成 5 个可机判能力（公开可复算分数 / 公开名册 / 透明日志 / 准入策略 / 分级），逐格判「已对齐 / 部分 / 未对齐」，并列可推进动作 |
 | `PUBLIC_GREEN_LIST.json` / `PUBLIC_GREEN_LIST_20261201.md` | 公开通过清单：谁 12 门全绿（本轮 0 件）、谁差哪门、补什么；带判器与读数的 sha256 |
 | `external_receipt_check.py` | 外人回执验真器（自测 13/13）：身份、commit、命令、步骤、时效、产物哈希，缺一 FAIL |
 | `OUTSIDER_RUNBOOK_20261201.md` | 外人实跑 runbook：怎么跑、怎么写回执、怎么自验、口径边界 |

@@ -1,165 +1,249 @@
 [
- {
-  "url": "https://www.ietf.org/archive/id/draft-pidlisnyi-aps-03.txt",
-  "token": "Agent Passport System",
-  "status": 200,
-  "content_matched": true,
-  "bytes": 95456
- },
- {
-  "url": "https://datatracker.ietf.org/doc/draft-sharif-mcps-secure-mcp/",
-  "token": "Agent Passport",
-  "status": 200,
-  "content_matched": true,
-  "bytes": 140095
- },
- {
-  "url": "https://in-toto.io/docs/getting-started/",
-  "token": "in-toto",
-  "status": 200,
-  "content_matched": true,
-  "bytes": 34132
- },
- {
-  "url": "https://in-toto.readthedocs.io/en/latest/command-line-tools/in-toto-verify.html",
-  "token": "in-toto-verify",
-  "status": 200,
-  "content_matched": true,
-  "bytes": 19472
- },
- {
-  "url": "https://witness.dev/docs/",
-  "token": "Witness",
-  "status": 200,
-  "content_matched": true,
-  "bytes": 24484
- },
- {
-  "url": "https://pkg.go.dev/github.com/in-toto/attestation-verifier",
-  "token": "attestation-verifier",
-  "status": 200,
-  "content_matched": true,
-  "bytes": 54618
- },
- {
-  "url": "https://w3c-ccg.github.io/vc-api-issuer-test-suite/",
-  "token": "Conformance Testing Results",
-  "status": 200,
-  "content_matched": true,
-  "bytes": 182507
- },
- {
-  "url": "https://w3c-ccg.github.io/traceability-interop/reports/conformance-1719362879/",
-  "token": "Conformance Suite",
-  "status": 200,
-  "content_matched": true,
-  "bytes": 400000
- },
- {
-  "url": "https://github.com/w3c/vc-test-suite-implementations",
-  "token": "vc-test-suite",
-  "status": 200,
-  "content_matched": true,
-  "bytes": 335549
- },
- {
-  "url": "https://openid.net/oidf-completes-conformance-programme-for-widely-adopted-digital-identity-standards/",
-  "token": "conformance",
-  "status": 200,
-  "content_matched": true,
-  "bytes": 152535
- },
- {
-  "url": "https://openid.net/openid4vp-and-openid4vci-conformance-tests-are-complete-and-open-for-self-certification/",
-  "token": "self-certification",
-  "status": 200,
-  "content_matched": true,
-  "bytes": 159282
- },
- {
-  "url": "https://openid.net/first-implementers-certify-to-openid4vp-and-openid4vci-with-haip/",
-  "token": "certify",
-  "status": 200,
-  "content_matched": true,
-  "bytes": 142588
- },
- {
-  "url": "https://openid.net/certification-old/conformance-testing-for-openid-for-verifiable-credential-issuance/",
-  "token": "conformance",
-  "status": 200,
-  "content_matched": true,
-  "bytes": 163321
- },
- {
-  "url": "https://docs.sigstore.dev/",
-  "token": "Sigstore",
-  "round": 2,
-  "status": 200,
-  "content_matched": true,
-  "bytes": 49166
- },
- {
-  "url": "https://sigstore.github.io/sigstore-python/policy/",
-  "token": "Verification",
-  "round": 2,
-  "status": 200,
-  "content_matched": true,
-  "bytes": 39664
- },
- {
-  "url": "https://spiffe.io/spire/",
-  "token": "SPIRE",
-  "round": 2,
-  "status": 200,
-  "content_matched": true,
-  "bytes": 39111
- },
- {
-  "url": "https://spiffe.io/docs/latest/spiffe-about/ecosystem/",
-  "token": "SPIFFE",
-  "round": 2,
-  "status": 200,
-  "content_matched": true,
-  "bytes": 32699
- },
- {
-  "url": "https://www.cncf.io/blog/2021/08/17/open-sourcing-the-spiffe-spire-security-audit/",
-  "token": "audit",
-  "round": 2,
-  "status": 200,
-  "content_matched": true,
-  "bytes": 150417
- },
- {
-  "url": "https://docs.sigstore.dev/logging/overview/",
-  "token": "Rekor",
-  "round": 3,
-  "status": 200,
-  "content_matched": true,
-  "bytes": 43348
- },
- {
-  "url": "https://openid.net/certification/",
-  "token": "Certification",
-  "round": 3,
-  "status": 200,
-  "content_matched": true,
-  "bytes": 135395
- },
- {
-  "url": "https://w3c.github.io/vc-test-suite/implementations/",
-  "token": "implementations",
-  "round": 3,
-  "status": 200,
-  "content_matched": true,
-  "bytes": 107229
- },
- {
-  "url": "https://github.com/in-toto/attestation",
-  "token": "attestation",
-  "round": 3,
-  "status": 200,
-  "content_matched": true,
-  "bytes": 263025
- }
+  {
+    "url": "https://www.ietf.org/archive/id/draft-pidlisnyi-aps-03.txt",
+    "token": "Agent Passport System",
+    "status": 200,
+    "content_matched": true,
+    "bytes": 95456
+  },
+  {
+    "url": "https://datatracker.ietf.org/doc/draft-sharif-mcps-secure-mcp/",
+    "token": "Agent Passport",
+    "status": 200,
+    "content_matched": true,
+    "bytes": 140095
+  },
+  {
+    "url": "https://in-toto.io/docs/getting-started/",
+    "token": "in-toto",
+    "status": 200,
+    "content_matched": true,
+    "bytes": 34132
+  },
+  {
+    "url": "https://in-toto.readthedocs.io/en/latest/command-line-tools/in-toto-verify.html",
+    "token": "in-toto-verify",
+    "status": 200,
+    "content_matched": true,
+    "bytes": 19472
+  },
+  {
+    "url": "https://witness.dev/docs/",
+    "token": "Witness",
+    "status": 200,
+    "content_matched": true,
+    "bytes": 24484
+  },
+  {
+    "url": "https://pkg.go.dev/github.com/in-toto/attestation-verifier",
+    "token": "attestation-verifier",
+    "status": 200,
+    "content_matched": true,
+    "bytes": 54618
+  },
+  {
+    "url": "https://w3c-ccg.github.io/vc-api-issuer-test-suite/",
+    "token": "Conformance Testing Results",
+    "status": 200,
+    "content_matched": true,
+    "bytes": 182507
+  },
+  {
+    "url": "https://w3c-ccg.github.io/traceability-interop/reports/conformance-1719362879/",
+    "token": "Conformance Suite",
+    "status": 200,
+    "content_matched": true,
+    "bytes": 400000
+  },
+  {
+    "url": "https://github.com/w3c/vc-test-suite-implementations",
+    "token": "vc-test-suite",
+    "status": 200,
+    "content_matched": true,
+    "bytes": 335549
+  },
+  {
+    "url": "https://openid.net/oidf-completes-conformance-programme-for-widely-adopted-digital-identity-standards/",
+    "token": "conformance",
+    "status": 200,
+    "content_matched": true,
+    "bytes": 152535
+  },
+  {
+    "url": "https://openid.net/openid4vp-and-openid4vci-conformance-tests-are-complete-and-open-for-self-certification/",
+    "token": "self-certification",
+    "status": 200,
+    "content_matched": true,
+    "bytes": 159282
+  },
+  {
+    "url": "https://openid.net/first-implementers-certify-to-openid4vp-and-openid4vci-with-haip/",
+    "token": "certify",
+    "status": 200,
+    "content_matched": true,
+    "bytes": 142588
+  },
+  {
+    "url": "https://openid.net/certification-old/conformance-testing-for-openid-for-verifiable-credential-issuance/",
+    "token": "conformance",
+    "status": 200,
+    "content_matched": true,
+    "bytes": 163321
+  },
+  {
+    "url": "https://docs.sigstore.dev/",
+    "token": "Sigstore",
+    "round": 2,
+    "status": 200,
+    "content_matched": true,
+    "bytes": 49166
+  },
+  {
+    "url": "https://sigstore.github.io/sigstore-python/policy/",
+    "token": "Verification",
+    "round": 2,
+    "status": 200,
+    "content_matched": true,
+    "bytes": 39664
+  },
+  {
+    "url": "https://spiffe.io/spire/",
+    "token": "SPIRE",
+    "round": 2,
+    "status": 200,
+    "content_matched": true,
+    "bytes": 39111
+  },
+  {
+    "url": "https://spiffe.io/docs/latest/spiffe-about/ecosystem/",
+    "token": "SPIFFE",
+    "round": 2,
+    "status": 200,
+    "content_matched": true,
+    "bytes": 32699
+  },
+  {
+    "url": "https://www.cncf.io/blog/2021/08/17/open-sourcing-the-spiffe-spire-security-audit/",
+    "token": "audit",
+    "round": 2,
+    "status": 200,
+    "content_matched": true,
+    "bytes": 150417
+  },
+  {
+    "url": "https://docs.sigstore.dev/logging/overview/",
+    "token": "Rekor",
+    "round": 3,
+    "status": 200,
+    "content_matched": true,
+    "bytes": 43348
+  },
+  {
+    "url": "https://openid.net/certification/",
+    "token": "Certification",
+    "round": 3,
+    "status": 200,
+    "content_matched": true,
+    "bytes": 135395
+  },
+  {
+    "url": "https://w3c.github.io/vc-test-suite/implementations/",
+    "token": "implementations",
+    "round": 3,
+    "status": 200,
+    "content_matched": true,
+    "bytes": 107229
+  },
+  {
+    "url": "https://github.com/in-toto/attestation",
+    "token": "attestation",
+    "round": 3,
+    "status": 200,
+    "content_matched": true,
+    "bytes": 263025
+  },
+  {
+    "status": 200,
+    "bytes": 39202,
+    "token": "Scorecard",
+    "content_matched": true,
+    "url": "https://securityscorecards.dev/"
+  },
+  {
+    "status": 200,
+    "bytes": 98200,
+    "token": "Badge",
+    "content_matched": true,
+    "url": "https://openssf.org/best-practices-badge/"
+  },
+  {
+    "status": 200,
+    "bytes": 99567,
+    "token": "policy",
+    "content_matched": true,
+    "url": "https://docs.sigstore.dev/policy-controller/overview/"
+  },
+  {
+    "status": 200,
+    "bytes": 25626,
+    "token": "Level",
+    "content_matched": true,
+    "url": "https://slsa.dev/spec/v1.0/levels"
+  },
+  {
+    "status": 200,
+    "bytes": 196344,
+    "token": "SPDX",
+    "content_matched": true,
+    "url": "https://spdx.dev/"
+  },
+  {
+    "status": 200,
+    "bytes": 13200,
+    "token": "C2PA",
+    "content_matched": true,
+    "url": "https://c2pa.org/specifications/specifications/2.2/index.html"
+  },
+  {
+    "status": 200,
+    "bytes": 782171,
+    "token": "Federation",
+    "content_matched": true,
+    "url": "https://openid.net/specs/openid-federation-1_0.html"
+  },
+  {
+    "status": 200,
+    "bytes": 120494,
+    "token": "Trust Over IP",
+    "content_matched": true,
+    "url": "https://trustoverip.org/"
+  },
+  {
+    "status": 200,
+    "bytes": 366619,
+    "token": "Rekor",
+    "content_matched": true,
+    "url": "https://github.com/sigstore/rekor"
+  },
+  {
+    "status": 200,
+    "bytes": 1023165,
+    "token": "Verifiable Credentials",
+    "content_matched": true,
+    "url": "https://www.w3.org/TR/vc-data-model-2.0/"
+  },
+  {
+    "status": 200,
+    "bytes": 112808,
+    "token": "SCITT",
+    "content_matched": true,
+    "url": "https://datatracker.ietf.org/doc/draft-ietf-scitt-architecture/"
+  },
+  {
+    "status": 200,
+    "bytes": 374,
+    "token": "EUDI",
+    "content_matched": false,
+    "url": "https://eudi.dev/"
+  }
 ]
