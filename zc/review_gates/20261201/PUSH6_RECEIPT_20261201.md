@@ -334,3 +334,11 @@
 第 6 条是这轮最值钱的一条：不是"跑通"，是"该红的时候真红"。校验器在别人机器上、没有我们的私钥，照样把错头挡住。
 
 **这些证明不了什么**（照旧写进清单首页）：没有第三方见证（`witnesses` 仍空）、没有时间锚、十二门 `all_green=0` 且结论 `REFUSE`。
+
+## 二十一、第十一轮竞品（代理身份/消息签名）80 条 / 70 命中
+
+- RFC 9421、OAuth client-id 元数据、OpenID VP、DID Core 四条 200+命中；
+- `draft-ietf-web-bot-auth` 404、`draft-meunier-web-bot-auth-architecture` 页面在但 token 未命中、MCP 授权规范两次 503 —— 三条都按 G7 记 FAIL，**均未事后改 token 或换词凑命中**；
+- 累计 **80 条 / 70 命中**（`COMPETITOR_LINKS_20261201.json`，备份 `.bak_round10.json`）。
+
+结论口径不变：③「对齐（单运营方）」；见证 0；全绿 0 件。

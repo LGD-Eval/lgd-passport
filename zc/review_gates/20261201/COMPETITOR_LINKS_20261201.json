@@ -548,5 +548,68 @@
   "bytes": 351327,
   "round": 10,
   "fail_note": "GitHub 仓页 HTML 未含该 token；按 G7 记 FAIL，不事后换 token"
+ },
+ {
+  "url": "https://datatracker.ietf.org/doc/draft-ietf-web-bot-auth/",
+  "token": "Web Bot Auth",
+  "status": 404,
+  "content_matched": false,
+  "bytes": 23035,
+  "round": 11,
+  "fail_note": "该草稿名不存在（404）；改试已知的 draft-meunier-web-bot-auth-architecture 后 200 但 token 未命中，按 G7 记 FAIL，不改 token"
+ },
+ {
+  "url": "https://datatracker.ietf.org/doc/draft-meunier-web-bot-auth-architecture/",
+  "token": "Web Bot Auth",
+  "status": 200,
+  "content_matched": false,
+  "bytes": 42873,
+  "round": 11,
+  "fail_note": "页面存在但 token 未命中（大小写/措辞不同）；按 G7 记 FAIL，不凑"
+ },
+ {
+  "url": "https://www.rfc-editor.org/rfc/rfc9421.html",
+  "token": "HTTP Message Signatures",
+  "status": 200,
+  "content_matched": true,
+  "bytes": 458725,
+  "round": 11,
+  "fail_note": ""
+ },
+ {
+  "url": "https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document",
+  "token": "client_id_metadata_document",
+  "status": 200,
+  "content_matched": true,
+  "bytes": 176034,
+  "round": 11,
+  "fail_note": ""
+ },
+ {
+  "url": "https://openid.net/specs/openid-4-verifiable-presentations-1_0.html",
+  "token": "Verifiable Presentations",
+  "status": 200,
+  "content_matched": true,
+  "bytes": 515401,
+  "round": 11,
+  "fail_note": ""
+ },
+ {
+  "url": "https://www.w3.org/TR/did-core/",
+  "token": "Decentralized Identifiers",
+  "status": 200,
+  "content_matched": true,
+  "bytes": 730300,
+  "round": 11,
+  "fail_note": ""
+ },
+ {
+  "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization",
+  "token": "OAuth",
+  "status": 503,
+  "content_matched": false,
+  "bytes": 91,
+  "round": 11,
+  "fail_note": "两次 503（站点侧不可达），非竞品缺失证据"
  }
 ]
