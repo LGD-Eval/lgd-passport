@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-02",
+ "what": "跨机复核：在 Linux 云主机、Python 3.12、匿名只读 clone 上，对已推送的审查产物复跑",
+ "operator": "同一操作者（不是无关系第三方；本记录不算外人实测）",
+ "machine": {"os": "Linux", "python": "3.12.11", "access": "anonymous https clone, --depth 1"},
+ "commit": "7f069999dcd32d2d3b693894b15cd956134dc5a6",
+ "files_in_dir": 33,
+ "checks": {
+  "verify_registry_selftest": {"result": "7/7", "poison_cases_caught": 6},
+  "registry_recompute": {"exit": 0, "line": "复算一致：逐件 score / tier / missing / gate_pass / totals / 排序 / 版本 全部吻合"},
+  "registry_sha256_16": "1def82bc202fbf38",
+  "registry_matches_published_header": true,
+  "gap_actions": {"items": 24, "total_gaps": 189, "gate_need": {"G1": 21, "G2": 19, "G3": 20, "G4": 19, "G5": 23, "G6": 9, "G7": 14, "G8": 12, "G9": 6, "G10": 21, "G11": 24, "G12": 1}},
+  "attestation_flags": {"identical_gate_sums": true, "identical_n_green": true, "all_green": 0, "recompute_exit": 0}
+ },
+ "conclusion": "同一批产物在另一台机器、另一种 OS 与 Python 上复算一致；改一格仍会判红（投毒 6 条全中）。这只说明产物可移植且自洽，不说明内容达标：全绿仍 0 件。"
+}

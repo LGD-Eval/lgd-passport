@@ -29,6 +29,7 @@ python standards_check_v5.py --ledger <台账.json> --json REQ12_READING.json
 | `GAP_ACTIONS_20261202.json` | 缺口→动作：24 件逐门给出「补什么、落到哪个文件、自己还是外人」，共 189 格；由读数与 registry 只读生成，不代填、不代签 |
 | `缺口清单_20261202.md` | 上一件的可读版：按门聚合（先补哪门最划算）+ 逐件缺口 + 动作口径 + 边界 |
 | `ATTEST_20261202.json` | 隔日复验：12-01 与 12-02 两次读数逐门求和、逐件 n_green、全绿件数完全相同（sha256 不同只因时间戳字段），registry 复算 exit 0 |
+| `CROSSENV_RUN_20261202.json` / `.md` | 跨机复核：Linux 云主机 + Python 3.12 + 匿名 clone 复跑，selftest 7/7、registry 复算 exit 0、sha256 与页头一致；明确标注「同操作者，不算外人实测」 |
 | `registry_20261201.json` | 机器可读名册/分数 API（schema `lgd-registry/1`，version 1.0.0）：逐件 score/scale、十二门布尔、missing_self / missing_outside、判器与读数 sha256；带 changelog |
 | `verify_registry.py` | registry 独立复算器（自测 7/7：1 正样本 + 6 投毒样本）：翻门不翻分、分数 +1、tier 抬档、gate_pass 虚报、totals 虚报、版本不同号，改一格即红 |
 | `REGISTRY_CHANGELOG_20261201.md` | 版本变更表：判据或读数变则版本加一、追加一行、旧版本不覆盖 |
