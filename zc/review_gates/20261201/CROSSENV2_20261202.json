@@ -1,0 +1,27 @@
+{
+ "run_at": "2026-12-02 (CST)",
+ "env": {
+  "os": "Linux",
+  "python": "Python 3.12.11",
+  "where": "云主机 vm"
+ },
+ "method": "匿名 git clone --depth 1 https://github.com/zhaoxinghua09-cell/lgd-passport.git，取出 zc/review_gates/20261201/ 日志五件，在干净目录独立跑；未用任何凭据",
+ "head_commit": "446aae1f861268d9d6aa882d152aa9ab61488af2",
+ "commit_subject": "review gates: receipt s14 retrieval check; board competitor count backfilled to 8 rounds 61/57",
+ "files_in_repo": 45,
+ "sha256_prefix": {
+  "mlog.py": "9e854e71536f389a",
+  "mlog_20261202b.jsonl": "546f5995f921e0d2",
+  "mlog_head_20261202b.json": "c1e6961c6cb74dcb",
+  "mlog_proofs_20261202b.json": "c3609e6e190ff426",
+  "mlog_prefix_heads_20261202b.json": "fed0b6a95863744f"
+ },
+ "results": {
+  "selftest": "13/13",
+  "verify_v2": "size=10 root=abf149ebe9d56fef… verify=OK（含前缀根） exit=0",
+  "verify_v1_size8": "size=8 root=75b24324f9c3af70… verify=OK（含前缀根） exit=0",
+  "prefix_recompute": "heads 重算结果与仓内 mlog_prefix_heads_20261202b.json 逐字段相同",
+  "append_only_property": "旧 size=8 头与新 size=10 头同时可验，说明追加未破坏历史"
+ },
+ "caveat": "这是同操作者在另一台机器上的复跑，记为跨机复核；不记为无关系第三方实测"
+}

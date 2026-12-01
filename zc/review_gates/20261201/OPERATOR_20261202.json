@@ -1,0 +1,22 @@
+{
+ "schema": "lgd-log-operator/1",
+ "log_id": "lgd-passport-main",
+ "operators": [
+  {
+   "name": "Xinghua Zhao",
+   "orcid": "0009-0001-0512-1237",
+   "role": "single-operator"
+  }
+ ],
+ "witnesses": [],
+ "witness_policy": "未设外部见证人。任何人可自行复算全部前缀根与树头；但“第三方独立签署树头”目前为空，故透明日志只算部分对齐。",
+ "entry_count": 10,
+ "heads": {
+  "size_8": "75b24324f9c3af702060b7ebc82552302b264ba3d4e6ed46210542506cd87d8b",
+  "size_10": "abf149ebe9d56fef60bcf6affbcaf3f968dce0864693f05cde459fc87280b499"
+ },
+ "append_only": true,
+ "declared_at": "2026-12-02",
+ "machine_readable_head": "mlog_latest.txt",
+ "note": "本文件是自报，不是第三方背书；空字段照实留空，不虚构“已有多方见证”。"
+}
