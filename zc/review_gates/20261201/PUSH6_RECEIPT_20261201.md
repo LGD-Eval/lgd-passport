@@ -1,0 +1,59 @@
+# 第六批推送回执 · 2026-12-01（feasibility + 竞品第三轮 + 看板第七节）
+
+本文件是回执，记录推送事实与复核结果。不含任何「全部通过 / 首创 / 已闭环」类表述。
+
+## 一、提交
+
+| 项 | 值 |
+|---|---|
+| 仓 | `zhaoxinghua09-cell/lgd-passport`（public，main） |
+| 父提交 | `34bbc3c3a5fb42803646326adb2fe3ef822a0cdc` |
+| 本次提交 | `41e6af18691b9240406f204f8dddbd76e71398e7` |
+| 树 | `d913f017dd0659e864f8e6753b983844b8d119cb` |
+| 方式 | GitHub REST（blob → tree(base_tree=父树) → commit → PATCH refs/heads/main） |
+
+绕开 `git push` 的原因：本机 `git push` 到 github.com:443 连续超时（21 s 无响应），API 与 raw 通，故走 REST。
+
+## 二、落地文件（7 件，全部在 `zc/review_gates/20261201/`）
+
+| 文件 | 字节 | 本地 sha256[:16] | blob sha（前 10） | 动作 |
+|---|---|---|---|---|
+| `gate_feasibility.py` | 5,558 | `0F27A992F64DAF93` | `05c3be7ad3` | 新增 |
+| `FEASIBILITY_20261201.json` | 8,267 | `A8504DDD3DDBDA44` | `55bf47497e` | 新增 |
+| `门可达性_20261201.md` | 3,258 | `AC1552D9F87E440B` | `d08ddd6508` | 新增 |
+| `看板_十二门_20261201.html` | 46,560 | `BD60C553C3DC0178` | `d0654a8219` | 覆盖（46,044 → 46,560，加第七节） |
+| `COMPETITOR_LINKS_20261201.json` | 3,983 | `2307D442AAD94088` | `ba5ea5f9a7` | 覆盖（13 → 22 条） |
+| `竞品对照_发布前审查门禁_20261201.md` | 7,748 | `F4912B5387936F7B` | `fd7aedd92a` | 覆盖（6,860 → 7,748，补第三轮） |
+| `README.md` | 3,678 | `8BDCDC0650FC6A1F` | `caa3f46a98` | 覆盖（索引补 3 件 + 看板第七节 + 竞品三轮 22 条） |
+
+## 三、复核（推后另做，不是推送时自证）
+
+用 `GET /repos/.../contents/<path>?ref=main` 逐件读回，比对 `size` 与 `sha`：
+
+- 7/7 件 `size` 与本地字节数完全一致；
+- 7/7 件远端 `sha` 与本次上传的 blob sha 前缀相符。
+
+**未完成的一步要说清**：匿名 `raw.githubusercontent.com` 取回本轮 7 件时连续 7 次 40 s 超时（弱网，非 404）。因此本轮只做到「API 读回一致」，**没有**再做「匿名 raw 字节一致」这一项；该项在上一轮 8 件上是做过的（见 `OUTSIDER_VIEW_20261201.md` 与 `MERGE_RECEIPT_20261201.md`）。
+
+## 四、这批东西说的是什么（数字现读）
+
+**可达性诊断**（`gate_feasibility.py` 自测 6/6）：
+
+- 24 件 sent × 12 门 = 288 格，减去 G9 对 12 件邮件件的 12 格不适用 → 可自证 204 格；
+- 可自证里已绿 83 格（40.7%），缺口 121 格；
+- **72 格（G5 / G10 / G11 三门 × 24 件）结构上必须由无关系第三方出手**：S9 的跑者不能是 owner 三账号、`evidence_class=self-run` 直接判红、G11 要真人签。
+
+**竞品第三轮**：`docs.sigstore.dev/logging/overview`、`openid.net/certification`、`w3c.github.io/vc-test-suite/implementations`、`github.com/in-toto/attestation` 四条全部 200 + 内容命中，累计 22 条。结论性对照：OpenID 有公开首批 14 家认证名单（我们无，最大差距格）；Sigstore 有公开透明日志（我们 G11 只能发现产物被改，换新产物重签外人看不出，此格记未对齐）；in-toto 只发工具不发名单。
+
+**判器当日复核**（`standards_check_v5.py --ledger 外发台账_20261124.json`，exit 3）：sent 24 件、12 门全绿 0 件；G1 3、G2 5、G3 4、G4 5、G5 1、G6 15、G7 10、G8 12、G9 18、G10 3、G11 0、G12 23。判据未变，读数未变，结论仍是 REFUSE。
+
+## 五、这批没解决什么（如实记）
+
+- G10 仍 3/24：21 件缺口，其中 9 件缺 S5（官方套件用例数）与 S9（第三方可及探测），12 件连 S7 分母都缺；补声明不能替代真跑。
+- G11 仍 0/24：无任何 `expert/<id>.json`；验真器就绪，只等真人签。
+- 真正的无关系第三方实跑仍是 0 次；Runbook 与回执验真器就绪但没人跑。
+- 公司机总纲 v14 / 判器 58 例，与家机 v16 / 75 例未合流。
+
+## 六、同日 AITB 回执日查（与本批无关，另记）
+
+2026-12-01 的 AITB 日查（`aitb_gate.py audit` + `ledger_guard.py`）在**公司机**上无法执行：两个脚本与 `out/aitb_daily_audit.jsonl` 在公司机 D 盘不存在（有界全盘搜 `NO_HITS`），它们只在家机那份审查目录里。故本轮未产出 audit/guard 读数、未追加 jsonl 行、未动台账。`D:\Workbuddy\00-总控台\bench`（`aitb.py` / `bench.py`，preset 型验收台）在，但它没有 `audit --ledger` 子命令，不能顶替。
