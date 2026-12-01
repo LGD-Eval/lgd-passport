@@ -129,5 +129,37 @@
   "status": 200,
   "content_matched": true,
   "bytes": 150417
+ },
+ {
+  "url": "https://docs.sigstore.dev/logging/overview/",
+  "token": "Rekor",
+  "round": 3,
+  "status": 200,
+  "content_matched": true,
+  "bytes": 43348
+ },
+ {
+  "url": "https://openid.net/certification/",
+  "token": "Certification",
+  "round": 3,
+  "status": 200,
+  "content_matched": true,
+  "bytes": 135395
+ },
+ {
+  "url": "https://w3c.github.io/vc-test-suite/implementations/",
+  "token": "implementations",
+  "round": 3,
+  "status": 200,
+  "content_matched": true,
+  "bytes": 107229
+ },
+ {
+  "url": "https://github.com/in-toto/attestation",
+  "token": "attestation",
+  "round": 3,
+  "status": 200,
+  "content_matched": true,
+  "bytes": 263025
  }
 ]

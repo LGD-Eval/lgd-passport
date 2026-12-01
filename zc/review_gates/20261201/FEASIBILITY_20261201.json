@@ -1,0 +1,502 @@
+{
+ "sent": 24,
+ "per_item": [
+  {
+   "id": "OUT-20261124-01",
+   "type": "email",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "na",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261124-02",
+   "type": "email",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "na",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261124-03",
+   "type": "repo",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "self",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261124-04",
+   "type": "comment",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "self",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261124-05",
+   "type": "comment",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "self",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261124-06",
+   "type": "comment",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "self",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261124-07",
+   "type": "comment",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "self",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261124-08",
+   "type": "email",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "na",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261124-09",
+   "type": "email",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "na",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261124-10",
+   "type": "email",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "na",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261124-11",
+   "type": "email",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "na",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261124-13",
+   "type": "email",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "na",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261124-14",
+   "type": "email",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "na",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261124-15",
+   "type": "github_comment",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "self",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261124-16",
+   "type": "email",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "na",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261124-17",
+   "type": "github_comment",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "self",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261126-01",
+   "type": "email",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "na",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261126-02",
+   "type": "email",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "na",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261126-03",
+   "type": "email",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "na",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261127-02",
+   "type": "issue",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "self",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261127-04",
+   "type": "issue",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "self",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261127-05",
+   "type": "comment",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "self",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261127-06",
+   "type": "release",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "self",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  },
+  {
+   "id": "OUT-20261127-07",
+   "type": "release",
+   "reach": {
+    "G1": "self",
+    "G2": "self",
+    "G3": "self",
+    "G4": "self",
+    "G5": "out",
+    "G6": "self",
+    "G7": "self",
+    "G8": "self",
+    "G9": "self",
+    "G10": "out",
+    "G11": "out",
+    "G12": "self"
+   }
+  }
+ ],
+ "gate_sum": {
+  "G1": {
+   "self": 24,
+   "out": 0,
+   "na": 0
+  },
+  "G2": {
+   "self": 24,
+   "out": 0,
+   "na": 0
+  },
+  "G3": {
+   "self": 24,
+   "out": 0,
+   "na": 0
+  },
+  "G4": {
+   "self": 24,
+   "out": 0,
+   "na": 0
+  },
+  "G5": {
+   "self": 0,
+   "out": 24,
+   "na": 0
+  },
+  "G6": {
+   "self": 24,
+   "out": 0,
+   "na": 0
+  },
+  "G7": {
+   "self": 24,
+   "out": 0,
+   "na": 0
+  },
+  "G8": {
+   "self": 24,
+   "out": 0,
+   "na": 0
+  },
+  "G9": {
+   "self": 12,
+   "out": 0,
+   "na": 12
+  },
+  "G10": {
+   "self": 0,
+   "out": 24,
+   "na": 0
+  },
+  "G11": {
+   "self": 0,
+   "out": 24,
+   "na": 0
+  },
+  "G12": {
+   "self": 24,
+   "out": 0,
+   "na": 0
+  }
+ },
+ "self_only_items": [],
+ "self_only_count": 0,
+ "out_needed_count": 24
+}

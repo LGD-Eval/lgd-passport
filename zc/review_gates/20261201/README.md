@@ -23,8 +23,8 @@ python standards_check_v5.py --ledger <台账.json> --json REQ12_READING.json
 |---|---|
 | `standards_check_v5.py` | 十二门判器（本快照含 2026-12-01 的预扫健壮性修复与 3 条回归投毒样本） |
 | `REQ12_READING_20261201.json` | 44 行台账的逐件逐门读数（sent 24 件，12 门全绿 0 件） |
-| `看板_十二门_20261201.html` | 看板：0 外链、内联 SVG、每图 aria-label、断网可读 |
-| `竞品对照_发布前审查门禁_20261201.md` | OpenID / W3C CCG / in-toto / Witness / APS 对照，链接当场实测 |
+| `看板_十二门_20261201.html` | 看板：0 外链、内联 SVG、每图 aria-label、断网可读；第七节画可达性（哪几门自己做不出绿） |
+| `竞品对照_发布前审查门禁_20261201.md` | OpenID / W3C CCG / in-toto / Witness / APS / Sigstore / SPIFFE 对照，三轮共 22 条链接当场实测 |
 | `COMPETITOR_LINKS_20261201.json` | 上述链接的逐条 GET 结果（状态码 + 内容命中） |
 | `PUBLIC_GREEN_LIST.json` / `PUBLIC_GREEN_LIST_20261201.md` | 公开通过清单：谁 12 门全绿（本轮 0 件）、谁差哪门、补什么；带判器与读数的 sha256 |
 | `external_receipt_check.py` | 外人回执验真器（自测 13/13）：身份、commit、命令、步骤、时效、产物哈希，缺一 FAIL |
@@ -36,6 +36,9 @@ python standards_check_v5.py --ledger <台账.json> --json REQ12_READING.json
 | `G10_G11_补法_20261201.md` | 双低门的补法（第二版）：含「上一版 12 件只差两格是错的」的自我纠错与真因 |
 | `G10_G11_补法_20261201_v1_作废.md` | 被推翻的第一版原文，留档不删（可对照看出错在哪） |
 | `OUTSIDER_VIEW_20261201.md` | 匿名 raw 取回 7 件逐件哈希一致 + 干净目录复跑 58/58、11/11、6/6（同操作者干跑，非外人实测） |
+| `gate_feasibility.py` | 可达性诊断器（自测 6/6）：逐件逐门判「自己做得绿 / 必须外人 / 不适用」，只出口径不写台账 |
+| `FEASIBILITY_20261201.json` | 24 件 × 12 门的可达性读数：可自证 204 格，须无关系第三方 72 格（G5/G10/G11 × 24） |
+| `门可达性_20261201.md` | 可达性结论：已绿 83/204（40.7%）、缺口 121 格、72 格在陌生人手里 |
 | `发布前审查_九条要求本机实况_20261201.md` | 本机实况与本轮红队发现 |
 
 ## 口径
