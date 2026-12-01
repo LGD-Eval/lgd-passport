@@ -357,5 +357,47 @@
     "bytes": 374,
     "status": 200,
     "content_matched": false
+  },
+  {
+    "url": "https://docs.sigstore.dev/cosign/verifying/verify/",
+    "token": "verify",
+    "status": 200,
+    "bytes": 74289,
+    "content_matched": true
+  },
+  {
+    "url": "https://github.com/slsa-framework/slsa-verifier",
+    "token": "slsa-verifier",
+    "status": 200,
+    "bytes": 482366,
+    "content_matched": true
+  },
+  {
+    "url": "https://api.github.com/repos/ossf/scorecard/contents/checks",
+    "token": "name",
+    "status": 200,
+    "bytes": 41891,
+    "content_matched": true
+  },
+  {
+    "url": "https://raw.githubusercontent.com/in-toto/in-toto/develop/in_toto/verifylib.py",
+    "token": "verify",
+    "status": 200,
+    "bytes": 56136,
+    "content_matched": true
+  },
+  {
+    "url": "https://baseline.openssf.org/",
+    "token": "Baseline",
+    "status": 200,
+    "bytes": 9072,
+    "content_matched": true
+  },
+  {
+    "url": "https://www.w3.org/TR/vc-test-suite/",
+    "token": "test suite",
+    "status": 404,
+    "bytes": 21501,
+    "content_matched": false
   }
 ]

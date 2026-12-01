@@ -24,9 +24,11 @@ python standards_check_v5.py --ledger <台账.json> --json REQ12_READING.json
 | `standards_check_v5.py` | 十二门判器（本快照含 2026-12-01 的预扫健壮性修复与 3 条回归投毒样本） |
 | `REQ12_READING_20261201.json` | 44 行台账的逐件逐门读数（sent 24 件，12 门全绿 0 件） |
 | `看板_十二门_20261201.html` | 看板：0 外链、内联 SVG、每图 aria-label、断网可读；第七节画可达性（哪几门自己做不出绿） |
-| `竞品对照_发布前审查门禁_20261201.md` | OpenID / W3C CCG / in-toto / Witness / APS / Sigstore / SPIFFE / OpenSSF / SLSA / SCITT / C2PA / ToIP / deps.dev / npm 对照，六轮共 50 条链接当场实测（48/50 命中） |
-| `COMPETITOR_LINKS_20261201.json` | 上述链接的逐条 GET 结果（状态码 + 内容命中 + 字节数），50 条记录 |
-| `registry_20261201.json` | 机器可读名册/分数 API（schema `lgd-registry/1`）：逐件 score/scale、十二门布尔、missing_self / missing_outside、判器与读数 sha256；对应 Scorecard 式「拉一次就能自己算」 |
+| `竞品对照_发布前审查门禁_20261201.md` | OpenID / W3C CCG / in-toto / Witness / APS / Sigstore / SPIFFE / OpenSSF / SLSA / SCITT / C2PA / ToIP / deps.dev / npm 对照，七轮共 56 条链接当场实测（53/56 命中，3 条跳转页或 404 记 FAIL） |
+| `COMPETITOR_LINKS_20261201.json` | 上述链接的逐条 GET 结果（状态码 + 内容命中 + 字节数），56 条记录 |
+| `registry_20261201.json` | 机器可读名册/分数 API（schema `lgd-registry/1`，version 1.0.0）：逐件 score/scale、十二门布尔、missing_self / missing_outside、判器与读数 sha256；带 changelog |
+| `verify_registry.py` | registry 独立复算器（自测 7/7：1 正样本 + 6 投毒样本）：翻门不翻分、分数 +1、tier 抬档、gate_pass 虚报、totals 虚报、版本不同号，改一格即红 |
+| `REGISTRY_CHANGELOG_20261201.md` | 版本变更表：判据或读数变则版本加一、追加一行、旧版本不覆盖 |
 | `公开名册_20261201.html` | 可枚举名册页：24 件逐门点阵表 + 3 张内联 SVG（各带 aria-label）+ 0 外链 + 断网可读；A 0 / B 1 / C 2 / D 21 |
 | `竞品对齐_第四轮_20261201.md` | 把「信」拆成 5 个可机判能力（公开可复算分数 / 公开名册 / 透明日志 / 准入策略 / 分级），逐格判「已对齐 / 部分 / 未对齐」，并列可推进动作 |
 | `PUBLIC_GREEN_LIST.json` / `PUBLIC_GREEN_LIST_20261201.md` | 公开通过清单：谁 12 门全绿（本轮 0 件）、谁差哪门、补什么；带判器与读数的 sha256 |
@@ -49,11 +51,13 @@ python standards_check_v5.py --ledger <台账.json> --json REQ12_READING.json
 ## 想拿自己那件（脚本版）
 
 ```bash
-curl -s https://raw.githubusercontent.com/zhaoxinghua09-cell/lgd-passport/main/zc/review_gates/20261201/registry_20261201.json \
-  | python -c "import json,sys; d=json.load(sys.stdin); print([i for i in d['items'] if i['all_green']])"   # 本快照应输出 []
+curl -s -O https://raw.githubusercontent.com/zhaoxinghua09-cell/lgd-passport/main/zc/review_gates/20261201/registry_20261201.json
+curl -s -O https://raw.githubusercontent.com/zhaoxinghua09-cell/lgd-passport/main/zc/review_gates/20261201/verify_registry.py
+python verify_registry.py --registry registry_20261201.json     # 改一格即红；不全对就 exit 1
+python -c "import json;d=json.load(open('registry_20261201.json',encoding='utf-8'));print([i['id'] for i in d['items'] if i['all_green']])"   # 本快照应为 []
 ```
 
-分数是「过了几门 / 12」，不是质量分；全绿才进通过清单。
+分数是「过了几门 / 12」，不是质量分；全绿才进通过清单。registry 的每一分都可被 `verify_registry.py` 独立复算，不需要信本仓的任何叙述。
 
 ## 口径
 

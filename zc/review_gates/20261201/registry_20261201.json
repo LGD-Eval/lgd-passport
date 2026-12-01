@@ -13,7 +13,16 @@
   "note": "score 是「过了几门」，不是质量分；全绿才进通过清单，本轮全绿 0 件。"
  },
  "standard": "发布前审查 · 十二门（G1–G12）",
- "generated_at": "2026-12-01T23:27:07+08:00",
+ "version": "1.0.0",
+ "version_scheme": "相邻版本号与回执同号；判据或读数一变，version 就加一并追加 changelog，旧版本不再覆盖",
+ "changelog": [
+  {
+   "version": "1.0.0",
+   "date": "2026-12-01",
+   "change": "首次公开：24 件已外发件逐门布尔 + A/B/C/D 分级 + missing_self/missing_outside；判据未改，读数取当日判器实跑"
+  }
+ ],
+ "generated_at": "2026-12-01T23:35:23+08:00",
  "verdict": {
   "exit_code": 3,
   "result": "REFUSE",
@@ -58,8 +67,8 @@
   "cells_outside": 72
  },
  "competitor_links": {
-  "records": 44,
-  "verified": 43
+  "records": 50,
+  "verified": 48
  },
  "items": [
   {
