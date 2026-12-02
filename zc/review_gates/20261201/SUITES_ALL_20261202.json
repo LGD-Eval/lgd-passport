@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 41,
+  "suites_run": 42,
   "totals": {
-    "vectors": 1293,
-    "answered": 1293,
+    "vectors": 1347,
+    "answered": 1347,
     "disagreements": 0
   },
   "results": [
@@ -13949,6 +13949,506 @@
           "agree": true,
           "fieldsAgree": 11,
           "diffs": [],
+          "stderr": null
+        }
+      ]
+    },
+    {
+      "suite": "delegation-lifecycle/v1",
+      "dir": "vectors-delegation-lifecycle",
+      "profile": "application/vnd.agent-evidence.delegation-lifecycle.v1+json",
+      "verifier": "delegation_verify.py",
+      "contract": "verifier <case-dir> --json",
+      "corpusDigest": "84ba70d6a54bfc1badf80a54655814c089bd220e9d81637d2262ac84e2a63442",
+      "vectors": 54,
+      "answered": 54,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "id": "tree-chain-valid",
+          "verdict": "accept",
+          "reason": "authority_valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-parent-revoked-child-presented",
+          "verdict": "reject",
+          "reason": "grant_revoked",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-child-presented-before-revocation",
+          "verdict": "accept",
+          "reason": "authority_valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-sibling-of-revoked-child",
+          "verdict": "accept",
+          "reason": "authority_valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-grandchild-under-revoked-parent",
+          "verdict": "reject",
+          "reason": "grant_revoked",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-child-revocation-keeps-parent",
+          "verdict": "accept",
+          "reason": "authority_valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-revocation-backdated",
+          "verdict": "reject",
+          "reason": "grant_revoked",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-revocation-without-standing",
+          "verdict": "accept",
+          "reason": "authority_valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-revocation-incomplete",
+          "verdict": "reject",
+          "reason": "revocation_incomplete",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-dispute-open",
+          "verdict": "reject",
+          "reason": "grant_revoked_dispute_open",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-dispute-restored-by-new-grant",
+          "verdict": "accept",
+          "reason": "authority_valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-revoked-grant-after-restoration",
+          "verdict": "reject",
+          "reason": "grant_revoked",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-cascade-victim-after-restoration",
+          "verdict": "reject",
+          "reason": "chain_broken",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-cascade-victim-reissued",
+          "verdict": "accept",
+          "reason": "authority_valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-dispute-confirmed",
+          "verdict": "reject",
+          "reason": "grant_revoked",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-resolution-without-standing",
+          "verdict": "reject",
+          "reason": "grant_revoked_dispute_open",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-conflicting-revocations",
+          "verdict": "reject",
+          "reason": "grant_revoked",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-grant-tampered",
+          "verdict": "reject",
+          "reason": "signature_invalid:grant",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-revocation-forged",
+          "verdict": "accept",
+          "reason": "authority_valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-presentation-unattested",
+          "verdict": "reject",
+          "reason": "signature_invalid:presentation",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-chain-skips-a-grant",
+          "verdict": "reject",
+          "reason": "chain_broken",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-root-not-trusted",
+          "verdict": "reject",
+          "reason": "chain_broken",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "tree-record-not-json",
+          "verdict": "no_verdict",
+          "reason": "malformed_record",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "rereg-linked-successor",
+          "verdict": "accept",
+          "reason": "authority_valid_via_link",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "rereg-no-link",
+          "verdict": "reject",
+          "reason": "presenter_not_delegate",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "rereg-link-signed-by-wrong-key",
+          "verdict": "reject",
+          "reason": "signature_invalid:link",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "rereg-link-not-registry-attested",
+          "verdict": "reject",
+          "reason": "signature_invalid:link",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "rereg-two-old-one-new",
+          "verdict": "reject",
+          "reason": "link_conflict",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "rereg-one-old-two-new",
+          "verdict": "reject",
+          "reason": "link_conflict",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "rereg-link-after-old-revoked",
+          "verdict": "reject",
+          "reason": "link_old_inactive",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "rereg-chain-old-middle-new",
+          "verdict": "accept",
+          "reason": "authority_valid_via_link",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "rereg-chain-middle-revoked",
+          "verdict": "reject",
+          "reason": "link_old_inactive",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "rereg-old-presents-after-retirement",
+          "verdict": "reject",
+          "reason": "presenter_inactive",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "rereg-old-presents-before-retirement",
+          "verdict": "accept",
+          "reason": "authority_valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "rereg-revocation-follows-link",
+          "verdict": "reject",
+          "reason": "grant_revoked",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "recovery-regrant",
+          "verdict": "accept",
+          "reason": "authority_valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "recovery-grant-not-carried",
+          "verdict": "reject",
+          "reason": "presenter_not_delegate",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "recovery-registry-only",
+          "verdict": "reject",
+          "reason": "signature_invalid:recovery",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "recovery-software-mismatch",
+          "verdict": "reject",
+          "reason": "recovery_mismatch",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "recovery-after-compromise-no-revival",
+          "verdict": "reject",
+          "reason": "presenter_not_delegate",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "recovery-after-compromise-regrant",
+          "verdict": "accept",
+          "reason": "authority_valid_with_history",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "recovery-history-follows",
+          "verdict": "accept",
+          "reason": "authority_valid_with_history",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "recovery-unclaimed-succession",
+          "verdict": "accept",
+          "reason": "authority_valid_with_history",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "recovery-unclaimed-unrecorded",
+          "verdict": "reject",
+          "reason": "succession_unrecorded",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "recovery-new-agent-asserted",
+          "verdict": "accept",
+          "reason": "authority_valid_with_history_contested",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "recovery-successor-responsible",
+          "verdict": "accept",
+          "reason": "authority_valid_with_history",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "recovery-successor-responsible-unrecorded",
+          "verdict": "reject",
+          "reason": "recovery_mismatch",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "subagent-parent-active",
+          "verdict": "accept",
+          "reason": "authority_valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "subagent-parent-retired",
+          "verdict": "reject",
+          "reason": "parent_inactive",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "subagent-respawned-after-parent-recovery",
+          "verdict": "accept",
+          "reason": "authority_valid_with_history",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "subagent-not-carried-by-parent-recovery",
+          "verdict": "reject",
+          "reason": "parent_inactive",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "subagent-succession-history-only",
+          "verdict": "accept",
+          "reason": "authority_valid_with_history",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "subagent-succession-grant-not-carried",
+          "verdict": "reject",
+          "reason": "presenter_not_delegate",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "subagent-respawn-unrecorded",
+          "verdict": "reject",
+          "reason": "succession_unrecorded",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
           "stderr": null
         }
       ]

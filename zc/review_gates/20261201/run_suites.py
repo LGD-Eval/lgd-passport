@@ -285,6 +285,41 @@ def run_refund(spec, root):
     }
 
 
+def run_dlist(spec, root):
+    """Suites whose member is a case directory of signed records and whose answer is
+    an accept/reject decision plus the first reason code."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows = []
+    for vec in man["vectors"]:
+        expected = vec["expected"]
+        body, code, err = call([spec["verifier"], os.path.join(d, vec["path"]), "--json"])
+        answer = body if isinstance(body, dict) else {}
+        decision, reason = answer.get("decision"), answer.get("reason")
+        rows.append({
+            "id": vec["id"],
+            "verdict": decision,
+            "reason": reason,
+            "answered": decision is not None,
+            "agree": decision == expected["decision"],
+            "codeAgree": reason == expected["reason"],
+            "stderr": err if decision is None else None,
+        })
+    return {
+        "suite": man["suite"],
+        "dir": spec["dir"],
+        "profile": man.get("payloadType"),
+        "verifier": spec["verifier"],
+        "contract": spec.get("contract") or "verifier <case-dir> --json",
+        "corpusDigest": man.get("corpusDigest"),
+        "vectors": len(rows),
+        "answered": sum(1 for r in rows if r["answered"]),
+        "disagreements": sum(1 for r in rows if not r["agree"]),
+        "reasonParityMismatch": sum(1 for r in rows if r["agree"] and not r["codeAgree"]),
+        "vectors_report": rows,
+    }
+
+
 def run_contract(spec, root):
     """Suites whose answer is several fields at once. Every declared field is
     compared; a right headline with a wrong independence is not agreement."""
@@ -825,6 +860,8 @@ SPECS = [
      "verifier": "containment_verify.py", "style": "containment", "runner": "containment"},
     {"dir": "vectors-refund-connected", "suite": "refund-connected/v1",
      "verifier": "refund_verify.py", "style": "refund", "runner": "refund"},
+    {"dir": "vectors-delegation-lifecycle", "suite": "delegation-lifecycle/v1",
+     "verifier": "delegation_verify.py", "style": "dlist", "runner": "dlist"},
 ]
 
 
@@ -881,7 +918,7 @@ def main():
         fn = {"a2a": run_a2a, "receipt": run_receipt, "firing": run_firing,
               "recorded": run_recorded, "audit": run_audit, "decision": run_decision,
               "contract": run_contract, "binding": run_binding, "restart": run_restart, "containment": run_containment,
-              "refund": run_refund}.get(spec["runner"], run_simple)
+              "refund": run_refund, "dlist": run_dlist}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six
