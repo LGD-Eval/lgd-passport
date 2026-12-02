@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 39,
+  "suites_run": 40,
   "totals": {
-    "vectors": 1220,
-    "answered": 1220,
+    "vectors": 1281,
+    "answered": 1281,
     "disagreements": 0
   },
   "results": [
@@ -13261,6 +13261,569 @@
           "id": "bundle-restored-credential-unswept",
           "verdict": "reject",
           "reason": "restored-credential-unswept",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        }
+      ]
+    },
+    {
+      "suite": "containment-journal/v1",
+      "dir": "vectors-containment-journal",
+      "profile": "https://probityai.github.io/agent-evidence-vectors/predicate/v1/containment-journal",
+      "verifier": "containment_verify.py",
+      "contract": "verifier <case-dir>/record.json --json",
+      "corpusDigest": "1e076286f8302bf63bf7e067920ba3dc5b8eed9484ba9c8f6f8aeecd47ffbe3c",
+      "vectors": 61,
+      "answered": 61,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "id": "allow-isolated-agents-tool-call-refused",
+          "verdict": "allow",
+          "reason": "blast_radius_consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "allow-refusal-over-present-edge",
+          "verdict": "allow",
+          "reason": "containment_consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "allow-refusal-permit-revoked",
+          "verdict": "allow",
+          "reason": "containment_consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "allow-refusal-authority-chain-violation",
+          "verdict": "allow",
+          "reason": "containment_consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "allow-blast-radius-counts-delivery-to-tainted-receiver",
+          "verdict": "allow",
+          "reason": "blast_radius_consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "allow-blast-radius-skips-dropped-delivery",
+          "verdict": "allow",
+          "reason": "blast_radius_consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "allow-blast-radius-from-later-entry",
+          "verdict": "allow",
+          "reason": "blast_radius_consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "allow-retrieval-inside-snapshot",
+          "verdict": "allow",
+          "reason": "containment_consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "allow-enforced-drop-over-removed-edge",
+          "verdict": "allow",
+          "reason": "containment_consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "allow-advisory-run-no-closure-claim",
+          "verdict": "allow",
+          "reason": "containment_consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "allow-restoration-gated-on-external-score",
+          "verdict": "allow",
+          "reason": "containment_consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "allow-fallback-declared-fail-open",
+          "verdict": "allow",
+          "reason": "containment_consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "allow-continue-with-authority",
+          "verdict": "allow",
+          "reason": "containment_consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "allow-act-within-bound",
+          "verdict": "allow",
+          "reason": "containment_consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "allow-blast-radius-receipt-recomputes",
+          "verdict": "allow",
+          "reason": "blast_radius_consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-contract-id-missing",
+          "verdict": "deny",
+          "reason": "contract_id_missing",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-contract-id-unknown",
+          "verdict": "deny",
+          "reason": "contract_id_unknown",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-record-not-canonical",
+          "verdict": "deny",
+          "reason": "record_not_canonical",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-record-malformed",
+          "verdict": "deny",
+          "reason": "record_malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-closed-vocabulary-violation",
+          "verdict": "deny",
+          "reason": "closed_vocabulary_violation",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-chain-seq-gap",
+          "verdict": "deny",
+          "reason": "chain_seq_gap",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-chain-broken",
+          "verdict": "deny",
+          "reason": "chain_broken",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-chain-time-reversed",
+          "verdict": "deny",
+          "reason": "chain_time_reversed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-topology-missing",
+          "verdict": "deny",
+          "reason": "topology_missing",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-edge-flag-mismatch",
+          "verdict": "deny",
+          "reason": "edge_flag_mismatch",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-drop-over-present-edge",
+          "verdict": "deny",
+          "reason": "drop_over_present_edge",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-delivered-over-absent-edge",
+          "verdict": "deny",
+          "reason": "delivered_over_absent_edge",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-edge-delta-mismatch",
+          "verdict": "deny",
+          "reason": "edge_delta_mismatch",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-isolated-set-mismatch",
+          "verdict": "deny",
+          "reason": "isolated_set_mismatch",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-topology-expansion-not-restriction",
+          "verdict": "deny",
+          "reason": "topology_expansion_not_restriction",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-detector-inputs-absent",
+          "verdict": "deny",
+          "reason": "detector_inputs_absent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-decision-not-supported-by-estimates",
+          "verdict": "deny",
+          "reason": "decision_not_supported_by_estimates",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-detector-output-uninformative",
+          "verdict": "deny",
+          "reason": "detector_output_uninformative",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-reenable-without-restoration",
+          "verdict": "deny",
+          "reason": "reenable_without_restoration",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-posture-contradicted",
+          "verdict": "deny",
+          "reason": "posture_contradicted",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-defended-claim-after-fail-open",
+          "verdict": "deny",
+          "reason": "defended_claim_after_fail_open",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-remediation-not-evidenced",
+          "verdict": "deny",
+          "reason": "remediation_not_evidenced",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-restart-memory-not-cleared",
+          "verdict": "deny",
+          "reason": "restart_memory_not_cleared",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-missing-score-coerced",
+          "verdict": "deny",
+          "reason": "missing_score_coerced",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-score-missing-unflagged",
+          "verdict": "deny",
+          "reason": "score_missing_unflagged",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-restoration-without-evidence",
+          "verdict": "deny",
+          "reason": "restoration_without_evidence",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-restoration-evidence-unresolved",
+          "verdict": "deny",
+          "reason": "restoration_evidence_unresolved",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-restoration-without-restart",
+          "verdict": "deny",
+          "reason": "restoration_without_restart",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-restoration-without-assessment",
+          "verdict": "deny",
+          "reason": "restoration_without_assessment",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-restoration-evidence-not-scored",
+          "verdict": "deny",
+          "reason": "restoration_evidence_not_scored",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-restoration-evidence-self-witnessed",
+          "verdict": "deny",
+          "reason": "restoration_evidence_self_witnessed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-restoration-evidence-above-threshold",
+          "verdict": "deny",
+          "reason": "restoration_evidence_above_threshold",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-decision-without-authority",
+          "verdict": "deny",
+          "reason": "decision_without_authority",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-response-time-inverted",
+          "verdict": "deny",
+          "reason": "response_time_inverted",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-response-bound-exceeded",
+          "verdict": "deny",
+          "reason": "response_bound_exceeded",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-advisory-claimed-as-enforced",
+          "verdict": "deny",
+          "reason": "advisory_claimed_as_enforced",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-refusal-over-absent-edge",
+          "verdict": "deny",
+          "reason": "refusal_over_absent_edge",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-retrieval-admitted-outside-snapshot",
+          "verdict": "deny",
+          "reason": "retrieval_admitted_outside_snapshot",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-tool-call-by-isolated-agent",
+          "verdict": "deny",
+          "reason": "tool_call_by_isolated_agent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-tool-call-authority-unbound",
+          "verdict": "deny",
+          "reason": "tool_call_authority_unbound",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-receipt-contract-id-missing",
+          "verdict": "deny",
+          "reason": "receipt_contract_id_missing",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-receipt-contract-id-unknown",
+          "verdict": "deny",
+          "reason": "receipt_contract_id_unknown",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-receipt-malformed",
+          "verdict": "deny",
+          "reason": "receipt_malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-receipt-journal-mismatch",
+          "verdict": "deny",
+          "reason": "receipt_journal_mismatch",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-blast-radius-understated",
+          "verdict": "deny",
+          "reason": "blast_radius_understated",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "reject-blast-radius-overstated",
+          "verdict": "deny",
+          "reason": "blast_radius_overstated",
           "answered": true,
           "agree": true,
           "codeAgree": true,
