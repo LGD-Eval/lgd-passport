@@ -1,5 +1,7 @@
 # Pre-release review gates (G1–G12) — 2026-12-02 snapshot
 
+> **New here?** Open `START_HERE.md` first — three tracks to check this yourself in about 15 minutes, no network needed.
+
 This directory turns "the basic requirements for taking part in an international standards body" into **gates that can be judged as failing**. Each of the nine requirements maps to one or more of G1–G12; each gate has a machine criterion (missing evidence = red), and the gate checker carries its own poisoned samples so that a checker that always passes gets caught.
 
 Chinese version: [README.zh-CN.md](README.zh-CN.md)
@@ -22,8 +24,8 @@ Tiers: A 0 / B 1 / C 2 / D 21. Self-provable cells 83 of 204; 72 cells (G5/G10/G
 ```bash
 git clone --depth 1 https://github.com/zhaoxinghua09-cell/lgd-passport
 cd lgd-passport/zc/review_gates/20261201
-python run_all.py --dir .                    # 16 checks, offline  -> PASS 16/16
-python run_all.py --dir . --with-network     # + 88 citation links -> PASS 17/17
+python run_all.py --dir .                    # 17 checks, offline  -> PASS 17/17
+python run_all.py --dir . --with-network     # + 88 citation links -> PASS 18/18
 ```
 
 What that run covers: the gate checker's own 58 poisoned cases, the Merkle log algorithm (17), the witness tool (7), the board self-check (5), the link checker (3), the public registry recomputation (`all_green=0`, `REFUSE`), and an offline verification of the size-15 log (inclusion + prefix roots + RFC 9162 consistency proof).

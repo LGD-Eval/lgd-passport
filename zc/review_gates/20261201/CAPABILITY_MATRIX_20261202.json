@@ -131,7 +131,7 @@
           "RUN_ALL_20261202_v8.json",
           "MACHINE_CHECKS_20261202.md"
         ],
-        "measured": "run_all 离线 16/16、带网 17/17 PASS；缺脚本记 FAIL 不跳过；GitHub 托管 Ubuntu 干净检出跑同一条命令；云主机匿名克隆复跑同结果"
+        "measured": "run_all 离线 17/17、带网 18/18 PASS；缺脚本记 FAIL 不跳过；GitHub 托管 Ubuntu 干净检出跑同一条命令；云主机按线上文件逐件补齐后同结果"
       },
       "reference": [
         {

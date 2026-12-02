@@ -1,0 +1,19 @@
+{
+  "when": "2026-12-02",
+  "run": {
+    "run_all": {
+      "file": "RUN_ALL_20261202_v13.json",
+      "sha256": "9ef3ae7eb814385ef75b1f2e09ef086a47457cd7f84f235973c5c189496f4515",
+      "passed": 17,
+      "total": 17,
+      "result": "PASS"
+    },
+    "run_all_net": {
+      "file": "RUN_ALL_20261202_v13_NET.json",
+      "sha256": "411cf3f90007f9d4f670b5f2db0ee741937c6f943d0c2b1a6997c962b4ec2177",
+      "passed": 18,
+      "total": 18,
+      "result": "PASS"
+    }
+  }
+}

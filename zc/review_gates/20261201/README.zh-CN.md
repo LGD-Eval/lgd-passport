@@ -1,5 +1,7 @@
 # 发布前审查 · 十二门（G1–G12）· 2026-12-02 快照
 
+> **第一次来？** 先开 `START_HERE.md` —— 三条路径，15 分钟自己核，不联网。
+
 > English version: [README.md](README.md)
 
 把「参加国际组织的基本要求」固化成**可以判不合格**的常驻门。九条原话各自落到 G1–G12 里，每门都有机器判据（证据缺一项即红）；判器自己也带投毒样本，一个「永远通过」的判器会被自家样本抓出来。
@@ -22,8 +24,8 @@
 ```bash
 git clone --depth 1 https://github.com/zhaoxinghua09-cell/lgd-passport
 cd lgd-passport/zc/review_gates/20261201
-python run_all.py --dir .                  # 16 项，不联网  -> PASS 16/16
-python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 17/17
+python run_all.py --dir .                  # 17 项，不联网  -> PASS 17/17
+python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 18/18
 ```
 
 覆盖：判器 58 例投毒自测、Merkle 日志算法 17 项、见证工具 7 项、看板自检 5 项、链接复核器 3 项、公开名册复算（`all_green=0`、`REFUSE`）、size=15 日志的包含证明 + 前缀根 + RFC 9162 一致性证明离线复验。

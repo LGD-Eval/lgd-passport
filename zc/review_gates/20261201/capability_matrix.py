@@ -160,6 +160,11 @@ def main():
     a = ap.parse_args()
     if a.selftest:
         sys.exit(selftest())
+    # 先重生成 md 再判：否则「改了 json、这次才带 --md」的第一跑必然 M4 红，误导读者
+    if a.md:
+        m0 = json.loads(load(a.dir, "CAPABILITY_MATRIX_20261202.json"))
+        with open(os.path.join(a.dir, a.md), "w", encoding="utf-8") as f:
+            f.write(render(m0))
     m, res, v = check(a.dir)
     for x in res:
         print("%-22s %s  %s" % (x["id"], "OK  " if x["ok"] else "FAIL", x["detail"]))

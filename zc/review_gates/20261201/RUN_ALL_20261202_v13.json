@@ -1,0 +1,132 @@
+{
+  "dir": "C:\\Users\\SZYL\\Doubao\\chats\\2026-11-23\\new-chat-3",
+  "when": "2026-12-02T11:03:17+08:00",
+  "python": "3.13.18",
+  "with_network": false,
+  "items": [
+    {
+      "item": "mlog_selftest",
+      "ok": true,
+      "exit": 0,
+      "detail": "  OK   投毒10：旧根与实际前缀不符 → 判红 |   OK   投毒11：旧根当新根使 → 判红 | 自测结论：17/17 通过",
+      "label": "日志算法自测"
+    },
+    {
+      "item": "witness_selftest",
+      "ok": true,
+      "exit": 0,
+      "detail": "  OK   投毒5：缺字段的签名 → 判红 |   OK   两把钥匙各自独立（64 位 hex 公钥） | 自测结论：7/7 通过",
+      "label": "见证工具自测"
+    },
+    {
+      "item": "board_selftest",
+      "ok": true,
+      "exit": 0,
+      "detail": "poison[改数字] -> caught ['C1_gate_numbers'] | poison[删结论] -> caught ['D1_refuse'] | SELFTEST 5/5",
+      "label": "看板自检器自测"
+    },
+    {
+      "item": "link_selftest",
+      "ok": true,
+      "exit": 0,
+      "detail": "case         want=changed      got=changed OK | case         want=unreachable  got=unreachable OK | SELFTEST 3/3",
+      "label": "链接复核器自测"
+    },
+    {
+      "item": "registry_verify",
+      "ok": true,
+      "exit": 0,
+      "detail": "registry: version=1.0.0 items=24 all_green=0 verdict=REFUSE | 复算一致：逐件 score / tier / missing / gate_pass / totals / 排序 / 版本 全部吻合",
+      "label": "名册复算"
+    },
+    {
+      "item": "log_verify_d",
+      "ok": true,
+      "exit": 0,
+      "detail": "size=15 root=2e7eb7cb284aac3e… verify=OK（含前缀根）（含一致性证明）",
+      "label": "d 版日志包含+前缀+一致性"
+    },
+    {
+      "item": "board_check_page",
+      "ok": true,
+      "exit": 0,
+      "detail": "D3_no_witness              OK   页面写明「见证人 0」：True | D4_no_anchor               OK   页面写明「时间锚 0」：True | RESULT PASS 15/15",
+      "label": "公开看板页 15 条检查"
+    },
+    {
+      "item": "readme_drift",
+      "ok": true,
+      "exit": 0,
+      "detail": "R5_self_provable       OK    英文 83 of 204，中文 83/204，须外人 72 两版都在：True | R6_tone                OK    REFUSE 两版都在=True；禁用措辞=无 | RESULT PASS 6/6",
+      "label": "README 与数据不漂移 6 条"
+    },
+    {
+      "item": "matrix_check",
+      "ok": true,
+      "exit": 0,
+      "detail": "M3_verdict_consistent  OK    越界判词=无；counts 相符=True（实算 {'aligned': 6, 'partial': 3, 'gap': 3, 'rows': 12}）；verdict 相符=True | M4_md_matches_json     OK    md 与 json 不一致 0 处 | RESULT PASS 4/4",
+      "label": "能力矩阵 3 条判据"
+    },
+    {
+      "item": "matrix_page_check",
+      "ok": true,
+      "exit": 0,
+      "detail": "P2_structure             OK    aria=True；rect 紧邻 title 的 12 根 / 行数 12 | P3_numbers_and_verdict   OK    计数=True；11 个 id=True；判词原文=True；结论与零值=True | RESULT PASS 3/3",
+      "label": "能力矩阵页 3 条判据"
+    },
+    {
+      "item": "outsider_intake_selftest",
+      "ok": true,
+      "exit": 0,
+      "detail": "真签名                        want=verified got=verified OK | 签名后再改内容                    want=REFUSE got=REFUSE OK | SELFTEST 8/8",
+      "label": "外人收件预检自测 8 例"
+    },
+    {
+      "item": "mlog_cross",
+      "ok": true,
+      "exit": 0,
+      "detail": "X2_inclusion   OK    15 条：重建链不符 无；还原根不符 无 | X3_prefix      OK    15 个前缀根，不符 无 | RESULT PASS",
+      "label": "第二实现验四代：根/包含/前缀"
+    },
+    {
+      "item": "outsider_verify_selftest",
+      "ok": true,
+      "exit": 0,
+      "detail": "改头 root                -> PASS | 删一条记录                  -> PASS | SELFTEST 4/4",
+      "label": "外人单文件核验器自测 4 例"
+    },
+    {
+      "item": "fuzz_verify",
+      "ok": true,
+      "exit": 0,
+      "detail": "改动类别 13 类；样本 200 次 | 判红 200 次、被放过 0 次、崩溃 0 次 | RESULT PASS",
+      "label": "核验器 200 次随机破坏：判红且不崩"
+    },
+    {
+      "item": "referenced_files",
+      "ok": true,
+      "exit": 0,
+      "detail": "文档 3 份；反引号文件名 52 个；模式跳过 0 个 | RESULT PASS",
+      "label": "文档点名的文件是否都在"
+    },
+    {
+      "item": "status_page",
+      "ok": true,
+      "exit": 0,
+      "detail": "复算带网             OK    | 逐门数字逐个相等         OK    | RESULT PASS",
+      "label": "状态页每个数与源回算一致"
+    },
+    {
+      "item": "start_here",
+      "ok": true,
+      "exit": 0,
+      "detail": "S3_tone                  OK    REFUSE=True 非证据声明=True 越界词=无 | S4_three_tracks          OK    A/B/C 三条路径：在 | RESULT PASS",
+      "label": "唯一入口无死链、命令可跑"
+    }
+  ],
+  "passed": 17,
+  "total": 17,
+  "result": "PASS",
+  "proves": "公开脚本在公开数据上能自证；日志证明、名册复算、看板页自洽",
+  "does_not_prove": "无外部见证、无第三方时间锚、12 门全绿仍为 0；这一跑不是第三方验收"
+}

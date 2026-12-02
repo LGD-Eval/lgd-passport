@@ -16,17 +16,20 @@ def rebuild(d):
     gl = json.load(open(os.path.join(d, "PUBLIC_GREEN_LIST_v2.json"), encoding="utf-8"))
     gap = json.load(open(os.path.join(d, "GAP_ACTIONS_20261202.json"), encoding="utf-8"))
     links = json.load(open(os.path.join(d, "COMPETITOR_LINKS_20261202.json"), encoding="utf-8"))
-    def pick(net):
-        cands = ["RUN_ALL_latest%s.json" % ("_NET" if net else ""),
-                 "RUN_ALL_20261202_v11%s.json" % ("_NET" if net else ""),
-                 "RUN_ALL_20261202_v10%s.json" % ("_NET" if net else "")]
-        for n in cands:
-            fp = os.path.join(d, n)
-            if os.path.exists(fp):
-                return json.load(open(fp, encoding="utf-8"))
-        raise SystemExit("MISSING " + cands[0])
-    ra = pick(False)
-    ra_net = pick(True)
+    # 认 STATUS_INPUT.json 的快照（页生成时取自哪个回执），而不是「此刻最新的一次」：
+    # 否则 page 与 run_all 互相判对方，越跑越红。
+    inp = json.load(open(os.path.join(d, "STATUS_INPUT.json"), encoding="utf-8"))
+    rec = {"run_all": inp["run"]["run_all"], "run_all_net": inp["run"]["run_all_net"]}
+    # 只比数字，不比时间戳哈希：回执每跑一次都会变时间，比哈希等于「跑两次就红」。
+    # 页写的是「我生成时取自哪个回执、那几个数」，回执改了口径就该重生成页。
+    for k, v in rec.items():
+        fp = os.path.join(d, v["file"])
+        if not os.path.exists(fp):
+            raise SystemExit("MISSING " + v["file"])
+        got = json.load(open(fp, encoding="utf-8"))
+        if (got.get("passed"), got.get("total"), got.get("result")) != (v["passed"], v["total"], v["result"]):
+            raise SystemExit("STALE 回执读数已变（%s 现为 %s/%s %s），页需重生成" % (
+                v["file"], got.get("passed"), got.get("total"), got.get("result")))
     hit = sum(1 for x in links if x.get("status") == 200 and x.get("content_matched"))
     v = reg["verdict"]["result"] if isinstance(reg["verdict"], dict) else reg["verdict"]
     return {
@@ -39,8 +42,8 @@ def rebuild(d):
                   reg["self_provable"]["cells_outside"]),
         "items": len(reg["items"]),
         "links": (len(links), hit),
-        "run_all": (ra["passed"], ra["total"], ra["result"]),
-        "run_all_net": (ra_net["passed"], ra_net["total"], ra_net["result"]),
+        "run_all": (rec["run_all"]["passed"], rec["run_all"]["total"], rec["run_all"]["result"]),
+        "run_all_net": (rec["run_all_net"]["passed"], rec["run_all_net"]["total"], rec["run_all_net"]["result"]),
     }
 
 
@@ -86,7 +89,7 @@ def selftest():
     need = ["STATUS_20261202.md", "STATUS_20261202.html", "registry_20261201.json",
             "PUBLIC_GREEN_LIST_v2.json", "GAP_ACTIONS_20261202.json",
             "COMPETITOR_LINKS_20261202.json", "RUN_ALL_latest.json",
-            "RUN_ALL_latest_NET.json"]
+            "RUN_ALL_latest_NET.json", "STATUS_INPUT.json"]
     tmp = tempfile.mkdtemp()
     good = total = 0
     try:

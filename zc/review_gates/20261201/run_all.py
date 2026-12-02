@@ -34,7 +34,8 @@ ITEMS_LOCAL = [
     ("outsider_verify_selftest", ["outsider_verify.py", "--selftest"],          "外人单文件核验器自测 4 例"),
     ("fuzz_verify",        ["fuzz_verify.py"],                                  "核验器 200 次随机破坏：判红且不崩"),
     ("referenced_files",   ["referenced_files_check.py", "--dir", "."],         "文档点名的文件是否都在"),
-    ("status_page",        ["status_check.py", "--dir", "."],                  "状态页每个数与源回算一致")
+    ("status_page",        ["status_check.py", "--dir", "."],                  "状态页每个数与源回算一致"),
+    ("start_here",         ["start_here_check.py", "--dir", "."],               "唯一入口无死链、命令可跑")
 ]
 
 NET_ITEM = ("link_recheck", ["link_check.py", "--links", "COMPETITOR_LINKS_20261202.json",

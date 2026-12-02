@@ -14,7 +14,7 @@
   LINK_RECHECK_RUN.json                        当日复发复核（可选；缺则写「未跑」）
 输出 STATUS_20261202.md + STATUS_20261202.html（零外链、零 JS）
 """
-import json, os, sys, datetime
+import json, os, sys, datetime, hashlib
 
 def L(d, n, required=True):
     p = os.path.join(d, n)
@@ -140,6 +140,26 @@ def render_html(s):
         '</main></body></html>',
     ])
 
+def snapshot(d, s):
+    """把「这一页的数字取自哪两个回执」连同哈希记下来，供 status_check 认账。"""
+    rec = {}
+    for key, net in (("run_all", False), ("run_all_net", True)):
+        name = None
+        # 优先指向会入库的那份：STATUS_INPUT 里写的名字，别人拉下来也得能对上
+        for cand in (("RUN_ALL_20261202_v13%s.json" % ("_NET" if net else "")),
+                     ("RUN_ALL_20261202_v12%s.json" % ("_NET" if net else "")),
+                     ("RUN_ALL_latest%s.json" % ("_NET" if net else ""))):
+            if os.path.exists(os.path.join(d, cand)):
+                name = cand
+                break
+        if name is None:
+            continue
+        b = open(os.path.join(d, name), "rb").read()
+        rec[key] = {"file": name, "sha256": hashlib.sha256(b).hexdigest(),
+                    "passed": s[key][0], "total": s[key][1], "result": s[key][2]}
+    return rec
+
+
 def main():
     d = "."
     s = build(d)
@@ -147,6 +167,9 @@ def main():
     html = render_html(s)
     open(os.path.join(d, "STATUS_20261202.md"), "w", encoding="utf-8").write(md)
     open(os.path.join(d, "STATUS_20261202.html"), "w", encoding="utf-8").write(html)
+    rec = snapshot(d, s)
+    with open(os.path.join(d, "STATUS_INPUT.json"), "w", encoding="utf-8") as f:
+        json.dump({"when": s["when"], "run": rec}, f, ensure_ascii=False, indent=2)
     print("written STATUS_20261202.md %d bytes / .html %d bytes" % (len(md.encode()), len(html.encode())))
     print(md.split("\n")[4])
 
