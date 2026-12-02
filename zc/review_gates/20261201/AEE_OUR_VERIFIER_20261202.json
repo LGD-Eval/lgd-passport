@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-02",
+  "what": "外部一致性套件以「我方自研验器」身份实跑（首次，此前该栏一律 not_run）",
+  "suite": {
+    "name": "anchored-record-chain/v1",
+    "corpusDir": "vectors-anchored-chain",
+    "vectors": 14,
+    "corpusDigest": "a92cf47c64f905ec6a57c4bf624c2667c075da4a76d58b4d251584831202dc86",
+    "manifestSha256": "24946c6bb2ac02261237f79a133166ec9dbf6a30a4f1efbab65385d001e83c4b"
+  },
+  "contract": {
+    "invocation": "<verifier> <case.json> --json",
+    "stdout": "single JSON object with keys decision, reason",
+    "exit": "0=verified, 1=rejected",
+    "source": "该套件读者模块 docstring 与 check() 实测，非我方假设"
+  },
+  "our_verifier": {
+    "file": "anchoredchain_verify.py",
+    "bytes": 7251,
+    "sha256_16": "b648141965119f9b",
+    "imports_suite_code": false,
+    "local_primitives": [
+      "RFC 8785 canonical JSON (自实现)",
+      "Ed25519 via cryptography 45.0.7（缺则 openssl 兜底）"
+    ]
+  },
+  "runs": {
+    "reference_reader": {
+      "answered": 14,
+      "disagreements": 0
+    },
+    "our_verifier": {
+      "answered": 14,
+      "disagreements": 0
+    },
+    "per_case": "14/14 判词与 reason 逐条一致（见 AEE_OUR_VERIFIER_20261202.md 表）"
+  },
+  "self_mutation": [
+    {
+      "mutation": "store 内一处字符改写",
+      "expected": "rejected",
+      "got": {
+        "decision": "rejected",
+        "reason": "signature_invalid"
+      },
+      "exit": 1
+    },
+    {
+      "mutation": "删去首行（破坏 genesis 前驱）",
+      "expected": "rejected",
+      "got": {
+        "decision": "rejected",
+        "reason": "chain_link_broken"
+      },
+      "exit": 1
+    }
+  ],
+  "coverage_limit": "全套件 62 个 suite / 2,963 条；本轮只有 anchored-record-chain/v1 一个 suite（14 条）由我方验器跑通，其余 61 个 suite 未跑，不得外推",
+  "run_by": "same operator（自跑，不是外人实测）"
+}
