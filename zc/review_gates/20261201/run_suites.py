@@ -320,6 +320,52 @@ def run_dlist(spec, root):
     }
 
 
+def run_w3c(spec, root):
+    """Suites whose answer is a verdict plus the sorted rejection identifiers, and
+    in some members the cause the digest refusal names."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows, fields, hits = [], 0, 0
+    for vec in man["vectors"]:
+        expected = vec["expected"]
+        body, code, err = call([spec["verifier"], os.path.join(d, vec["file"]), "--json"])
+        answer = body if isinstance(body, dict) else {}
+        diffs = []
+        if answer.get("verdict") != expected["verdict"]:
+            diffs.append("verdict: expected %s, derived %s" % (
+                expected["verdict"], answer.get("verdict")))
+        elif answer.get("rejects") != sorted(expected.get("rejects") or []):
+            diffs.append("rejects: expected %s, derived %s" % (
+                sorted(expected.get("rejects") or []), answer.get("rejects")))
+        elif "cause" in expected and answer.get("cause") != expected["cause"]:
+            diffs.append("cause: expected %r, derived %r" % (
+                expected["cause"], answer.get("cause")))
+        declared = 3 if "cause" in expected else 2
+        fields += declared
+        hits += declared - len(diffs)
+        rows.append({
+            "id": vec["id"],
+            "answered": "verdict" in answer,
+            "agree": not diffs,
+            "fieldsAgree": declared - len(diffs),
+            "diffs": diffs,
+            "stderr": err if not answer else None,
+        })
+    return {
+        "suite": man["suite"],
+        "dir": spec["dir"],
+        "profile": man.get("specVersion"),
+        "verifier": spec["verifier"],
+        "contract": spec.get("contract") or "verifier <vector.json> --json",
+        "corpusDigest": man.get("corpusDigest"),
+        "vectors": len(rows),
+        "answered": sum(1 for r in rows if r["answered"]),
+        "disagreements": sum(1 for r in rows if not r["agree"]),
+        "fieldParity": "%d/%d" % (hits, fields),
+        "vectors_report": rows,
+    }
+
+
 def run_observed(spec, root):
     """Suites whose member is a DSSE envelope and whose answer is a verdict, the
     first code, the RECOMPUTED tier and the two readings derived from it."""
@@ -916,6 +962,8 @@ SPECS = [
      "verifier": "delegation_verify.py", "style": "dlist", "runner": "dlist"},
     {"dir": "vectors-observed-effect", "suite": "observed-effect-conformance",
      "verifier": "observed_verify.py", "style": "observed", "runner": "observed"},
+    {"dir": "vectors-w3c-report", "suite": "w3c-report-v01-conformance",
+     "verifier": "w3c_verify.py", "style": "w3c", "runner": "w3c"},
 ]
 
 
@@ -972,7 +1020,7 @@ def main():
         fn = {"a2a": run_a2a, "receipt": run_receipt, "firing": run_firing,
               "recorded": run_recorded, "audit": run_audit, "decision": run_decision,
               "contract": run_contract, "binding": run_binding, "restart": run_restart, "containment": run_containment,
-              "refund": run_refund, "dlist": run_dlist, "observed": run_observed}.get(spec["runner"], run_simple)
+              "refund": run_refund, "dlist": run_dlist, "observed": run_observed, "w3c": run_w3c}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six
