@@ -1,0 +1,23 @@
+{
+  "runner": "",
+  "evidence_class": "",
+  "relationship": "",
+  "relationship_source": "",
+  "run_date": "",
+  "host": "",
+  "files": [
+    {
+      "name": "run.log",
+      "sha256": ""
+    }
+  ],
+  "_instructions": [
+    "runner：跑这次检查的人的真实署名（不能填 owner 三账号）",
+    "evidence_class：第三方实跑请填 third-party；不要填 self-run",
+    "relationship：none / unrelated / no-relation 三选一",
+    "relationship_source：能证明这个关系状态的可公开链接（必须以 http 开头）",
+    "run_date：YYYY-MM-DD",
+    "host：跑的机器标识",
+    "files：每份产物写 name 与 sha256（64 位或前 16 位都可）"
+  ]
+}

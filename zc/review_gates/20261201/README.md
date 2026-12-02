@@ -22,8 +22,8 @@ Tiers: A 0 / B 1 / C 2 / D 21. Self-provable cells 83 of 204; 72 cells (G5/G10/G
 ```bash
 git clone --depth 1 https://github.com/zhaoxinghua09-cell/lgd-passport
 cd lgd-passport/zc/review_gates/20261201
-python run_all.py --dir .                    # 10 checks, offline  -> PASS 10/10
-python run_all.py --dir . --with-network     # + 88 citation links -> PASS 11/11
+python run_all.py --dir .                    # 11 checks, offline  -> PASS 11/11
+python run_all.py --dir . --with-network     # + 88 citation links -> PASS 12/12
 ```
 
 What that run covers: the gate checker's own 58 poisoned cases, the Merkle log algorithm (17), the witness tool (7), the board self-check (5), the link checker (3), the public registry recomputation (`all_green=0`, `REFUSE`), and an offline verification of the size-15 log (inclusion + prefix roots + RFC 9162 consistency proof).
@@ -36,7 +36,7 @@ A single missing script is reported as FAIL, not skipped. An empty result set is
 - **Witness tooling** (`witness.py`): Ed25519 signing of a tree head, five classes of poisoned input rejected, three-step HOWTO for an outsider.
 - **Public registry** (`registry_20261201.json` + `verify_registry.py`): per-item gate booleans, tier, missing gates, and a recomputation that refuses to inflate any score.
 - **Board page** (`看板_全量_20261202.html`): no external links, no scripts, inline SVG only, numbers tied to the registry, accessibility labels on every element. `board_check.py` re-checks all of that and turns red if any number drifts from the data.
-- **Citation reality** (`link_check.py`): 88 competitor links re-fetched on 2026-12-02: **77 of 88** at the first run, **82 of 88** at the 09:41 CST re-run on the same host — five that were 403/404/503 earlier resolved. The count drifts by hours and by host, so the date, the time and the host are part of the claim, not footnotes to it. Tokens are never swapped to manufacture a hit.
+- **Citation reality** (`link_check.py`): 88 competitor links re-fetched on 2026-12-02, same host: **77 of 88** at the first run, **82 of 88** at 09:41 CST, **83 of 88** at 09:49 CST — links return as rate limits and caches shift. The count drifts by hours and by host, so the date, the time and the host are part of the claim, not footnotes to it. Tokens are never swapped to manufacture a hit.
 
 ## What this directory does not prove
 
