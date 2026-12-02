@@ -321,6 +321,40 @@ def run_dlist(spec, root):
 
 
 
+
+def run_anchors(spec, root):
+    """Suites that name a stream, a sidecar and the platform bytes: the score
+    is the outcome, the exit code and the stop reason, because a verdict
+    reached from the wrong guard is not the verdict it looks like."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows, fields, hits = [], 0, 0
+    for vec in man["vectors"]:
+        expected = vec["expected"]
+        argv = [spec["verifier"],
+                "--stream", os.path.join(d, vec["stream"]),
+                "--sidecar", os.path.join(d, vec["sidecar"]),
+                "--witness", os.path.join(d, vec["witness"]),
+                "--json"]
+        for repo in spec.get("expectRepo", []):
+            argv += ["--expect-witness-repo", repo]
+        body, code, err = call(argv)
+        answer = body if isinstance(body, dict) else {}
+        diffs = ["%s: expected %r, derived %r" % (k, expected[k], answer.get(k))
+                 for k in expected if answer.get(k) != expected[k]]
+        fields += len(expected)
+        hits += len(expected) - len(diffs)
+        rows.append({"id": vec["id"], "answered": bool(answer), "agree": not diffs,
+                     "fieldsAgree": len(expected) - len(diffs), "diffs": diffs,
+                     "stderr": err if not answer else None})
+    return {"suite": man["suite"], "dir": spec["dir"], "profile": man.get("targetTag"),
+            "verifier": spec["verifier"], "contract": spec.get("contract"),
+            "corpusDigest": man.get("corpusDigest"),
+            "vectors": len(rows), "answered": sum(1 for r in rows if r["answered"]),
+            "disagreements": sum(1 for r in rows if not r["agree"]),
+            "fields": fields, "fieldsAgree": hits, "rows": rows}
+
+
 def run_aigen(spec, root):
     """Suites whose answer is a verdict plus the readings the member pins: a
     refusal code, the distinct signing keys, or the canonical form's length
@@ -1015,6 +1049,10 @@ SPECS = [
      "verifier": "observed_verify.py", "style": "observed", "runner": "observed"},
     {"dir": "vectors-w3c-report", "suite": "w3c-report-v01-conformance",
      "verifier": "w3c_verify.py", "style": "w3c", "runner": "w3c"},
+    {"dir": "vectors-anchor-stream", "suite": "anchor-stream-conformance",
+     "verifier": "anchors_verify.py", "style": "anchors", "runner": "anchors",
+     "expectRepo": ["aos-standard/catalog"],
+     "contract": "verifier --stream F --sidecar F --witness F --expect-witness-repo owner/repo --json"},
     {"dir": "vectors-ai-generation", "suite": "ai-generation-predicate-v0.1",
      "verifier": "aigen_verify.py", "style": "aigen", "runner": "aigen",
      "contract": "verifier <member.json> --json --artifacts DIR [--trailer FILE]"},
@@ -1077,7 +1115,7 @@ def main():
         fn = {"a2a": run_a2a, "receipt": run_receipt, "firing": run_firing,
               "recorded": run_recorded, "audit": run_audit, "decision": run_decision,
               "contract": run_contract, "binding": run_binding, "restart": run_restart, "containment": run_containment,
-              "refund": run_refund, "dlist": run_dlist, "observed": run_observed, "w3c": run_w3c, "aigen": run_aigen}.get(spec["runner"], run_simple)
+              "refund": run_refund, "dlist": run_dlist, "observed": run_observed, "w3c": run_w3c, "aigen": run_aigen, "anchors": run_anchors}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six
