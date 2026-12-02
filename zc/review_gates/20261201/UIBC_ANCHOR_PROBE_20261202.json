@@ -1,0 +1,35 @@
+{
+  "schema": "uibc-anchor-probe/1",
+  "date": "2026-12-02",
+  "attempts": [
+    {
+      "route": "aka.doubaocdn.com 跨机上传回链",
+      "status": "503 三次，落地 2 B 空对象",
+      "verdict": "不可用（CDN 侧，非文件问题）"
+    },
+    {
+      "route": "raw.githubusercontent.com/zhaoxinghua09-cell/uibc-core/main/<path>",
+      "status": "HTTP 200，但两个不同路径返回同一 207 B 字节流",
+      "verdict": "内容非 OTS（magic 0xf0087497…），不能当证据"
+    }
+  ],
+  "observed": [
+    {
+      "path": "release_status.json.ots",
+      "bytes": 207,
+      "sha256_16": "9c22be2489a0fd5b",
+      "ots_magic": false
+    },
+    {
+      "path": "ots_head.ots",
+      "bytes": 207,
+      "sha256_16": "9c22be2489a0fd5b",
+      "ots_magic": false
+    }
+  ],
+  "conclusion": "从公开渠道取不到 UIBC 的 .ots 原文：两条路由一次 503、一次返回非 OTS 的同一字节流。因此「UIBC 的 OTS 是否已确认」在本机无法复核，只能回到他们仓库内复验。这不是 UIBC 的错，但说明其外部锚目前对外人不可复取——lgd 侧的 .ots/.tsr 是公开可逐字节回读的。",
+  "not_concluded": [
+    "不判定 UIBC OTS 已确认或未确认",
+    "不判定该 207 B 内容是什么（仅记录 magic 不符）"
+  ]
+}
