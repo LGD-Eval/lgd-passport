@@ -1,0 +1,49 @@
+{
+  "artifact": "rekor_checkpoint_key_20261202",
+  "question": "is the log's tree checkpoint signature verifiable with the key the docs point at?",
+  "finding": "no - the checkpoint is signed by a different key, and the note itself says so",
+  "evidence": {
+    "checkpoint_note_key_hint": "wNI9aj",
+    "published_key_endpoint": "https://rekor.sigstore.dev/api/v1/log/publicKey",
+    "hint_derived_from_published_key": {
+      "name+NL+pem+NL": "wj7pzea",
+      "name+NL+pem": "cdon45a",
+      "pem_only": "akfqtyi"
+    },
+    "hint_matches_published_key": false,
+    "signature_verified_with_published_key": false,
+    "openssl": "Error verifying data",
+    "payload_variants_tried": [
+      "body with trailing NL",
+      "body without trailing NL",
+      "body with blank line",
+      "body plus first 4 lines"
+    ],
+    "digest_variants_tried": [
+      "sha256",
+      "sha384",
+      "sha512"
+    ],
+    "result": "all combinations reject"
+  },
+  "correction": "my first pass decoded the whole tail 'wNI9ajBGAiEA...' as base64 and got a fake signature; that also rejects, so 'unverifiable' looked structural when part of it was my own cutting error. fixed: strip the 6-char hint first, then decode - still rejects, now for a stated reason",
+  "published_checkpoint_key_endpoints_probed": {
+    "api/v1/log/checkpoint/publicKey": 404,
+    "api/v1/log/publicKey/checkpoint": 404,
+    "api/v1/log/checkpointKey": 404,
+    "api/v1/log/keys": 404,
+    "api/v1/log/checkpoint": 404
+  },
+  "what_this_means": [
+    "a verifier that relies on the documented endpoint can check the checkpoint's body only (root + size vs the proof); it cannot check the signature, and should say exactly that",
+    "anyone claiming 'checkpoint signature verified' via that endpoint is overreaching; so is anyone claiming 'the log's checkpoint is broken' - the material needed is simply not published at the advertised address",
+    "this is the same wall uibc-core hit and wrote down; our contribution is narrowing it from 'we could not verify' to 'the note names a different key, hint wNI9aj, and no published endpoint serves it'"
+  ],
+  "to_close_it": [
+    "obtain the checkpoint key from sigstore's trusted-root distribution (tuf-repo-cdn.sigstore.dev is 404 from this host) or from the operator, pin it by fingerprint, then re-run R4"
+  ],
+  "counts_discipline": {
+    "run_by": "same operator",
+    "external_nodes_lgd": 0
+  }
+}

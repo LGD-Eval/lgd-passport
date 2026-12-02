@@ -155,11 +155,23 @@ def check_entry(entry, pubkey_pem, key_fingerprint):
             cp_note = "checkpoint unparsable: %s" % e
     sig_line = cp_lines[-1] if cp_lines else ""
     cp_sig_verified = None
+    hint_in_note = ""
+    hint_matches = None
     if sig_line.startswith("\u2014") or sig_line.startswith("—"):
-        parts = sig_line.split(" ")
-        b64 = parts[-1] + "=" * (-len(parts[-1]) % 4)
+        # 形如：— <name> <6 字密钥短哈希与 base64 签名直接连写>
+        # 这里一定要把前 6 字切掉再解 base64；整段解码会得到一个伪签名，然后所有验签都失败，
+        # 看起来像"检查点不可验"，其实是切错了（我第一版就这么错的）。
+        rest = sig_line.split(" ", 2)[2] if len(sig_line.split(" ", 2)) >= 3 else ""
+        hint_in_note, sig_b64 = rest[:6], rest[6:]
+        if hint_in_note:
+            cand = []
+            for form in (pubkey_pem.strip() + "\n", pubkey_pem.strip(), ""):
+                for nm in (hint_in_note, "rekor.sigstore.dev"):
+                    txt = (nm + "\n" + form) if form else nm
+                    cand.append(base64.b32encode(hashlib.sha256(txt.encode()).digest()[:4]).decode().lower().rstrip("="))
+            hint_matches = hint_in_note.lower() in [c.lower() for c in cand]
         try:
-            cp_sig = base64.b64decode(b64)
+            cp_sig = base64.b64decode(sig_b64 + "=" * (-len(sig_b64) % 4))
             payload = ("\n".join(cp_lines[:3]) + "\n").encode()
             cp_sig_verified, cp_txt = verify_ecdsa(pubkey_pem, cp_sig, payload)
         except (binascii.Error, ValueError) as e:
@@ -172,6 +184,8 @@ def check_entry(entry, pubkey_pem, key_fingerprint):
         "verdict": verdict,
         "body_selfconsistent": cp_ok,
         "note": cp_note,
+        "checkpoint_key_hint_in_note": hint_in_note,
+        "hint_matches_published_key": hint_matches,
         "signature_verified_with_set_pubkey": cp_sig_verified,
         "signature_note": cp_txt,
     }

@@ -33,6 +33,8 @@
           "verdict": "UNVERIFIED",
           "body_selfconsistent": true,
           "note": "checkpoint body root/size match the inclusion proof",
+          "checkpoint_key_hint_in_note": "wNI9aj",
+          "hint_matches_published_key": false,
           "signature_verified_with_set_pubkey": false,
           "signature_note": "Error verifying data"
         }
@@ -64,6 +66,8 @@
           "verdict": "UNVERIFIED",
           "body_selfconsistent": true,
           "note": "checkpoint body root/size match the inclusion proof",
+          "checkpoint_key_hint_in_note": "wNI9aj",
+          "hint_matches_published_key": false,
           "signature_verified_with_set_pubkey": false,
           "signature_note": "Error verifying data"
         }
@@ -95,6 +99,8 @@
           "verdict": "UNVERIFIED",
           "body_selfconsistent": true,
           "note": "checkpoint body root/size match the inclusion proof",
+          "checkpoint_key_hint_in_note": "wNI9aj",
+          "hint_matches_published_key": false,
           "signature_verified_with_set_pubkey": false,
           "signature_note": "Error verifying data"
         }
@@ -126,6 +132,8 @@
           "verdict": "UNVERIFIED",
           "body_selfconsistent": true,
           "note": "checkpoint body root/size match the inclusion proof",
+          "checkpoint_key_hint_in_note": "wNI9aj",
+          "hint_matches_published_key": false,
           "signature_verified_with_set_pubkey": false,
           "signature_note": "Error verifying data"
         }
@@ -157,6 +165,8 @@
           "verdict": "UNVERIFIED",
           "body_selfconsistent": true,
           "note": "checkpoint body root/size match the inclusion proof",
+          "checkpoint_key_hint_in_note": "wNI9aj",
+          "hint_matches_published_key": false,
           "signature_verified_with_set_pubkey": false,
           "signature_note": "Error verifying data"
         }
@@ -188,6 +198,8 @@
           "verdict": "UNVERIFIED",
           "body_selfconsistent": true,
           "note": "checkpoint body root/size match the inclusion proof",
+          "checkpoint_key_hint_in_note": "wNI9aj",
+          "hint_matches_published_key": false,
           "signature_verified_with_set_pubkey": false,
           "signature_note": "Error verifying data"
         }
@@ -219,6 +231,8 @@
           "verdict": "UNVERIFIED",
           "body_selfconsistent": true,
           "note": "checkpoint body root/size match the inclusion proof",
+          "checkpoint_key_hint_in_note": "wNI9aj",
+          "hint_matches_published_key": false,
           "signature_verified_with_set_pubkey": false,
           "signature_note": "Error verifying data"
         }
@@ -230,12 +244,12 @@
       "logID": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
       "integratedTime": 1794903738,
       "body_bytes": 557,
-      "treeSize": 4093057130,
+      "treeSize": 4093874941,
       "checks": {
         "R2_inclusion": {
           "verdict": "PASS",
-          "computed_root": "2e25bba7cdde23057a7f41bfca718d88287bd22d8a706dbb94b0c449c68cced5",
-          "claimed_root": "2e25bba7cdde23057a7f41bfca718d88287bd22d8a706dbb94b0c449c68cced5",
+          "computed_root": "f941cb720b6317d3c849e03197999c555a1c929716d56aaddba75835a7785d1b",
+          "claimed_root": "f941cb720b6317d3c849e03197999c555a1c929716d56aaddba75835a7785d1b",
           "proof_path_len": 32,
           "leaf_hash": "aa1a5779f028caf1f126f30a115f2540e8b5f8b9051268f91d00ce0d938d636f",
           "note": null
@@ -250,11 +264,46 @@
           "verdict": "UNVERIFIED",
           "body_selfconsistent": true,
           "note": "checkpoint body root/size match the inclusion proof",
+          "checkpoint_key_hint_in_note": "wNI9aj",
+          "hint_matches_published_key": false,
           "signature_verified_with_set_pubkey": false,
           "signature_note": "Error verifying data"
         }
       },
       "uuid": "108e9186e8c5677aaa1a5779f028caf1f126f30a115f2540e8b5f8b9051268f91d00ce0d938d636f"
+    },
+    {
+      "uuid_logIndex": 4215689857,
+      "logID": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+      "integratedTime": 1796211824,
+      "body_bytes": 557,
+      "treeSize": 4093875033,
+      "checks": {
+        "R2_inclusion": {
+          "verdict": "PASS",
+          "computed_root": "99b30271abd5a692a56284d66df221975a81e1e127f2ac3b357a022a6c32a284",
+          "claimed_root": "99b30271abd5a692a56284d66df221975a81e1e127f2ac3b357a022a6c32a284",
+          "proof_path_len": 23,
+          "leaf_hash": "93688463dedb74d1a333d244ada7f99dfe0f208459b20e6d19ea9d9c4489623a",
+          "note": null
+        },
+        "R3_set_signature": {
+          "verdict": "PASS",
+          "openssl": "Verified OK",
+          "log_pubkey_sha256_16": "dce5ef715502ec9f",
+          "signed_payload": "canonical JSON of {body(base64), integratedTime, logID, logIndex}, keys sorted, compact"
+        },
+        "R4_checkpoint": {
+          "verdict": "UNVERIFIED",
+          "body_selfconsistent": true,
+          "note": "checkpoint body root/size match the inclusion proof",
+          "checkpoint_key_hint_in_note": "wNI9aj",
+          "hint_matches_published_key": false,
+          "signature_verified_with_set_pubkey": false,
+          "signature_note": "Error verifying data"
+        }
+      },
+      "uuid": "108e9186e8c5677a93688463dedb74d1a333d244ada7f99dfe0f208459b20e6d19ea9d9c4489623a"
     },
     {
       "uuid_logIndex": 12345,
@@ -281,6 +330,8 @@
           "verdict": "UNVERIFIED",
           "body_selfconsistent": true,
           "note": "checkpoint body root/size match the inclusion proof",
+          "checkpoint_key_hint_in_note": "wNI9aj",
+          "hint_matches_published_key": false,
           "signature_verified_with_set_pubkey": false,
           "signature_note": "Error verifying data"
         }
@@ -312,6 +363,8 @@
           "verdict": "UNVERIFIED",
           "body_selfconsistent": true,
           "note": "checkpoint body root/size match the inclusion proof",
+          "checkpoint_key_hint_in_note": "wNI9aj",
+          "hint_matches_published_key": false,
           "signature_verified_with_set_pubkey": false,
           "signature_note": "Error verifying data"
         }
@@ -343,42 +396,13 @@
           "verdict": "UNVERIFIED",
           "body_selfconsistent": true,
           "note": "checkpoint body root/size match the inclusion proof",
+          "checkpoint_key_hint_in_note": "wNI9aj",
+          "hint_matches_published_key": false,
           "signature_verified_with_set_pubkey": false,
           "signature_note": "Error verifying data"
         }
       },
       "uuid": "362f8ecba72f432654a23079429df0293bf9ca81117a9913d9b86e12ec846d42ab0cd9471b4ddd6c"
-    },
-    {
-      "uuid_logIndex": 4100000,
-      "logID": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
-      "integratedTime": 1664302966,
-      "body_bytes": 557,
-      "treeSize": 4163431,
-      "checks": {
-        "R2_inclusion": {
-          "verdict": "PASS",
-          "computed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
-          "claimed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
-          "proof_path_len": 22,
-          "leaf_hash": "09926d434fd611483aa7a9839b51c44972be5afb2bf7aab1c73c1d26b36daffe",
-          "note": null
-        },
-        "R3_set_signature": {
-          "verdict": "PASS",
-          "openssl": "Verified OK",
-          "log_pubkey_sha256_16": "dce5ef715502ec9f",
-          "signed_payload": "canonical JSON of {body(base64), integratedTime, logID, logIndex}, keys sorted, compact"
-        },
-        "R4_checkpoint": {
-          "verdict": "UNVERIFIED",
-          "body_selfconsistent": true,
-          "note": "checkpoint body root/size match the inclusion proof",
-          "signature_verified_with_set_pubkey": false,
-          "signature_note": "Error verifying data"
-        }
-      },
-      "uuid": "362f8ecba72f432609926d434fd611483aa7a9839b51c44972be5afb2bf7aab1c73c1d26b36daffe"
     }
   ],
   "selftest": {
