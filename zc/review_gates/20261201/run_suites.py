@@ -241,6 +241,15 @@ SPECS = [
     {"dir": "vectors-badge-vc-verify", "suite": "badge-vc-verify/v1",
      "verifier": "badgevc_verify.py", "style": "file", "entry": "case.json",
      "runner": "simple"},
+    {"dir": "vectors-receipt-chain-end", "suite": "receipt-chain-end/v1",
+     "verifier": "receiptchainend_verify.py", "style": "file", "entry": "case.json",
+     "runner": "simple"},
+    {"dir": "vectors-identity-binding", "suite": "agent-did-identity-binding/v1",
+     "verifier": "identitybinding_verify.py", "style": "file", "entry": "case.json",
+     "runner": "simple"},
+    {"dir": "vectors-incident-evidence-cell", "suite": "incident-evidence-cell/v1",
+     "verifier": "evidencecell_verify.py", "style": "file", "entry": "record.json",
+     "runner": "simple"},
 ]
 
 

@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 17,
+  "suites_run": 20,
   "totals": {
-    "vectors": 500,
-    "answered": 500,
+    "vectors": 567,
+    "answered": 567,
     "disagreements": 0
   },
   "results": [
@@ -5133,6 +5133,715 @@
           "reasonAgree": true,
           "stderr": null,
           "id": "contract-id-unknown"
+        }
+      ]
+    },
+    {
+      "suite": "receipt-chain-end/v1",
+      "dir": "vectors-receipt-chain-end",
+      "verifier": "receiptchainend_verify.py",
+      "contract": "verifier case.json --json; exit 0 verified, 3 prefix, 1 rejected",
+      "corpusDigest": "73babeef6e8be17cd20cc65de636f1c36a1b92946fe5fe880d2b6a9ff29241bf",
+      "vectors": 24,
+      "answered": 24,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "verified",
+          "answered": true,
+          "reason": "end_proven_close",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "control-closed-run"
+        },
+        {
+          "verdict": "verified",
+          "answered": true,
+          "reason": "end_proven_close",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "control-closed-run-retained-head"
+        },
+        {
+          "verdict": "prefix",
+          "answered": true,
+          "reason": "end_unproven",
+          "exit": 3,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "control-open-prefix"
+        },
+        {
+          "verdict": "verified",
+          "answered": true,
+          "reason": "end_proven_head",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "control-open-run-final-head"
+        },
+        {
+          "verdict": "verified",
+          "answered": true,
+          "reason": "end_proven_close",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "control-rotation-endorsed"
+        },
+        {
+          "verdict": "verified",
+          "answered": true,
+          "reason": "end_proven_close",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "control-timestamp-tie"
+        },
+        {
+          "verdict": "prefix",
+          "answered": true,
+          "reason": "end_unproven",
+          "exit": 3,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "tail-truncation"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "head_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "tail-truncation-retained-head"
+        },
+        {
+          "verdict": "prefix",
+          "answered": true,
+          "reason": "end_unproven",
+          "exit": 3,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "prefix-replay-shared-session-close"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "head_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "prefix-replay-other-run"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "head_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "fork-branch-against-retained-head"
+        },
+        {
+          "verdict": "prefix",
+          "answered": true,
+          "reason": "end_unproven",
+          "exit": 3,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "fork-branch-against-retained-seq"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "chain_link_broken",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "fork-both-branches"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "rotation_unendorsed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "rotation-resigned-tail-keys-pinned"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "rotation_unendorsed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "rotation-resigned-tail-endorsement"
+        },
+        {
+          "verdict": "verified",
+          "answered": true,
+          "reason": "end_proven_close",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "stale-head-honest-extension"
+        },
+        {
+          "verdict": "prefix",
+          "answered": true,
+          "reason": "end_unproven",
+          "exit": 3,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "stale-head-truncated-to-it"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "head_position_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "seq-reset-hides-gap"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "chain_link_broken",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reorder-timestamp-tie"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "signature-tamper"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "signer_untrusted",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "untrusted-genesis-key"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "close_binding_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "close-count-forged"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "head_not_final",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "final-head-not-at-end"
+        },
+        {
+          "verdict": "verified",
+          "answered": true,
+          "reason": "end_proven_close",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "seq-reset-control-endorsed"
+        }
+      ]
+    },
+    {
+      "suite": "agent-did-identity-binding/v1",
+      "dir": "vectors-identity-binding",
+      "verifier": "identitybinding_verify.py",
+      "contract": "verifier case.json --json; exit 0 verified, 1 rejected",
+      "corpusDigest": "48ada7df04b9770699ba6e22239f189b35ae6ce096970d2f0688cd08ef7fa90c",
+      "vectors": 12,
+      "answered": 12,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "verified",
+          "answered": true,
+          "reason": "subject_bound",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "web-verified"
+        },
+        {
+          "verdict": "verified",
+          "answered": true,
+          "reason": "subject_bound",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "wba-verified"
+        },
+        {
+          "verdict": "verified",
+          "answered": true,
+          "reason": "subject_bound",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "web-signed-before-rotation"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "key_not_authorized",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "key-not-in-authentication"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "key_not_authorized",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "key-absent-from-document"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "did_unresolvable",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "did-unresolvable"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "key_rotated_out",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "web-key-rotated-out"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "key_rotated_out",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "wba-deactivated-before-signing"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "signer_not_subject",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "subject-swap"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "did_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "did-malformed"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "binding_fingerprint_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "wba-fingerprint-mismatch"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "payload-altered"
+        }
+      ]
+    },
+    {
+      "suite": "incident-evidence-cell/v1",
+      "dir": "vectors-incident-evidence-cell",
+      "verifier": "evidencecell_verify.py",
+      "contract": "verifier record.json --json; exit 0 allow, 1 deny",
+      "corpusDigest": "35a592df509057ddc6bc6d896fb66089c4b022f512913bddb01e34b38f085a51",
+      "vectors": 31,
+      "answered": 31,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "cell_recorded",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-investigation-supported"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "cell_recorded",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-notification-unsupported"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "cell_recorded",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-restriction-supported"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "cell_recorded",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-isolation-supported"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "cell_recorded",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-pause-unknown-value"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "cell_recorded",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-remediation-empty-es6"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "cell_recorded",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-restoration-es8"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "cell_recorded",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-empty-investigation-es0"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "cell_recorded",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-two-source-documents"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "statement_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-statement-type-old"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "statement_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-subject-empty"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "statement_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-subject-digest-uppercase"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "statement_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-predicate-type-other"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "statement_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-predicate-type-foreign-host"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "statement_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-predicate-not-object"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-value-and-not-addressed"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-neither-value-nor-not-addressed"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-value-empty-string"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-producer-http"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-issued-at-offset"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-registry-digest-short"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-extra-member"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-does-not-assert-empty"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "closed_vocabulary_violation",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-state-slash-form"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "closed_vocabulary_violation",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-state-es9"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "closed_vocabulary_violation",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-response-investigation"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "closed_vocabulary_violation",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-support-label-partial"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "empty_cell_labelled",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-empty-cell-supported"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "empty_cell_labelled",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-empty-cell-unsupported"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "truth_disclaimer_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-disclaimer-paraphrased"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "truth_disclaimer_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-disclaimer-absent"
         }
       ]
     }
