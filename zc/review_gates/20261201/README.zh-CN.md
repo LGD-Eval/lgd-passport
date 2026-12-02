@@ -75,7 +75,7 @@ python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 25/25
 | `outsider_return.py` | 包交回来一步判：回执的 run_by 必须与声明一致、签名必须绑住文件、改过即红 |
 | `RECEIPT_22_20261202.md`、`RECEIPT_23_20261202.md` | 批次回执（逐件字节与哈希） |
 | `CROSSENV*` | 跨机复核（同一操作者、另一台机器，不是外人） |
-| `SUITES_15_20261202.md`、`SUITES_11_20261202.md`、`SEVEN_SUITES_20261202.md` | 我方核验器以「外部核验器」身份跑别人公开语料：15 套件、423 例、0 分歧（11 套件页与七套件页是较早的快照） |
+| `SUITES_17_20261202.md`、`SUITES_15_20261202.md`、`SUITES_11_20261202.md`、`SEVEN_SUITES_20261202.md` | 我方核验器以「外部核验器」身份跑别人公开语料：17 套件、500 例、0 分歧（15、11 与七套件页是较早的快照） |
 | `run_suites.py` / `SUITES_ALL_20261202.json` | 十一个套件一次跑完、只打一行；`--selftest` 专抓「永远通过」的假验器 |
 | `anchoredchain_verify.py`、`jcs_verify.py`、`sigcov_verify.py`、`cardreceipt_verify.py`、`evidencestate_verify.py`、`traceanchor_verify.py`、`propagationstep_verify.py`、`dispatchfence_verify.py`、`connectorscope_verify.py`、`delegatorright_verify.py` | 一个外部套件一个核验器；都不 import 对方参考实现 |
 
@@ -97,9 +97,9 @@ python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 25/25
 | `connector-scope-record/v1` | 13 | 13/13，0 |
 | `delegator-right/v1` | 26 | 26/26，0 |
 
-2,963 例中的 423 例，62 套件中的 15 套。每套都配一个「天真核验器」说明它存在的理由：`evidence-state/v1` 上，照抄声明状态码、只查前四步的那种会错 10/25；`trace-registry-anchor/v1` 上，拿回执自带的根去重放的那种会错 4/27 —— 正是 trace-spec PR #533 新增的那几例；`delegator-right/v1` 上，只查链条收窄、不查授权人当时有没有这项权限的那种会错 9/26；`authority-at-dispatch/v1` 上，只信批准、不看授权证据的那种会错 10/14 —— 其中 7 例派发的正是被批准的字节；`chunked-export/v1` 上，取每步标签最大值而不做合成的那种会错 10/12；`completion-confirmation/v1` 上，照单全收执行方自报的那种会错 22/28。
+2,963 例中的 500 例，62 套件中的 17 套。每套都配一个「天真核验器」说明它存在的理由：`evidence-state/v1` 上，照抄声明状态码、只查前四步的那种会错 10/25；`trace-registry-anchor/v1` 上，拿回执自带的根去重放的那种会错 4/27 —— 正是 trace-spec PR #533 新增的那几例；`delegator-right/v1` 上，只查链条收窄、不查授权人当时有没有这项权限的那种会错 9/26；`authority-at-dispatch/v1` 上，只信批准、不看授权证据的那种会错 10/14 —— 其中 7 例派发的正是被批准的字节；`chunked-export/v1` 上，取每步标签最大值而不做合成的那种会错 10/12；`completion-confirmation/v1` 上，照单全收执行方自报的那种会错 22/28；`approval-binding/v1` 上，只验签名与有效期、不查标识歧义与替换的那种会错 29/37；`badge-vc-verify/v1` 上，验完 JWS 就收的那种会错 33/40 —— 其中 5 例带的签名在封皮所名的钥匙下确实验得过，但那把钥匙不属于记录的主语。
 
-同一口气把边界讲清楚：**这些是我自己跑的。** 自跑记为自跑。14.3% 的语料不等于覆盖了整个生态；`vectors-agent-audit-record`（217 例）、`vectors-done-receipt`（227 例）、`vectors-w3c-report`（273 例）是刻意没做，而不是做得草率；两条最重的状态机推演（`containment-journal` 61 例、`delegation-lifecycle` 54 例）是主动不接，而不是赶工。细节与复跑方法见 `SUITES_15_20261202.md`。
+同一口气把边界讲清楚：**这些是我自己跑的。** 自跑记为自跑。16.9% 的语料不等于覆盖了整个生态；`vectors-agent-audit-record`（217 例）、`vectors-done-receipt`（227 例）、`vectors-w3c-report`（273 例）是刻意没做，而不是做得草率；两条最重的状态机推演（`containment-journal` 61 例、`delegation-lifecycle` 54 例）是主动不接，而不是赶工。细节与复跑方法见 `SUITES_17_20261202.md`。
 
 ## 语气纪律
 

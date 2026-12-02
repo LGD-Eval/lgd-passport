@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 15,
+  "suites_run": 17,
   "totals": {
-    "vectors": 423,
-    "answered": 423,
+    "vectors": 500,
+    "answered": 500,
     "disagreements": 0
   },
   "results": [
@@ -4317,6 +4317,802 @@
           "reasonAgree": true,
           "stderr": null,
           "id": "malformed-observers-not-a-map"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "contract_id_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "contract-id-missing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "contract_id_unknown",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "contract-id-unknown"
+        }
+      ]
+    },
+    {
+      "suite": "approval-binding/v1",
+      "dir": "vectors-approval-binding",
+      "verifier": "approvalbinding_verify.py",
+      "contract": "verifier record.json --json; exit 0 allow, 1 deny",
+      "corpusDigest": "f6f0fb39e913bdaacdb411903d946243d1b3d6c4703daa563c0277a43be64ccb",
+      "vectors": 37,
+      "answered": 37,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "bound",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-bound"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "bound",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-other-approval-distinct-id"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "bound",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-same-approval-presented-twice"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "bound",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-last-second-of-validity"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "bound",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-release-first-served-at-decision"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "bound",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-release-within-grace"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "approval_id_ambiguous",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-id-reused-different-content"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "approval_id_ambiguous",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-id-reused-unread-member"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "approval_replayed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-already-consumed"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "key_not_bound",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-key-not-approvers"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "key_not_bound",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-asserted-in-tool-arguments"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "principal_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "same-client-other-user"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "event_phase_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "event-differs"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "event_phase_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "phase-differs"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "payload_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "payload-mutated-after-approval"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "payload_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "target-differs"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "payload_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "tool-differs"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "approval_outside_validity",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "used-at-expiry"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "approval_outside_validity",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "used-before-issued"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "comparison_unavailable",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "release-lookup-unavailable"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "release_not_served_at_decision",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "release-first-served-after-decision"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "release_not_served_at_decision",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "release-retired-beyond-grace"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "bound",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-renewed-same-bounds"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "bound",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-predecessor-before-replacement"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "approval_superseded",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-reused-after-renewal"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "renewal_transition_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-renewal-transition-not-accepted"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "renewal_binding_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-renewal-decision-not-distinct"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "renewal_binding_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-renewal-predecessor-decision-not-cited"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "renewal_binding_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-renewal-bounds-differ"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "effect_already_closed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-renewal-reopens-consumed-effect"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "effect_already_closed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-renewal-reopens-uncertain-effect"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "renewal_transition_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-renewal-accepted-after-use"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "renewal_binding_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-renewal-predecessor-ambiguous"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "approval_not_cited",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-use-cites-predecessor"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "approval_not_cited",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "approval-use-cites-no-approval"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "contract_id_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "contract-id-missing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "contract_id_unknown",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "contract-id-unknown"
+        }
+      ]
+    },
+    {
+      "suite": "badge-vc-verify/v1",
+      "dir": "vectors-badge-vc-verify",
+      "verifier": "badgevc_verify.py",
+      "contract": "verifier case.json --json; exit 0 allow, 1 deny",
+      "corpusDigest": "e089c0eab6732d3e87dedacdfb1862f27b080425b8cd433c6549145efbacf92e",
+      "vectors": 40,
+      "answered": 40,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-plain"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-expiration-in-future"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-second-key-of-issuer"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-revoked-list-names-another"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-expiration-one-second-after"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-issuance-equals-verification-time"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-offset-timestamps"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "revoked",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "revoked-in-issuer-store"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "expired",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "expired-years-ago"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "expired",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "expiration-equals-verification-time"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "expired",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "expired-by-offset"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "not_yet_valid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "not-yet-valid"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "not_yet_valid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "not-yet-valid-by-one-second"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "issuer_key_binding",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "issuer-claim-differs-from-kid"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "issuer_key_binding",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "kid-fragment-not-an-issuer-key"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "issuer_key_binding",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "kid-did-unknown-to-verifier"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "signed-by-stranger-key"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "payload-altered-after-signing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "signature-truncated"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "kid-names-other-issuer-key"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "issuer_not_trusted",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "issuer-untrusted"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "issuer_not_trusted",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "trusted-issuers-empty"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "jws_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "jws-alg-none"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "jws_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "jws-alg-hs256"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "jws_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "jws-two-parts"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "jws_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "jws-four-parts"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "jws_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "jws-header-not-json"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "jws_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "jws-kid-without-fragment"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "jws_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "jws-kid-missing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "jws_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "jws-padded-base64"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "credential_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "credential-type-lacks-verifiable-credential"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "credential_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "credential-subject-id-missing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "credential_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "credential-issuance-unparseable"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "credential_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "credential-expiration-unparseable"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "malformed_case",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "case-status-missing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "malformed_case",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "case-revoked-not-a-list"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "malformed_case",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "case-issuer-key-not-32-bytes"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "malformed_case",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "case-verification-time-unparseable"
         },
         {
           "verdict": "deny",

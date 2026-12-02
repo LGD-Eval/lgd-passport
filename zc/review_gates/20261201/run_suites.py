@@ -235,6 +235,12 @@ SPECS = [
     {"dir": "vectors-completion-confirmation", "suite": "completion-confirmation/v1",
      "verifier": "completionconfirmation_verify.py", "style": "file", "entry": "record.json",
      "runner": "simple"},
+    {"dir": "vectors-approval-binding", "suite": "approval-binding/v1",
+     "verifier": "approvalbinding_verify.py", "style": "file", "entry": "record.json",
+     "runner": "simple"},
+    {"dir": "vectors-badge-vc-verify", "suite": "badge-vc-verify/v1",
+     "verifier": "badgevc_verify.py", "style": "file", "entry": "case.json",
+     "runner": "simple"},
 ]
 
 
