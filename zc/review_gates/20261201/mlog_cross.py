@@ -218,9 +218,21 @@ def main():
     ap.add_argument("--proofs", default="mlog_proofs_20261202d.json")
     ap.add_argument("--prefixes", default="mlog_prefix_heads_20261202d.json")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--all", action="store_true", help="四代日志依次验")
     a = ap.parse_args()
     if a.selftest:
         sys.exit(selftest())
+    if a.all:
+        overall = True
+        for suf in ("", "b", "c", "d"):
+            print("== gen '%s'" % (suf or "v1"))
+            res = run("mlog_20261202%s.jsonl" % suf, "mlog_head_20261202%s.json" % suf,
+                      "mlog_proofs_20261202%s.json" % suf, "mlog_prefix_heads_20261202%s.json" % suf)
+            for r in res:
+                print("%-14s %s  %s" % (r["id"], "OK  " if r["ok"] else "FAIL", r["detail"]))
+            overall = overall and all(r["ok"] for r in res)
+        print("RESULT %s" % ("PASS" if overall else "FAIL"))
+        sys.exit(0 if overall else 1)
     res = run(a.log, a.head, a.proofs, a.prefixes)
     for r in res:
         print("%-14s %s  %s" % (r["id"], "OK  " if r["ok"] else "FAIL", r["detail"]))
