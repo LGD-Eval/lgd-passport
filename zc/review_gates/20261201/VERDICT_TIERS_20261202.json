@@ -1,0 +1,60 @@
+{
+  "tool": "one_check.py v2",
+  "why": "2026-12-02 复盘 aos-standard/catalog anchors_verify.py(v0.4) 的五档判词；本仓此前只有 OK/REFUSE 两档",
+  "exitCodes": {
+    "OK": 0,
+    "FAILED": 1,
+    "UNATTESTED": 2,
+    "PARTIAL": 3,
+    "UNPINNED": 4
+  },
+  "tiers": {
+    "OK": "六步全绿且两源皆验、信任根已钉",
+    "PARTIAL": "主体绿但第二时间源未验通",
+    "UNATTESTED": "锚步骤未执行，无位置绑定",
+    "UNPINNED": "未给钉住的信任根",
+    "FAILED": "主体步骤红/超时/缺件"
+  },
+  "sha256_16": "979fa043a02bdeb1",
+  "runs": [
+    {
+      "argv": [
+        "--selftest"
+      ],
+      "exit": 0,
+      "last": "SELFTEST OK 6/6",
+      "verdictLine": []
+    },
+    {
+      "argv": [
+        "--offline"
+      ],
+      "exit": 2,
+      "last": "NOTE    不得把 UNATTESTED 当作 OK 引用。",
+      "verdictLine": [
+        "VERDICT UNATTESTED | 锚步骤未执行：没有任何位置绑定"
+      ]
+    },
+    {
+      "argv": [
+        "--offline",
+        "--no-pin"
+      ],
+      "exit": 4,
+      "last": "NOTE    不得把 UNPINNED 当作 OK 引用。",
+      "verdictLine": [
+        "VERDICT UNPINNED | --no-pin：信任根取自流本身，不可作为锚定证据"
+      ]
+    },
+    {
+      "argv": [],
+      "exit": 0,
+      "last": "SCOPE   本机自检；不等同第三方验证，不等同 12 门全绿。",
+      "verdictLine": [
+        "VERDICT OK | 两源皆验、信任根已钉"
+      ]
+    }
+  ],
+  "unchanged": "发布级判定不变：12 门全绿仍 0/24、签字门 0/24、见证人 0；one_check 的 OK 只覆盖本机六步自检",
+  "run_by": "same operator"
+}
