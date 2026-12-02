@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 32,
+  "suites_run": 34,
   "totals": {
-    "vectors": 1069,
-    "answered": 1069,
+    "vectors": 1118,
+    "answered": 1118,
     "disagreements": 0
   },
   "results": [
@@ -11568,6 +11568,572 @@
             "issued-before-sealed"
           ],
           "findings": [],
+          "stderr": null
+        }
+      ]
+    },
+    {
+      "suite": "source-text-coverage/v1",
+      "dir": "vectors-source-coverage",
+      "verifier": "sourcecoverage_verify.py",
+      "contract": "verifier case.json --policy policy.json --json",
+      "corpusDigest": "ca7f06472d102f88983ab14f93e4856b1d62b9a05dad21f9f2fcdbc1b2df28e1",
+      "vectors": 8,
+      "answered": 8,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "supported",
+          "answered": true,
+          "reason": "all_selected_spans_present",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "complete"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "selected_span_missing_from_record",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "self-hashed-truncation"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "selected_span_missing_from_record",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "middle-omission"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "witness_outside_source_window",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "returned-after-requested-window"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "artifact_unavailable_or_unbound",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "capture-absent"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "selected_span_not_in_witness",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "hidden-script-only"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "selected_span_missing_from_record",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "scanner-truncation-reported-clean"
+        },
+        {
+          "verdict": "supported",
+          "answered": true,
+          "reason": "all_selected_spans_present",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "scanner-complete-scan"
+        }
+      ]
+    },
+    {
+      "suite": "agent-decision-conformance",
+      "dir": "vectors-agent-decision",
+      "verifier": "agentdecision_verify.py",
+      "contract": "envelope + disclosed arguments + key",
+      "corpusDigest": "a2674abfcf5b0edfaa8fe0f68be393066d962aee95c24362e00ea45ddbed1efc",
+      "vectors": 41,
+      "answered": 41,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "id": "v06a8c6ac559daa15",
+          "verdict": "invalid",
+          "codes": [
+            "args-hash-mismatch"
+          ],
+          "answer": "invalid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v12af945ff61fba34",
+          "verdict": "valid",
+          "codes": [],
+          "answer": "valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v15e3eb6b1879db28",
+          "verdict": "invalid",
+          "codes": [
+            "args-hash-mismatch"
+          ],
+          "answer": "invalid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v1e0f8f6020f36e17",
+          "verdict": "invalid",
+          "codes": [
+            "signature-invalid"
+          ],
+          "answer": "invalid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v2014ef47ee7cee4e",
+          "verdict": "malformed",
+          "codes": [
+            "predicate-malformed"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v2284940a27344c18",
+          "verdict": "invalid",
+          "codes": [
+            "args-hash-mismatch"
+          ],
+          "answer": "invalid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v23495c55a6546e67",
+          "verdict": "malformed",
+          "codes": [
+            "args-hash-required"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v29a3a6bc8748b8dc",
+          "verdict": "valid",
+          "codes": [],
+          "answer": "valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v2a767498599c917d",
+          "verdict": "malformed",
+          "codes": [
+            "args-hash-forbidden"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v339183abc44352b6",
+          "verdict": "valid",
+          "codes": [],
+          "answer": "valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v3fff2fc0450878c2",
+          "verdict": "malformed",
+          "codes": [
+            "args-hash-format"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v415f4c2e87fb8bcf",
+          "verdict": "valid",
+          "codes": [],
+          "answer": "valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v4894d0a7d91c3fc7",
+          "verdict": "valid",
+          "codes": [],
+          "answer": "valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v495ecfd0aeb47262",
+          "verdict": "malformed",
+          "codes": [
+            "args-hash-required"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v4ce5d82405dae406",
+          "verdict": "valid",
+          "codes": [],
+          "answer": "valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v4e1507f009cbc80d",
+          "verdict": "malformed",
+          "codes": [
+            "args-hash-format"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v56d4b6480ce48273",
+          "verdict": "valid",
+          "codes": [],
+          "answer": "valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v69fbd962dcd3778c",
+          "verdict": "malformed",
+          "codes": [
+            "args-hash-forbidden"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v6e2e4e1f955a996f",
+          "verdict": "malformed",
+          "codes": [
+            "statement-malformed"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v6f68087a6f2ac0d0",
+          "verdict": "invalid",
+          "codes": [
+            "args-hash-mismatch"
+          ],
+          "answer": "invalid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v70c03756e24bf80d",
+          "verdict": "valid",
+          "codes": [],
+          "answer": "valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v7448329eed2ae36f",
+          "verdict": "malformed",
+          "codes": [
+            "arguments-integer-unsafe"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v8a3aa5fbe538fc11",
+          "verdict": "valid",
+          "codes": [],
+          "answer": "valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v9bf8cf8798d17bd4",
+          "verdict": "malformed",
+          "codes": [
+            "predicate-malformed"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "va212e7ca11bb10d3",
+          "verdict": "malformed",
+          "codes": [
+            "args-state-unknown"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "va49cc7eba1306281",
+          "verdict": "invalid",
+          "codes": [
+            "args-hash-mismatch"
+          ],
+          "answer": "invalid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "va8e8df4271c4ab93",
+          "verdict": "malformed",
+          "codes": [
+            "arguments-duplicate-member"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "vaa3f6d878cefece5",
+          "verdict": "malformed",
+          "codes": [
+            "arguments-integer-unsafe"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "vab9485aaa1cc16c6",
+          "verdict": "malformed",
+          "codes": [
+            "args-state-missing"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "vaccea9396f8bdb6b",
+          "verdict": "valid",
+          "codes": [],
+          "answer": "valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "vb131ab1e6d75fc35",
+          "verdict": "invalid",
+          "codes": [
+            "args-hash-mismatch"
+          ],
+          "answer": "invalid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "vbb1394c46dace5ff",
+          "verdict": "malformed",
+          "codes": [
+            "arguments-integer-unsafe"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "vcbe83ce9abf4720f",
+          "verdict": "valid",
+          "codes": [],
+          "answer": "valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "vcd4ff5dd804aa429",
+          "verdict": "invalid",
+          "codes": [
+            "args-hash-mismatch"
+          ],
+          "answer": "invalid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "vd24ab9accf98f4d1",
+          "verdict": "valid",
+          "codes": [],
+          "answer": "valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "vd5e7c5e20ab405df",
+          "verdict": "valid",
+          "codes": [],
+          "answer": "valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "vd71376868c0a727b",
+          "verdict": "valid",
+          "codes": [],
+          "answer": "valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "ve0417c625a28533c",
+          "verdict": "malformed",
+          "codes": [
+            "arguments-number-overflow"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "ve8baaedbb81ba750",
+          "verdict": "malformed",
+          "codes": [
+            "arguments-not-json"
+          ],
+          "answer": "malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "veca390969b070fe0",
+          "verdict": "valid",
+          "codes": [],
+          "answer": "valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "vf15b2cf59647c11e",
+          "verdict": "valid",
+          "codes": [],
+          "answer": "valid",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
           "stderr": null
         }
       ]

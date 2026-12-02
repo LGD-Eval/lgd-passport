@@ -98,6 +98,12 @@ def run_simple(spec, root):
         exp = expected_of(vec)
         if spec["style"] == "suite_dir":
             r = run_case_verifier(spec["verifier"], [man["suite"], case_dir], case_dir, exp)
+        elif spec["style"] == "span":
+            # case.json plus the consumer's own policy, as the corpus' verifierContract writes it
+            r = run_case_verifier(spec["verifier"], [
+                os.path.join(case_dir, spec["entry"]),
+                "--policy", os.path.join(case_dir, spec["policy"]), "--json"],
+                case_dir, exp)
         else:
             r = run_case_verifier(spec["verifier"], [os.path.join(case_dir, spec["entry"])], case_dir, exp)
         r["id"] = vec["id"]
@@ -112,6 +118,46 @@ def run_simple(spec, root):
         "answered": sum(1 for r in rows if r["answered"]),
         "disagreements": sum(1 for r in rows if not r["agree"]),
         "reasonParityMismatch": sum(1 for r in rows if r["agree"] and not r["reasonAgree"]),
+        "vectors_report": rows,
+    }
+
+
+def run_decision(spec, root):
+    """Suites whose member is a signed envelope and whose answer is a verdict plus
+    the first refusal code. Both are compared; a verdict right for the wrong reason
+    is a disagreement waiting to happen."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    key = man["keys"]["producer"]["publicKey"]
+    rows = []
+    for vec in man["vectors"]:
+        expected = vec["expected"]
+        argv = [os.path.join(d, vec["file"]), "--key", key, "--json"]
+        if vec.get("arguments"):
+            argv += ["--arguments", os.path.join(d, vec["arguments"])]
+        body, code, err = call([spec["verifier"]] + argv)
+        verdict = body.get("verdict") if isinstance(body, dict) else None
+        codes = body.get("codes") if isinstance(body, dict) else None
+        rows.append({
+            "id": vec["id"],
+            "verdict": verdict,
+            "codes": codes,
+            "answer": verdict,
+            "answered": verdict is not None,
+            "agree": verdict == expected["verdict"],
+            "codeAgree": codes == expected["codes"],
+            "stderr": err if verdict is None else None,
+        })
+    return {
+        "suite": man["suite"],
+        "dir": spec["dir"],
+        "verifier": spec["verifier"],
+        "contract": man.get("verifierContract") or spec.get("contract") or "envelope + disclosed arguments + key",
+        "corpusDigest": man.get("corpusDigest"),
+        "vectors": len(rows),
+        "answered": sum(1 for r in rows if r["answered"]),
+        "disagreements": sum(1 for r in rows if not r["agree"]),
+        "reasonParityMismatch": sum(1 for r in rows if r["agree"] and not r["codeAgree"]),
         "vectors_report": rows,
     }
 
@@ -562,6 +608,11 @@ SPECS = [
      "verifier": "recorded_verify.py", "style": "recorded", "runner": "recorded"},
     {"dir": "vectors-agent-audit-record", "suite": "agent-audit-record-conformance",
      "verifier": "auditrecord_verify.py", "style": "audit", "runner": "audit"},
+    {"dir": "vectors-source-coverage", "suite": "source-text-coverage/v1",
+     "verifier": "sourcecoverage_verify.py", "style": "span",
+     "entry": "case.json", "policy": "policy.json", "runner": "simple"},
+    {"dir": "vectors-agent-decision", "suite": "agent-decision-conformance",
+     "verifier": "agentdecision_verify.py", "style": "decision", "runner": "decision"},
 ]
 
 
@@ -616,7 +667,7 @@ def main():
     results = []
     for spec in SPECS:
         fn = {"a2a": run_a2a, "receipt": run_receipt, "firing": run_firing,
-              "recorded": run_recorded, "audit": run_audit}.get(spec["runner"], run_simple)
+              "recorded": run_recorded, "audit": run_audit, "decision": run_decision}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six
