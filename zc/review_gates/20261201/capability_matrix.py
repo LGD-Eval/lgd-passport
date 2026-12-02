@@ -55,6 +55,22 @@ def check(d):
                 "detail": "越界判词=%s；counts 相符=%s（实算 %s）；verdict 相符=%s" % (
                     bad_vocab or "无", cnt_ok, real, v_ok)})
 
+    # M4：md 与 json 不许各说各话。json 改了、md 忘了重生成，是最常见的一种漂移。
+    mdp = os.path.join(d, "CAPABILITY_MATRIX_20261202.md")
+    bad_md = []
+    if not os.path.exists(mdp):
+        bad_md.append("缺 md")
+    else:
+        md = open(mdp, encoding="utf-8").read()
+        for r in m["rows"]:
+            want = r["ours"]["measured"].replace("|", "/")
+            # 取前 28 个字符比对：数字和关键短语都在前段，整行比对会被 <br> 之类打散
+            probe = want[:28]
+            if probe not in md.replace("|", "/"):
+                bad_md.append(r["id"])
+    res.append({"id": "M4_md_matches_json", "ok": not bad_md,
+                "detail": "md 与 json 不一致 %d 处" % len(bad_md) + ("：" + "; ".join(bad_md) if bad_md else "")})
+
     passed = sum(1 for r in res if r["ok"])
     v = {"checks": len(res), "passed": passed,
          "result": "PASS" if passed == len(res) else "FAIL"}
@@ -121,6 +137,17 @@ def selftest():
         got = v["result"] == "FAIL"
         good += 1 if got else 0
         print("poison[%s] -> %s" % (label, "caught" if got else "MISSED"))
+    # M4 专项：只把 md 里 C6 的读数改回旧值，json 不动 —— 必须判红
+    mdp = os.path.join(tmp, "CAPABILITY_MATRIX_20261202.md")
+    shutil.copy(os.path.join(src, "CAPABILITY_MATRIX_20261202.md"), mdp)
+    body = open(mdp, encoding="utf-8").read().replace("run_all 离线 16/16", "run_all 离线 14/14")
+    open(mdp, "w", encoding="utf-8").write(body)
+    _, _, v = check(tmp)
+    total += 1
+    got = v["result"] == "FAIL"
+    good += 1 if got else 0
+    print("poison[md 未重生成] -> %s" % ("caught" if got else "MISSED"))
+
     print("SELFTEST %d/%d" % (good, total))
     return 0 if good == total else 1
 
