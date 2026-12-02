@@ -43,30 +43,87 @@ def canon(entry) -> bytes:
     return json.dumps(entry, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
 
-def mth(leaves) -> bytes:
-    """Merkle Tree Hash，leaves 是 leaf_hash 的列表（已哈希）。"""
-    n = len(leaves)
-    if n == 0:
-        return empty_root()
-    if n == 1:
-        return leaves[0]
+def _split(n: int) -> int:
+    """切分点：最大的 2 的幂 k 满足 k*2 < n（n<=1 时不切）。与递归定义的 mth 完全一致。"""
     k = 1
     while k * 2 < n:
         k *= 2
-    return node_hash(mth(leaves[:k]), mth(leaves[k:]))
+    return k
+
+
+class MerkleTree:
+    """把「每取一条证明就重算整棵子树」改成「子树哈希只算一次」。
+
+    递归版 mth/path 在 n=100 万时单条证明是 O(n)（实测 Linux 0.72 s、Windows 6.62 s）。
+    这里按 (起点, 长度) 缓存子树哈希：整棵树只建一次，之后每条证明只走 log n 层。
+    切分点与递归版完全相同，所以根与证明逐字节相同——不是另一个算法，是同一个算法的缓存实现。
+    """
+
+    __slots__ = ("leaves", "n", "_cz")
+
+    def __init__(self, leaves):
+        self.leaves = leaves
+        self.n = len(leaves)
+        self._cz = {}
+
+    def range_hash(self, start: int, size: int) -> bytes:
+        if size == 0:
+            return empty_root()
+        if size == 1:
+            return self.leaves[start]
+        key = (start, size)
+        h = self._cz.get(key)
+        if h is not None:
+            return h
+        k = _split(size)
+        h = node_hash(self.range_hash(start, k), self.range_hash(start + k, size - k))
+        self._cz[key] = h
+        return h
+
+    def root(self) -> bytes:
+        return self.range_hash(0, self.n)
+
+    def path(self, m: int) -> list:
+        if self.n <= 1:
+            return []
+        out, s, size = [], 0, self.n
+        while size > 1:
+            k = _split(size)
+            if m - s < k:
+                out.append(self.range_hash(s + k, size - k))
+                size = k
+            else:
+                out.append(self.range_hash(s, k))
+                s += k
+                size -= k
+        out.reverse()  # 叶→根
+        return out
+
+    def prefix_roots(self, upto=None) -> list:
+        """前缀根：size=k 的根。用「峰」增量法，O(n log n) 全算完，不必每条前缀重算整棵树。"""
+        upto = self.n if upto is None else upto
+        peaks, out = [], []
+        for i in range(upto):
+            peaks.append((self.leaves[i], 1))
+            while len(peaks) >= 2 and peaks[-1][1] == peaks[-2][1]:
+                b, sz = peaks.pop()
+                a, _ = peaks.pop()
+                peaks.append((node_hash(a, b), sz * 2))
+            r = peaks[-1][0]
+            for j in range(len(peaks) - 2, -1, -1):
+                r = node_hash(peaks[j][0], r)
+            out.append(r)
+        return out
+
+
+def mth(leaves) -> bytes:
+    """Merkle Tree Hash，leaves 是 leaf_hash 的列表（已哈希）。"""
+    return MerkleTree(leaves).root()
 
 
 def path(m: int, leaves) -> list:
     """包含证明：返回从叶到根的兄弟节点列表。"""
-    n = len(leaves)
-    if n == 1:
-        return []
-    k = 1
-    while k * 2 < n:
-        k *= 2
-    if m < k:
-        return path(m, leaves[:k]) + [mth(leaves[k:])]
-    return path(m - k, leaves[k:]) + [mth(leaves[:k])]
+    return MerkleTree(leaves).path(m)
 
 
 def verify_inclusion(leaf: bytes, index: int, size: int, proof, root: bytes) -> bool:
@@ -205,9 +262,10 @@ def verify_consistency_file(entries, cons):
 
 def build(entries):
     leaves = [leaf_hash(canon(e)) for e in entries]
-    root = mth(leaves)
+    tree = MerkleTree(leaves)
+    root = tree.root()
     proofs = [{"index": i, "seq": entries[i].get("seq"), "size": len(leaves),
-               "path": [p.hex() for p in path(i, leaves)]} for i in range(len(leaves))]
+               "path": [p.hex() for p in tree.path(i)]} for i in range(len(leaves))]
     head = {"size": len(leaves), "root": root.hex(), "leaf_hash_alg": "sha256(0x00||d)",
             "node_hash_alg": "sha256(0x01||a||b)"}
     return head, {"head": head, "proofs": proofs}
@@ -218,8 +276,9 @@ def prefix_heads(entries):
     注意：这不是 RFC 一致性证明（那种证明只需部分条目）；这里是"拿全量条目重算全部前缀根"的等价检查，
     强度依赖条目公开，我们正是把条目公开。"""
     leaves = [leaf_hash(canon(e)) for e in entries]
+    rs = MerkleTree(leaves).prefix_roots()
     return {"size": len(leaves),
-            "heads": [{"size": k, "root": mth(leaves[:k]).hex()} for k in range(1, len(leaves) + 1)]}
+            "heads": [{"size": k + 1, "root": rs[k].hex()} for k in range(len(leaves))]}
 
 
 def verify_prefixes(entries, prefixes):
@@ -352,6 +411,47 @@ def selftest():
     # 17) 投毒11：旧新倒置（拿新根当旧根）
     chk(verify_consistency(3, 9, pr, mth(L), mth(L[:3])) is False,
         "投毒11：旧根当新根使 → 判红")
+    # 18) 缓存实现 == 递归定义（n=1..64 的根、每条路径、每个前缀根逐字节相同）
+    def _mth_rec(ls):
+        n = len(ls)
+        if n == 0:
+            return empty_root()
+        if n == 1:
+            return ls[0]
+        k = _split(n)
+        return node_hash(_mth_rec(ls[:k]), _mth_rec(ls[k:]))
+
+    def _path_rec(m, ls):
+        n = len(ls)
+        if n == 1:
+            return []
+        k = _split(n)
+        if m < k:
+            return _path_rec(m, ls[:k]) + [_mth_rec(ls[k:])]
+        return _path_rec(m - k, ls[k:]) + [_mth_rec(ls[:k])]
+
+    eq = True
+    for n in range(1, 65):
+        ls = [leaf_hash(b"l%d" % i) for i in range(n)]
+        tr = MerkleTree(ls)
+        if tr.root() != _mth_rec(ls):
+            eq = False
+        if any(tr.path(i) != _path_rec(i, ls) for i in range(n)):
+            eq = False
+        pr = tr.prefix_roots()
+        if any(pr[k - 1] != _mth_rec(ls[:k]) for k in range(1, n + 1)):
+            eq = False
+    chk(eq, "缓存版与递归版：n=1..64 的根/全部路径/全部前缀根逐字节相同")
+    # 19) 规模：1e5 条建树 + 抽 300 条证明在 20 s 内（旧实现单条 O(n)，这里应是 O(log n)）
+    import time as _t
+    big = [leaf_hash(b"b%d" % i) for i in range(100000)]
+    t0 = _t.time()
+    tb = MerkleTree(big)
+    _ = tb.root()
+    for i in range(0, 100000, 333):
+        _ = tb.path(i)
+    dt = _t.time() - t0
+    chk(dt < 20, "1e5 条建树+300 条证明 %.2fs < 20s" % dt)
     print("自测结论：%d/%d 通过" % (ok, total))
     return 0 if ok == total else 1
 

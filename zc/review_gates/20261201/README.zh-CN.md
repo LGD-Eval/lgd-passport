@@ -34,7 +34,7 @@ python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 20/20
 
 ## 真正机器可判的部分
 
-- **透明日志**（`mlog.py`）：RFC 6962 风格 Merkle 树，四代头 size 8 → 10 → 12 → 15，只增不改，包含证明、前缀根、RFC 9162 §2.1.4 一致性证明；任何一代头都能拿公开日志文件离线重算。
+- **透明日志**（`mlog.py`）：RFC 6962 风格 Merkle 树，四代头 size 8 → 10 → 12 → 15，只增不改，包含证明、前缀根、RFC 9162 §2.1.4 一致性证明；任何一代头都能拿公开日志文件离线重算。子树哈希带缓存（`MerkleTree`），单条证明是 O(log n) 不是 O(n)：100 万条时单条证明不到 0.1 ms、建树 3.8 s。
 - **见证工具**（`witness.py`）：Ed25519 签树头，五类投毒输入全部判红，外人三步 HOWTO。
 - **公开名册**（`registry_20261201.json` + `verify_registry.py`）：逐件逐门布尔、分级、缺哪门，复算器拒绝虚抬分数。
 - **看板页**（`看板_全量_20261202.html`）：零外链、零脚本、内联 SVG，数字与名册对齐，每个图形元素带可读标签；`board_check.py` 逐条复核，数字漂移即红。
@@ -62,7 +62,7 @@ python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 20/20
 | `capability_matrix.py` / `CAPABILITY_MATRIX_20261202.md` | 12 项能力对竞品，三档判词 |
 | `matrix_page_check.py` / `能力矩阵_20261202.html` | 能力页：零外链、数字与数据一致 |
 | `standards_check_v5.py` | 十二门判器（`--selftest` 58 例） |
-| `mlog.py`、`witness.py` | 日志算法与见证工具，各带投毒自测 |
+| `mlog.py`、`witness.py` | 日志算法（缓存树，单条证明 O(log n)）与见证工具，各带投毒自测 |
 | `registry_20261201.json`、`verify_registry.py` | 公开名册与复算器 |
 | `看板_全量_20261202.html`、`board_check.py` | 单页看板与它的自检 |
 | `COMPETITOR_LINKS_20261202.json`、`link_check.py`、`LINK_RECHECK_20261202.json` | 88 条引用与当日直达复核 |

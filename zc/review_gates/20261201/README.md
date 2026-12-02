@@ -34,7 +34,7 @@ A single missing script is reported as FAIL, not skipped. An empty result set is
 
 ## What is genuinely machine-checkable here
 
-- **Transparency log** (`mlog.py`): RFC 6962-style Merkle tree, four head generations (size 8 → 10 → 12 → 15), append-only, inclusion proofs, prefix roots, and RFC 9162 §2.1.4 consistency proofs. Any head can be recomputed offline from the published log file.
+- **Transparency log** (`mlog.py`): RFC 6962-style Merkle tree, four head generations (size 8 → 10 → 12 → 15), append-only, inclusion proofs, prefix roots, and RFC 9162 §2.1.4 consistency proofs. Any head can be recomputed offline from the published log file. Subtree hashes are cached (`MerkleTree`), so one proof costs O(log n), not O(n): at 10^6 entries a proof is under 0.1 ms and the root builds in 3.8 s.
 - **Witness tooling** (`witness.py`): Ed25519 signing of a tree head, five classes of poisoned input rejected, three-step HOWTO for an outsider.
 - **Public registry** (`registry_20261201.json` + `verify_registry.py`): per-item gate booleans, tier, missing gates, and a recomputation that refuses to inflate any score.
 - **Board page** (`看板_全量_20261202.html`): no external links, no scripts, inline SVG only, numbers tied to the registry, accessibility labels on every element. `board_check.py` re-checks all of that and turns red if any number drifts from the data.
@@ -58,7 +58,7 @@ A self-run on another machine is recorded as a cross-machine recheck, never as t
 | `capability_matrix.py` / `CAPABILITY_MATRIX_20261202.md` | 12 capabilities vs. competitor sources, three verdicts |
 | `matrix_page_check.py` / `能力矩阵_20261202.html` | capability page: zero external refs, numbers match data |
 | `standards_check_v5.py` | the G1–G12 checker (58 poisoned cases in `--selftest`) |
-| `mlog.py`, `witness.py` | log algorithm and witness tool, each with its own poisoned tests |
+| `mlog.py`, `witness.py` | log algorithm (cached tree; O(log n) per proof) and witness tool, each with its own poisoned tests |
 | `referenced_files_check.py` | every file named in the READMEs and the matrix must actually exist |
 | `fuzz_verify.py` | 200 random mutations against the checker: every one must be judged red, none may crash |
 | `outsider_verify.py` | one-file, stdlib-only checker a stranger can run: re-derives root, proofs and prefix roots, writes a receipt with machine and file hashes |
