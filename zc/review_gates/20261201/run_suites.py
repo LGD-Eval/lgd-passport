@@ -328,7 +328,10 @@ def run_w3c(spec, root):
     rows, fields, hits = [], 0, 0
     for vec in man["vectors"]:
         expected = vec["expected"]
-        body, code, err = call([spec["verifier"], os.path.join(d, vec["file"]), "--json"])
+        argv = [spec["verifier"], os.path.join(d, vec["file"]), "--json"]
+        if vec.get("root"):
+            argv += ["--root", os.path.join(d, vec["root"])]
+        body, code, err = call(argv)
         answer = body if isinstance(body, dict) else {}
         diffs = []
         if answer.get("verdict") != expected["verdict"]:
@@ -618,7 +621,10 @@ def run_firing(spec, root):
     rows = []
     for vec in man["vectors"]:
         expected = vec.get("expected") or {}
-        body, code, err = call([spec["verifier"], os.path.join(d, vec["file"]), "--json"])
+        argv = [spec["verifier"], os.path.join(d, vec["file"]), "--json"]
+        if vec.get("root"):
+            argv += ["--root", os.path.join(d, vec["root"])]
+        body, code, err = call(argv)
         codes = body.get("reasons") if isinstance(body, dict) else None
         decision = body.get("decision") if isinstance(body, dict) else None
         rows.append({
@@ -964,6 +970,9 @@ SPECS = [
      "verifier": "observed_verify.py", "style": "observed", "runner": "observed"},
     {"dir": "vectors-w3c-report", "suite": "w3c-report-v01-conformance",
      "verifier": "w3c_verify.py", "style": "w3c", "runner": "w3c"},
+    {"dir": "vectors-w3c-intake", "suite": "w3c-intake-v2-conformance",
+     "verifier": "w3cintake_verify.py", "style": "w3c", "runner": "w3c",
+     "contract": "verifier <vector.json> [--root DIR] --json"},
 ]
 
 
