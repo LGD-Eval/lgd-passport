@@ -59,12 +59,29 @@ def check(d):
                     [tc[k] for k in "ABCD"], tier_ok(en, "labeled") or tier_ok(en, "compact"),
                     tier_ok(zh, "compact") or tier_ok(zh, "labeled"))})
 
-    hits = sum(1 for x in cl if x["status"] == 200 and x["content_matched"])
     links = len(cl)
-    en_l = str(links) in en and str(hits) in en
-    zh_l = str(links) in zh and str(hits) in zh
-    res.append({"id": "R4_competitors", "ok": en_l and zh_l,
-                "detail": "%d 条 / %d 命中：英文 %s / 中文 %s" % (links, hits, en_l, zh_l)})
+    # 命中数会随小时/机器漂移，所以不锁死一个数：接受任一当日复核文件里的读数，
+    # 但必须在同一段里写出日期，否则「某天命中 N 条」这种说法就等于没日期。
+    cands = {sum(1 for x in cl if x["status"] == 200 and x["content_matched"])}
+    for f in ("LINK_RECHECK_20261202.json", "LINK_RECHECK_RUN.json"):
+        fp = os.path.join(d, f)
+        if os.path.isfile(fp):
+            d2 = json.loads(open(fp, encoding="utf-8").read())
+            c = d2.get("counts") or {}
+            if isinstance(c, dict):
+                hit = c.get("still_ok", 0) + c.get("now_hit", 0)
+                if hit:
+                    cands.add(hit)
+
+    def r4(txt):
+        for n in cands:
+            if "%d of %d" % (n, links) in txt or "%d / %d" % (n, links) in txt:
+                return "2026-12-02" in txt and "CST" in txt
+        return False
+
+    res.append({"id": "R4_competitors", "ok": r4(en) and r4(zh),
+                "detail": "可接受读数 %s，共 %d 条；英文含日期时刻=%s，中文含日期时刻=%s" % (
+                    sorted(cands), links, r4(en), r4(zh))})
 
     sp = reg["self_provable"]
     pair = "%d of %d" % (sp["cells_green"], sp["cells"])

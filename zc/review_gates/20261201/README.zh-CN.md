@@ -22,8 +22,8 @@
 ```bash
 git clone --depth 1 https://github.com/zhaoxinghua09-cell/lgd-passport
 cd lgd-passport/zc/review_gates/20261201
-python run_all.py --dir .                  # 7 项，不联网   -> PASS 7/7
-python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 8/8
+python run_all.py --dir .                  # 10 项，不联网  -> PASS 10/10
+python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 11/11
 ```
 
 覆盖：判器 58 例投毒自测、Merkle 日志算法 17 项、见证工具 7 项、看板自检 5 项、链接复核器 3 项、公开名册复算（`all_green=0`、`REFUSE`）、size=15 日志的包含证明 + 前缀根 + RFC 9162 一致性证明离线复验。
@@ -36,7 +36,7 @@ python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 8/8
 - **见证工具**（`witness.py`）：Ed25519 签树头，五类投毒输入全部判红，外人三步 HOWTO。
 - **公开名册**（`registry_20261201.json` + `verify_registry.py`）：逐件逐门布尔、分级、缺哪门，复算器拒绝虚抬分数。
 - **看板页**（`看板_全量_20261202.html`）：零外链、零脚本、内联 SVG，数字与名册对齐，每个图形元素带可读标签；`board_check.py` 逐条复核，数字漂移即红。
-- **引用真实性**（`link_check.py`）：88 条竞品链接当日复抓：**77 / 88** 命中登记时的 token（其中 76 条原本就是命中，另 1 条今天才可达 —— `sum.golang.org`）；1 条原本计入的因匿名限流丢失，5 条站点侧 403/404/503。**不换 token 凑命中**。
+- **引用真实性**（`link_check.py`）：88 条竞品链接在 2026-12-02 复抓：首次 **77 / 88**，同日 09:41 CST 同机重抓 **82 / 88** —— 5 条早上 403/404/503 的已恢复。这个数按小时、按机器都会变，所以日期、时刻、主机是这条结论的一部分，不是脚注。**不换 token 凑命中**。
 
 ## 这个目录不证明什么
 
@@ -51,6 +51,8 @@ python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 8/8
 | 文件 | 是什么 |
 |---|---|
 | `run_all.py` | 一条命令跑完全部可复算项 |
+| `capability_matrix.py` / `CAPABILITY_MATRIX_20261202.md` | 11 项能力对竞品，三档判词 |
+| `matrix_page_check.py` / `能力矩阵_20261202.html` | 能力页：零外链、数字与数据一致 |
 | `standards_check_v5.py` | 十二门判器（`--selftest` 58 例） |
 | `mlog.py`、`witness.py` | 日志算法与见证工具，各带投毒自测 |
 | `registry_20261201.json`、`verify_registry.py` | 公开名册与复算器 |

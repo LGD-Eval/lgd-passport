@@ -27,6 +27,8 @@ ITEMS_LOCAL = [
                             "--consistency", "mlog_consistency_20261202d.json"], "d 版日志包含+前缀+一致性"),
     ("board_check_page",   ["board_check.py", "--dir", "."],                   "公开看板页 15 条检查"),
     ("readme_drift",       ["readme_check.py", "--dir", "."],                  "README 与数据不漂移 6 条"),
+    ("matrix_check",       ["capability_matrix.py", "--dir", "."],              "能力矩阵 3 条判据"),
+    ("matrix_page_check",  ["matrix_page_check.py", "--dir", "."],              "能力矩阵页 3 条判据"),
 ]
 
 NET_ITEM = ("link_recheck", ["link_check.py", "--links", "COMPETITOR_LINKS_20261202.json",
