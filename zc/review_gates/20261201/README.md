@@ -75,6 +75,26 @@ A self-run on another machine is recorded as a cross-machine recheck, never as t
 | `outsider_return.py` | one-step judgement when the pack comes back: result run_by must match the declared runner, signature must bind the files, tampering is red |
 | `RECEIPT_22_20261202.md`, `RECEIPT_23_20261202.md` | batch receipts with byte counts and hashes |
 | `CROSSENV*` | cross-machine rechecks (same operator, different host — not outsiders) |
+| `SEVEN_SUITES_20261202.md` / `.json` | our verifiers run as the external verifier on a third party's published corpus: 7 suites, 287 cases, 0 disagreements |
+| `anchoredchain_verify.py`, `jcs_verify.py`, `sigcov_verify.py`, `cardreceipt_verify.py`, `evidencestate_verify.py`, `traceanchor_verify.py` | one verifier per external suite; none imports the suite's reference implementation |
+
+## Being judged by someone else's corpus
+
+`agent-evidence-vectors` 0.36.3 publishes 62 suites / 2,963 cases, each with an expected verdict. The comfortable move is to run the publisher's code. The move here is the reverse: **our** verifier answers, and we count disagreements with their expectation.
+
+| Suite | Cases | Our verdict vs their expectation |
+|---|---|---|
+| `anchored-record-chain/v1` | 14 | 14/14, 0 disagreements |
+| `a2a-agent-card-canonicalization` | 110 | 110/110, 0 |
+| `signature-coverage/v1` | 37 | 37/37, 0 |
+| `agent-card-receipt/v1` | 44 | 44/44, 0 |
+| `credential-release/v1` | 30 | 30/30, 0 |
+| `evidence-state/v1` | 25 | 25/25, 0 |
+| `trace-registry-anchor/v1` | 27 | 27/27, 0 |
+
+287 of 2,963 cases, 7 of 62 suites. Each suite is paired with a naive verifier to show what it exists for: on `evidence-state/v1`, a verifier that trusts the declared status code and checks the first four steps loses 10 of 25; on `trace-registry-anchor/v1`, a verifier that replays the proof against the root the receipt itself supplies loses 4 of 27 — precisely the cases trace-spec PR #533 added.
+
+Boundaries, stated in the same breath: **I ran these.** A self-run is recorded as a self-run. 9.7% of a corpus is not coverage of an ecosystem, and several suites (`vectors-agent-audit-record`, 217 cases; `vectors-done-receipt`, 227) were deliberately not attempted rather than attempted badly. Details and reproduction: `SEVEN_SUITES_20261202.md`.
 
 ## Tone discipline
 

@@ -1,0 +1,148 @@
+{
+  "doc": "SEVEN_SUITES_20261202",
+  "generated_at_utc": "2026-12-02T14:45:00Z",
+  "repo": "https://github.com/zhaoxinghua09-cell/lgd-passport",
+  "path_prefix": "zc/review_gates/20261201/",
+  "suite_source": {
+    "package": "agent-evidence-vectors",
+    "version": "0.36.3",
+    "corpora_suites": 62,
+    "corpora_vectors": 2963
+  },
+  "position": {
+    "role": "external suite, our verifier as the external verifier",
+    "note": "These suites are published by a third party. Our verifiers consume their MANIFEST/expected and answer with our own verdict and reason. We do not import their reference implementation.",
+    "operator": "same operator (self-run). No unrelated third party has run these yet."
+  },
+  "suites": [
+    {
+      "suite": "anchored-record-chain/v1",
+      "cases": 14,
+      "answered": 14,
+      "disagreements": 0,
+      "corpus_digest": "a92cf47c",
+      "verifier": "anchoredchain_verify.py",
+      "verifier_bytes": 7251,
+      "contract": "<verifier> <case-dir>/case.json --json",
+      "commit": "650bd5521b782c777aa67f827eb3bf46150ce8c7",
+      "ci_run": 46899837053,
+      "ci_conclusion": "success",
+      "first": true
+    },
+    {
+      "suite": "a2a-agent-card-canonicalization",
+      "cases": 110,
+      "answered": 110,
+      "disagreements": 0,
+      "corpus_digest": "29b3f2c5",
+      "verifier": "jcs_verify.py",
+      "verifier_bytes": 4424,
+      "contract": "<verifier> <target> <input.json>",
+      "breakdown": {"card-signing-input": 57, "rfc8785": 53},
+      "commit": "1455a31554e23fcd23b468c987ced6a1b042c59c",
+      "ci_run": 46900755514,
+      "ci_conclusion": "success"
+    },
+    {
+      "suite": "signature-coverage/v1",
+      "cases": 37,
+      "answered": 37,
+      "disagreements": 0,
+      "corpus_digest": "9675d858355f9ceaf071380551de090ddec20ea5cbf6605241601712e882523d",
+      "verifier": "sigcov_verify.py",
+      "verifier_bytes": 8810,
+      "contract": "<verifier> <case-dir>/record.json --json",
+      "checks": 8,
+      "commit": "87c0622e69acf582cc7ae98c9de4571024d9ea85",
+      "ci_run": 46901902409,
+      "ci_conclusion": "success"
+    },
+    {
+      "suite": "agent-card-receipt/v1",
+      "cases": 44,
+      "answered": 44,
+      "disagreements": 0,
+      "corpus_digest": "99c46fa19029691a1bdfb9f78f80c457639d9df985bf05e9609255006f07dd6e",
+      "verifier": "cardreceipt_verify.py",
+      "verifier_bytes": 15849,
+      "contract": "<verifier> <suite> <case-dir> --json",
+      "checks": 11,
+      "commit": "a605eb47458b9842bf6b5bd1419019d38e7ed274",
+      "ci_run": 46903003668,
+      "ci_conclusion": "success"
+    },
+    {
+      "suite": "credential-release/v1",
+      "cases": 30,
+      "answered": 30,
+      "disagreements": 0,
+      "corpus_digest": null,
+      "verifier": "cardreceipt_verify.py",
+      "verifier_bytes": 15849,
+      "contract": "<verifier> <suite> <case-dir> --json",
+      "checks": 18,
+      "commit": "1860fa741e91bcc65f41cc71b85795c11198cbdb",
+      "ci_run": 46903799659,
+      "ci_conclusion": "success",
+      "note": "one verifier answers two suites; the receipt suite still returns 44/44 after this change"
+    },
+    {
+      "suite": "evidence-state/v1",
+      "cases": 25,
+      "answered": 25,
+      "disagreements": 0,
+      "corpus_digest": "394408df7e8a0a0cb1abf5ac92f9729463dac4a0dfb5bdd78fdb43c88573a578",
+      "verifier": "evidencestate_verify.py",
+      "verifier_bytes": 4671,
+      "contract": "<verifier> <case-dir>/record.json --json",
+      "checks": 9,
+      "commit": "e5305865d0d680302daa7514814c560633186c4c",
+      "ci_run": 46904725295,
+      "ci_conclusion": "success",
+      "counter_check": {"echo_declared_code": "fails 10 of 25"}
+    },
+    {
+      "suite": "trace-registry-anchor/v1",
+      "cases": 27,
+      "answered": 27,
+      "disagreements": 0,
+      "corpus_digest": "bda9952cc553d78d4315e6119e745bb15bb0078fe70c2de29d196679d0582144",
+      "verifier": "traceanchor_verify.py",
+      "verifier_bytes": 6208,
+      "contract": "<verifier> <case-dir>/case.json --json",
+      "checks": 9,
+      "spec": {"repo": "trace-spec", "commit": "95e160a8", "pr": 533},
+      "commit": "84ea683bbafb4f0af0fe33d3222c8233e7aa5aa7",
+      "ci_run": 46905438197,
+      "ci_conclusion": "success",
+      "counter_check": {
+        "accept_everything": "fails 27 of 27",
+        "replay_against_receipt_own_root": "fails 4 of 27: self-anchored-with-real-entry, receipt-root-lies, receipt-subtree-root, receipt-count-lies"
+      }
+    }
+  ],
+  "totals": {
+    "suites_done": 7,
+    "suites_total": 62,
+    "suite_share_pct": 11.29,
+    "cases_done": 287,
+    "cases_total": 2963,
+    "case_share_pct": 9.69,
+    "disagreements": 0,
+    "commits_pushed": 7,
+    "ci_green": "8 of 8 (including the predecessor commit)"
+  },
+  "main_head": "84ea683bbafb4f0af0fe33d3222c8233e7aa5aa7",
+  "repo_tree_entries": 439,
+  "repo_tree_truncated": false,
+  "claims_allowed": [
+    "our verifier reproduces the expected verdict and reason on 287 published cases across 7 external suites",
+    "0 disagreements between our verdict and the suite's expected verdict on those 287 cases",
+    "each suite ships with a poisoned counter-check showing what a naive verifier would get wrong"
+  ],
+  "claims_withheld": [
+    "no unrelated third party has run these (same-operator self-run only)",
+    "7 of 62 suites is 9.7% of the published corpus, not coverage of the ecosystem",
+    "the remaining suites were not attempted, and several are deliberately not attempted (vectors-agent-audit-record 217, vectors-done-receipt 227)"
+  ]
+}
