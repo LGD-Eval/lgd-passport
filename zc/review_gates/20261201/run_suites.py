@@ -381,6 +381,94 @@ def run_a2a(spec, root):
     return out
 
 
+def run_audit(spec, root):
+    """One in-toto record per member, judged against the manifest's own expectation.
+
+    Each member is a DSSE envelope, a retained bundle (envelope beside a Section 4.7
+    retention entry), or a set bundle. The verifier is handed the manifest and the
+    member's id, so the observer key, the predicate type, the anchor trust and the
+    member's own row stay outside the file under test.
+    """
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    man_path = os.path.join(d, "MANIFEST.json")
+    rows = []
+    for vec in man["vectors"]:
+        expected = vec.get("expected") or {}
+        body, code, err = call([spec["verifier"], os.path.join(d, vec["file"]),
+                                "--manifest", man_path, "--entry", vec["id"], "--json"])
+        findings = []
+        if not isinstance(body, dict):
+            findings.append("no answer: %s" % (err or "exit %s" % code))
+        else:
+            kind = vec.get("kind")
+            if "dating" in expected:
+                if body.get("decision") != expected.get("verdict"):
+                    findings.append("verdict %s %s" % (body.get("decision"), body.get("codes")))
+                elif body.get("codes") != expected.get("codes", []):
+                    findings.append("codes %s" % (body.get("codes"),))
+                if body.get("decision") == "valid" and expected.get("derivedTier") != body.get("tier"):
+                    findings.append("tier %r" % (body.get("tier"),))
+                if body.get("dating") != expected["dating"]:
+                    findings.append("dating %s" % json.dumps(body.get("dating")))
+            elif "set" in expected:
+                recs = body.get("records") or []
+                if any(r != expected.get("verdict") for r in recs):
+                    findings.append("records %s want %s" % (recs, expected.get("verdict")))
+                if any(c != expected.get("codes", []) for c in body.get("recordCodes") or []):
+                    findings.append("record codes %s" % (body.get("recordCodes"),))
+                tiers = body.get("tiers") or []
+                if any(t != expected.get("derivedTier")
+                       for t, verdict in zip(tiers, recs) if verdict == "valid"):
+                    findings.append("tiers %s" % (tiers,))
+                declared = expected["set"]
+                if "withinLimit" in declared and body.get("withinLimit") != declared.get("withinLimit"):
+                    findings.append("withinLimit %s want %s" % (body.get("withinLimit"),
+                                                                declared.get("withinLimit")))
+                joint = body.get("set") or {}
+                if joint.get("missing", []) != declared.get("missing", []):
+                    findings.append("missing %s" % (joint.get("missing"),))
+                if (joint.get("verdict"), joint.get("codes")) != (declared["verdict"],
+                                                                 declared["codes"]):
+                    findings.append("set %s %s want %s %s" % (
+                        joint.get("verdict"), joint.get("codes"),
+                        declared["verdict"], declared["codes"]))
+            elif kind == "indeterminate":
+                allowed = {str(r.get("verdict")) for r in vec.get("readings") or []}
+                if body.get("decision") not in allowed:
+                    findings.append("indeterminate %r outside %s" % (body.get("decision"),
+                                                                     sorted(allowed)))
+            else:
+                if body.get("decision") != expected.get("verdict"):
+                    findings.append("verdict %s %s want %s %s" % (
+                        body.get("decision"), body.get("codes"),
+                        expected.get("verdict"), expected.get("codes")))
+                elif body.get("codes") != expected.get("codes", []):
+                    findings.append("codes %s want %s" % (body.get("codes"), expected.get("codes")))
+                if kind == "accept" and body.get("withinLimit") != expected.get("withinLimit"):
+                    findings.append("withinLimit %r want %r" % (body.get("withinLimit"),
+                                                                expected.get("withinLimit")))
+                if (body.get("decision") == "valid" and expected.get("derivedTier") is not None
+                        and expected.get("derivedTier") != body.get("tier")):
+                    findings.append("tier %r want %r" % (body.get("tier"),
+                                                         expected.get("derivedTier")))
+        rows.append({"id": vec["id"], "draftId": vec.get("draftId"), "kind": vec.get("kind"),
+                     "answered": isinstance(body, dict), "agree": not findings,
+                     "verdict": body.get("decision") if isinstance(body, dict) else None,
+                     "codes": body.get("codes") if isinstance(body, dict) else None,
+                     "findings": findings, "stderr": err if not isinstance(body, dict) else None})
+    return {"suite": man["suite"], "dir": spec["dir"], "verifier": spec["verifier"],
+            "contract": "<member> --manifest <MANIFEST.json> --entry <id> --json; "
+                        "verdict + first code + tier + withinLimit + set + dating",
+            "corpusDigest": man.get("corpusDigest"), "vectors": len(rows),
+            "answered": sum(1 for r in rows if r["answered"]),
+            "disagreements": sum(1 for r in rows if not r["agree"]),
+            "reasonParityMismatch": 0,
+            "statusCounts": {"PASS": sum(1 for r in rows if r["agree"]),
+                             "FAIL": sum(1 for r in rows if not r["agree"])},
+            "vectors_report": rows}
+
+
 SPECS = [
     {"dir": "vectors-anchored-chain", "suite": "anchored-record-chain/v1",
      "verifier": "anchoredchain_verify.py", "style": "file", "entry": "case.json",
@@ -472,6 +560,8 @@ SPECS = [
      "verifier": "selfrecord_verify.py", "style": "firing", "runner": "firing"},
     {"dir": "vectors-recorded", "suite": "recorded-set-conformance/v1",
      "verifier": "recorded_verify.py", "style": "recorded", "runner": "recorded"},
+    {"dir": "vectors-agent-audit-record", "suite": "agent-audit-record-conformance",
+     "verifier": "auditrecord_verify.py", "style": "audit", "runner": "audit"},
 ]
 
 
@@ -526,7 +616,7 @@ def main():
     results = []
     for spec in SPECS:
         fn = {"a2a": run_a2a, "receipt": run_receipt, "firing": run_firing,
-              "recorded": run_recorded}.get(spec["runner"], run_simple)
+              "recorded": run_recorded, "audit": run_audit}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six
