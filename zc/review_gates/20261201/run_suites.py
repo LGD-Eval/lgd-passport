@@ -259,6 +259,15 @@ SPECS = [
     {"dir": "vectors-grade-floor", "suite": "evidence-grade-floor/v1",
      "verifier": "gradefloor_verify.py", "style": "file", "entry": "case.json",
      "runner": "simple"},
+    {"dir": "vectors-converted-argument-binding", "suite": "converted-argument-binding/v1",
+     "verifier": "convertedargs_verify.py", "style": "file", "entry": "record.json",
+     "runner": "simple"},
+    {"dir": "vectors-uncertain-effect", "suite": "uncertain-effect/v1",
+     "verifier": "uncertaineffect_verify.py", "style": "file", "entry": "record.json",
+     "runner": "simple"},
+    {"dir": "vectors-decision-client-failure-modes", "suite": "decision-client-failure-modes/v1",
+     "verifier": "decisionclient_verify.py", "style": "file", "entry": "record.json",
+     "runner": "simple"},
 ]
 
 
