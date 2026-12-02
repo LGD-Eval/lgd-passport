@@ -1,0 +1,20 @@
+{
+  "corpusDigest": "394408df7e8a0a0cb1abf5ac92f9729463dac4a0dfb5bdd78fdb43c88573a578",
+  "failures": [],
+  "rail": "external",
+  "suite": "evidence-state/v1",
+  "totals": {
+    "conform": 25,
+    "fail": 0,
+    "suiteRefusals": 0,
+    "vectors": 25
+  },
+  "verifier": {
+    "command": [
+      "python3",
+      "/home/user/Doubao/chats/38455861795205890/evidencestate_verify.py"
+    ],
+    "note": "external verifier: python3 /home/user/Doubao/chats/38455861795205890/evidencestate_verify.py",
+    "vectorsExecuted": 25
+  }
+}
