@@ -53,11 +53,12 @@ python verify_log.py --gen d --run-by "<你的名字或账号>"
 第一条会重算日志、证明、前缀根、一致性证明，把结果写进 `result.json`（含你的机器与 Python 版本）。
 第二条再核一遍并打印逐项结果。两条都不联网。
 
-## 然后填两个文件
+## 然后填两个文件（六个空 + 六步说明）
 
 1. `who.json`：`runner`（你的名字或账号）、`relationship`（和我是什么关系，如实写；
    没关系就写 `none`）、`relationship_source`（能证明这层关系的公开链接，以 http 开头）、
-   `run_date`、`host`。`files` 里每个文件的 sha256 已经填好，你跑完后如果文件没动就不用改。
+   `run_date`、`host`、`evidence_class`（写 `third-party-run`）。`files` 里每个文件的 sha256
+   已经填好，你跑完后如果文件没动就不用改。
 2. `expert_{ID}.json`：`reviewer` 写你的名字、`independent` 改 `true`、`signed_at` 写日期、
    `verdict` 写你的判断（`pass` / `fail` / `partial` + 一句理由）。`artifacts` 的哈希已绑好，
    **不要改**——改了就等于这些产物被你动过，验真器会判红。
@@ -82,13 +83,15 @@ def build(item_id, out_dir, src_dir="."):
     if os.path.isfile(src):
         shutil.copy2(src, os.path.join(out_dir, "verify_log.py"))
     # 2) 数据
+    fdir = os.path.join(out_dir, "files")
+    os.makedirs(fdir, exist_ok=True)
     arts = {}
     for n in SET:
         p = os.path.join(src_dir, n)
         if not os.path.isfile(p):
             raise SystemExit("缺数据文件 %s" % n)
-        shutil.copy2(p, os.path.join(out_dir, n))
-        arts[n] = sha256(p)
+        shutil.copy2(p, os.path.join(fdir, n))
+        arts["files/" + n] = sha256(p)
     # 3) run_me.py：只调包内 verify_log.py，写 result.json
     with open(os.path.join(out_dir, "run_me.py"), "w", encoding="utf-8") as f:
         f.write('''#!/usr/bin/env python3
@@ -102,7 +105,7 @@ try:
     run_by = (json.load(open(os.path.join(here, "who.json"), encoding="utf-8")).get("runner") or "").strip()
 except Exception:
     pass
-cmd = [sys.executable, os.path.join(here, "verify_log.py"), "--gen", "d"]
+cmd = [sys.executable, os.path.join(here, "verify_log.py"), "--dir", os.path.join(here, "files"), "--gen", "d"]
 if run_by:
     cmd += ["--run-by", run_by]
 p = subprocess.run(cmd,
@@ -118,8 +121,10 @@ sys.exit(p.returncode)
 ''')
     # 4) who.json 模板（四个空必须由他填）
     who = {"runner": "", "relationship": "", "relationship_source": "", "run_date": "", "host": "",
-           "files": {n: arts[n] for n in SET},
-           "_说明": "runner/relationship/relationship_source/run_date/host 必须自己填，其余不要改"}
+           "evidence_class": "",
+           "files": [{"name": n, "sha256": arts["files/" + n]} for n in SET],
+           "_说明": "runner/relationship/relationship_source/run_date/host/evidence_class 六个空必须自己填；"
+                   "relationship 没关系就写 none；evidence_class 写 third-party-run；files 的哈希不要改"}
     with open(os.path.join(out_dir, "who.json"), "w", encoding="utf-8") as f:
         json.dump(who, f, ensure_ascii=False, indent=2)
     # 5) 专家签字件模板：哈希已绑，签字栏留空
@@ -150,7 +155,7 @@ def selftest():
             ("verify_log.py", "run_me.py", "who.json", "expert_OUT-TEST-01.json", "请先读我.md")),
         "K1 包内七类文件齐")
     # K2 包里核验器真能跑（子进程）
-    p = subprocess.run([sys.executable, os.path.join(kd, "verify_log.py"), "--gen", "d", "--run-by", "selftest-runner"],
+    p = subprocess.run([sys.executable, os.path.join(kd, "verify_log.py"), "--dir", os.path.join(kd, "files"), "--gen", "d", "--run-by", "selftest-runner"],
                        cwd=kd, capture_output=True, text=True, encoding="utf-8", errors="ignore")
     chk(p.returncode == 0, "K2 包内 verify_log 在包数据上验过（exit=%d）" % p.returncode)
     # K3 未填的签字件必须被判红

@@ -76,6 +76,9 @@ def check(pack):
 
     items = []
     declared = who.get("files") or []
+    if isinstance(declared, dict):
+        declared = [{"name": k, "sha256": v} for k, v in declared.items()]
+    declared = [d for d in declared if isinstance(d, dict)]
     if not declared:
         reasons.append("I4 未声明任何产物")
     for d in declared:

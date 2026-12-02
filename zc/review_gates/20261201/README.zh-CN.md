@@ -25,7 +25,7 @@
 git clone --depth 1 https://github.com/zhaoxinghua09-cell/lgd-passport
 cd lgd-passport/zc/review_gates/20261201
 python run_all.py --dir .                  # 17 项，不联网  -> PASS 17/17
-python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 21/21
+python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 22/22
 ```
 
 覆盖：判器 58 例投毒自测、Merkle 日志算法 17 项、见证工具 7 项、看板自检 5 项、链接复核器 3 项、公开名册复算（`all_green=0`、`REFUSE`）、size=15 日志的包含证明 + 前缀根 + RFC 9162 一致性证明离线复验。
@@ -69,7 +69,8 @@ python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 21/21
 | `COMPETITOR_ROUND12_20261202.md` | 第十二轮：日志时间锚与见证生态 |
 | `GAP_ACTIONS_20261202.json`、`缺口清单_20261202.md` | 189 格缺口：谁补、补什么、交哪种证据 |
 | `unlock_plan.py`、`UNLOCK_PLAN_20261202.md`、`解锁路径_20261202.html` | 最小外人工作量：哪一件最先离开 REFUSE、要几次外人动作 |
-| `outsider_kit.py`、`outsider_kit_16.zip` | 给无关系第三方的整包：解压、跑一条命令、填四个空、签一次字。四个空默认留白，没填的包必被判红 |
+| `outsider_kit.py`、`outsider_kit_16.zip` | 给无关系第三方的整包：解压、跑一条命令、填六个空、签一次字。默认留白，没填的包必被判红 |
+| `outsider_return.py` | 包交回来一步判：回执的 run_by 必须与声明一致、签名必须绑住文件、改过即红 |
 | `RECEIPT_22_20261202.md`、`RECEIPT_23_20261202.md` | 批次回执（逐件字节与哈希） |
 | `CROSSENV*` | 跨机复核（同一操作者、另一台机器，不是外人） |
 

@@ -38,7 +38,8 @@ ITEMS_LOCAL = [
     ("start_here",         ["start_here_check.py", "--dir", "."],               "唯一入口无死链、命令可跑"),
     ("scale_bench",        ["scale_bench.py"],                                  "1e6 条规模：根/证明/一致性仍成立"),
     ("unlock_plan_selftest", ["unlock_plan.py", "--selftest"],                  "解锁路径 U1–U6 判据自测"),
-    ("outsider_kit_selftest", ["outsider_kit.py", "--selftest"],                "第三方最小包：包内自验、空签字件必判红")
+    ("outsider_kit_selftest", ["outsider_kit.py", "--selftest"],                "第三方最小包：包内自验、空签字件必判红"),
+    ("outsider_return_selftest", ["outsider_return.py", "--selftest"],          "交回件判器：错位/篡改/未签 六例必判红")
 ]
 
 NET_ITEM = ("link_recheck", ["link_check.py", "--links", "COMPETITOR_LINKS_20261202.json",
