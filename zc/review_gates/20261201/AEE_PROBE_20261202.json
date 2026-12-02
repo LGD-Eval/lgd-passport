@@ -1,0 +1,47 @@
+{
+  "tool": "aee_probe.py",
+  "suite": "probityai/agent-evidence-vectors",
+  "what_this_run_measures": "whether this host can execute the public corpus, and what the reference rail scores",
+  "what_this_run_does_not_measure": "our own conformance to the AEE contract",
+  "installed": true,
+  "our_verifier": "not_run",
+  "claim": "none",
+  "run_by": "same operator",
+  "exit_code": 0,
+  "stdout_tail": [
+    "v7cd4ebe08eb1605a                          PASS   PASS       -          -          -          PASS      ",
+    "note: indeterminate family signature-count-vs-payload-decode: set-level -- the reading the rail committed to (2 member(s))",
+    "totals: 288 vectors, 288 pass, 0 fail; report written to conformance-report.json"
+  ],
+  "report": {
+    "corpus": {
+      "release": "0.36.3",
+      "suiteRevision": 32,
+      "corpusDigest": "bf3e5befd71640757ff1b3f0af63507364b823b5e3f9059678f72f64a46e11c1",
+      "manifestSha256": "5f828f57e4e6845a48d802ae6c9a32d3365b092aa7d23969a2daa7438ac7f368"
+    },
+    "rail": "reference",
+    "totals": {
+      "vectors": 288,
+      "pass": 288,
+      "fail": 0,
+      "conform": 288,
+      "reasonParityMismatch": 0,
+      "suiteRefusals": 0,
+      "notExercised": 0
+    },
+    "comparisonSurface": {
+      "normative": [
+        "verdict",
+        "result",
+        "tierWithPinnedKey",
+        "tierWithoutKey"
+      ],
+      "measured": [
+        "codes"
+      ],
+      "note": "A vector's conformance column is its verdict, its result token where the manifest declares one, both tier columns where it declares them, and the behaviour assertions. Its reasonParity column is the code comparison, which vectors/MANIFEST.json calls a datum rather than a failure. The status column still counts both, so the exit code has not moved."
+    }
+  },
+  "reading": "reference rail only: pass counts here are the suite's own reference verifier, not ours; they show the corpus is executable on this host and give a corpus digest anyone can compare against"
+}
