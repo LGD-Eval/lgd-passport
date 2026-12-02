@@ -1,0 +1,452 @@
+{
+  "corpus": {
+    "corpusDigest": "29b3f2c5a9c2e6b07dc7e925b13c81563e2efd407a62ce05df513fca04e9361c",
+    "manifestSha256": "d38f4121bcae85f875be5de4802fa9ca4e773aec5e3a9ae1c0134825a5779a98"
+  },
+  "notes": [],
+  "rail": "external",
+  "railNote": "external verifier: python3 /home/user/Doubao/chats/38455861795205890/jcs_verify.py",
+  "suite": "a2a-agent-card-canonicalization-conformance",
+  "target": "rfc8785",
+  "totals": {
+    "conform": 53,
+    "fail": 0,
+    "pass": 53,
+    "reasonParityMismatch": 0,
+    "suiteRefusals": 0,
+    "vectors": 53
+  },
+  "vectors": [
+    {
+      "id": "A3-001",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A3-002",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A3-003",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A3-004",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A3-005",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A3-006",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A3-007",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A3-008",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A3-009",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A3-010",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A3-REJECT-011",
+      "kind": "MUST-REJECT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A3-REJECT-012",
+      "kind": "MUST-REJECT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A4-001",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A4-002",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A4-003",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A4-004",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A4-005",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A4-006",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A4-007",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A4-008",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A4-009",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A4-010",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A4-011",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A4-012",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A4-REJECT-013",
+      "kind": "MUST-REJECT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A4-REJECT-014",
+      "kind": "MUST-REJECT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A4-REJECT-015",
+      "kind": "MUST-REJECT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-001",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-002",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-003",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-004",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-005",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-006",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-007",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-008",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-009",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-010",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-011",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-012",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-013",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-014",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-015",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-REJECT-016",
+      "kind": "MUST-REJECT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-REJECT-017",
+      "kind": "MUST-REJECT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A5-REJECT-018",
+      "kind": "MUST-REJECT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A6-001",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A6-002",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A6-003",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A6-004",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A6-005",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A6-006",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A6-007",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    },
+    {
+      "id": "A6-008",
+      "kind": "MUST-ACCEPT",
+      "outcome": "pass",
+      "reasons": [],
+      "status": "PASS",
+      "target": "rfc8785"
+    }
+  ],
+  "verifier": {
+    "command": [
+      "python3",
+      "/home/user/Doubao/chats/38455861795205890/jcs_verify.py"
+    ],
+    "vectorsExecuted": 53
+  }
+}

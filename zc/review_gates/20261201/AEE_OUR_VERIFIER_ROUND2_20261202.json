@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-02",
+  "round": "2/…",
+  "what": "第二个外部套件由我方自研验器跑通：a2a Agent Card 规范化（RFC 8785）",
+  "report_targets": [
+    {
+      "target": "card-signing-input",
+      "totals": {
+        "conform": 57,
+        "fail": 0,
+        "pass": 57,
+        "reasonParityMismatch": 0,
+        "suiteRefusals": 0,
+        "vectors": 57
+      },
+      "reportFile": "A2A_JCS_REPORT_card-signing-input_20261202.json",
+      "reportSha256_16": "768f98f243055e30"
+    },
+    {
+      "target": "rfc8785",
+      "totals": {
+        "conform": 53,
+        "fail": 0,
+        "pass": 53,
+        "reasonParityMismatch": 0,
+        "suiteRefusals": 0,
+        "vectors": 53
+      },
+      "reportFile": "A2A_JCS_REPORT_rfc8785_20261202.json",
+      "reportSha256_16": "379344b5e49c396c"
+    }
+  ],
+  "corpus": {
+    "corpusDigest": "29b3f2c5a9c2e6b07dc7e925b13c81563e2efd407a62ce05df513fca04e9361c",
+    "manifestSha256": "d38f4121bcae85f875be5de4802fa9ca4e773aec5e3a9ae1c0134825a5779a98"
+  },
+  "our_verifier": {
+    "file": "jcs_verify.py",
+    "bytes": 4424,
+    "sha256_16": "445d8f61ae532064",
+    "imports_suite_code": false,
+    "local_primitives": [
+      "ECMAScript Number::toString（自实现）",
+      "UTF-16 码元键序",
+      "lone surrogate 拒判",
+      "重复成员拒判（I-JSON）",
+      "signatures 剔除（a2a spec 8.4.1 rule 3）"
+    ]
+  },
+  "contract": "<verifier> <target> <input.json>；stdout 最后一行 {\"canonical_utf8_hex\": hex} 且 exit 0；无规范形式 exit 1；其他一律 errored",
+  "cumulative": {
+    "suites": 2,
+    "vectors": 124,
+    "of_suites": 62,
+    "of_vectors": 2963,
+    "detail": [
+      {
+        "suite": "anchored-record-chain/v1",
+        "vectors": 14,
+        "pass": 14
+      },
+      {
+        "suite": "a2a-agent-card-canonicalization-conformance",
+        "vectors": 110,
+        "pass": 110
+      }
+    ]
+  },
+  "run_by": "same operator（自跑，不是外人实测）"
+}
