@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 36,
+  "suites_run": 38,
   "totals": {
-    "vectors": 1149,
-    "answered": 1149,
+    "vectors": 1163,
+    "answered": 1163,
     "disagreements": 0
   },
   "results": [
@@ -12560,6 +12560,183 @@
             "figureMeansWhatItSays": true,
             "independence": true
           },
+          "stderr": null
+        }
+      ]
+    },
+    {
+      "suite": "artifact-binding-conformance",
+      "dir": "vectors-artifact-binding",
+      "profile": "harbor/single-step/v1",
+      "verifier": "binding_verify.py",
+      "contract": "verifier <case-dir> --json",
+      "corpusDigest": "e26e5a50267f4f09052f3349388f703d0a332a41cf325a4d248e21414070cbef",
+      "vectors": 8,
+      "answered": 8,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "id": "v21fa0d3af33d010d",
+          "verdict": "failed",
+          "codes": [
+            "atif-document-digest-mismatch"
+          ],
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v63555b6f69adb453",
+          "verdict": "not-established",
+          "codes": [
+            "artifact-absent"
+          ],
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v7020b1fccb496c3b",
+          "verdict": "failed",
+          "codes": [
+            "manifest-encoding-not-canonical"
+          ],
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "va8f79964b68a610f",
+          "verdict": "verified",
+          "codes": [],
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "vb8a8df5360bc6f37",
+          "verdict": "failed",
+          "codes": [
+            "artifact-digest-mismatch",
+            "artifact-length-mismatch"
+          ],
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "vd05d2e7059332fd5",
+          "verdict": "verified",
+          "codes": [],
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "vee1d041fe793404e",
+          "verdict": "failed",
+          "codes": [
+            "signer-key-mismatch"
+          ],
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "vfa81facc1464c1d6",
+          "verdict": "not-established",
+          "codes": [
+            "dependencies-incomplete"
+          ],
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        }
+      ]
+    },
+    {
+      "suite": "artifact-binding-conformance",
+      "dir": "vectors-dependency-selection",
+      "profile": "dependency-selection/v1",
+      "verifier": "binding_verify.py",
+      "contract": "verifier <case-dir> --json",
+      "corpusDigest": "211da5f3010d6e38a9b119cd02250865cdd4196ec56816bc0edf78d7d96eac06",
+      "vectors": 6,
+      "answered": 6,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "id": "v041ef6b03dade091",
+          "verdict": "not-established",
+          "codes": [
+            "required-role-absent"
+          ],
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v31c08bd68611a0e3",
+          "verdict": "not-established",
+          "codes": [
+            "required-role-absent"
+          ],
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v47607cb6a6545f2e",
+          "verdict": "failed",
+          "codes": [
+            "signer-key-mismatch"
+          ],
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v60618b6bb07a9894",
+          "verdict": "failed",
+          "codes": [
+            "role-not-in-force"
+          ],
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "v6ab1d5a5b703b65f",
+          "verdict": "verified",
+          "codes": [],
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "va281d192c2f57e92",
+          "verdict": "failed",
+          "codes": [
+            "artifact-digest-mismatch"
+          ],
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
           "stderr": null
         }
       ]

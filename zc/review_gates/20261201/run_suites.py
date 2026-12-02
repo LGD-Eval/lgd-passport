@@ -122,6 +122,42 @@ def run_simple(spec, root):
     }
 
 
+def run_binding(spec, root):
+    """Suites whose member is a trial directory and whose answer is a verdict plus
+    every refusal code. The corpus ships no contract text in the wheel, so the
+    report carries the profile the reader was held to."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows = []
+    for vec in man["vectors"]:
+        expected = vec["expected"]
+        body, code, err = call([spec["verifier"], os.path.join(d, vec["case"]), "--json"])
+        answer = body if isinstance(body, dict) else {}
+        verdict, codes = answer.get("verdict"), answer.get("codes")
+        rows.append({
+            "id": vec["id"],
+            "verdict": verdict,
+            "codes": codes,
+            "answered": verdict is not None,
+            "agree": verdict == expected["verdict"],
+            "codeAgree": codes == expected["codes"],
+            "stderr": err if verdict is None else None,
+        })
+    return {
+        "suite": man["suite"],
+        "dir": spec["dir"],
+        "profile": man.get("profile"),
+        "verifier": spec["verifier"],
+        "contract": spec.get("contract") or "verifier <case-dir> --json",
+        "corpusDigest": man.get("corpusDigest"),
+        "vectors": len(rows),
+        "answered": sum(1 for r in rows if r["answered"]),
+        "disagreements": sum(1 for r in rows if not r["agree"]),
+        "reasonParityMismatch": sum(1 for r in rows if r["agree"] and not r["codeAgree"]),
+        "vectors_report": rows,
+    }
+
+
 def run_contract(spec, root):
     """Suites whose answer is several fields at once. Every declared field is
     compared; a right headline with a wrong independence is not agreement."""
@@ -652,6 +688,10 @@ SPECS = [
      "runner": "simple"},
     {"dir": "vectors-mcp-record-contract", "suite": "cross-run-record-contract",
      "verifier": "recordcontract_verify.py", "style": "contract", "runner": "contract"},
+    {"dir": "vectors-artifact-binding", "suite": "artifact-binding-conformance",
+     "verifier": "binding_verify.py", "style": "binding", "runner": "binding"},
+    {"dir": "vectors-dependency-selection", "suite": "artifact-binding-conformance",
+     "verifier": "binding_verify.py", "style": "binding", "runner": "binding"},
 ]
 
 
@@ -707,7 +747,7 @@ def main():
     for spec in SPECS:
         fn = {"a2a": run_a2a, "receipt": run_receipt, "firing": run_firing,
               "recorded": run_recorded, "audit": run_audit, "decision": run_decision,
-              "contract": run_contract}.get(spec["runner"], run_simple)
+              "contract": run_contract, "binding": run_binding}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six
