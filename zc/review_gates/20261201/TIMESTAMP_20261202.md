@@ -1,75 +1,70 @@
-# External timestamp — submission record (OpenTimestamps)
+# External timestamp — anchored in Bitcoin block 978436
 
-Date of submission: 2026-12-02, 04:57 UTC.
-Stamped file: `mlog_head_20261202d.json`
-File sha256: `61eb56f78829addb2b5073058498e3411e73747761bde140b7756f28e344f228`
-Tree head inside that file: size 15, root `2e7eb7cb284aac3e5d4d320e739a671f09b464a06431f3565d9bf655f65f7ce1`
-Proof file: `mlog_head_20261202d.json.ots` (669 bytes, sha256 `085ec37d47501d5e…`)
+**English first, 中文在后.**
 
-## What this is
+## What is anchored
 
-The hash of the tree head was submitted to four public OpenTimestamps calendars. Each calendar returns a signed promise that this digest existed at or before its own clock time. Once the enclosing Bitcoin block is mined and the proof is upgraded, the timestamp no longer depends on any calendar's honesty — it depends on Bitcoin's chain.
+`mlog_head_20261202d.json` — the head of the 15-entry transparency log — was stamped into Bitcoin.
+File sha256 `61eb56f78829addb2b5073058498e3411e73747761bde140b7756f28e344f228`;
+the tree head inside it is size 15, root `2e7eb7cb284aac3e5d4d320e739a671f09b464a06431f3565d9bf655f65f7ce1`.
 
-Status right now: **submitted and accepted, pending Bitcoin confirmation.** `ots upgrade` is the step that would make it a completed anchor; it needs a mined block and was not run here.
+| item | value |
+|---|---|
+| Bitcoin block | **978436** |
+| Block hash | `000000000000000000016a3ac36f08bebae6b8c9eb26eda3c6591c9456098abd` |
+| Block merkle root | `33bd4f6bc3ed96c77279df715d64e7797ffe52a790c138c70cd81d6b3e402f9b` |
+| Block time (UTC) | 2026-12-02 05:25:36 |
+| Submitted (UTC) | 2026-12-02 04:57 |
+| Proof | `mlog_head_20261202d.json.ots`, 1,671 B, sha256 `5cf67f1276b08e06…` |
+| Calendars | 4 submitted, 3 signed back (alice.btc, catallaxy, eternitywall) |
 
-Calendars that accepted the submission (from `ots info`):
+The proof is a *complete* OTS sequence: from the file digest, every append/sha256 step
+leads to the node whose message equals the block's merkle root byte-for-byte. So "this
+exact byte string existed before block 978436" no longer rests on any calendar being honest.
 
-```
-Calendar https://alice.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain
-Calendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain
-Calendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain
-```
+The earlier submission-only proof (669 B, sha256 `085ec37d…`) is superseded; `ots upgrade`
+rewrote it in place from the calendar promise to the full chain ending at block 978436.
 
-## What this does and does not prove
+## How to check it without a Bitcoin node
 
-- It proves **I did not choose this head after the fact**: the digest was handed to parties outside this project, and their replies are signed.
-- It does **not** prove the contents of the log are true, that the gates pass, or that anyone independent reviewed anything. A timestamp anchors a byte string, not a claim.
-- It is **not yet** warp-resistant: while pending, the evidence rests on the calendars' signatures, and a calendar could in principle backdate. That is exactly why the proof needs the Bitcoin upgrade before it would be counted as an external time anchor.
-- Because of that, `STATUS_20261202.md` still says **0 external time anchors**. This file is a submission record, not a completed anchor, and I am not going to relabel it.
+`python anchor_verify.py --dir .` — seven checks, prints `STATUS ANCHORED` only if all pass:
 
-## How to re-check later
+- V0 head and proof exist;
+- V1 proof deserialises as a detached timestamp;
+- V2 its root message equals `sha256(head file)`, hash op is SHA256;
+- V3 at least one Bitcoin block-header attestation;
+- V4 the attested message is 32 bytes;
+- V5 the 80-byte header for that height comes from blockstream.info;
+- V6 double-SHA256 of the header equals the block hash;
+- V7 the merkle root parsed out of the header equals the attested message.
 
-```
-python anchor_check.py --dir .                    # hash match + attestation count + status
-ots upgrade mlog_head_20261202d.json.ots          # needs network + a mined block
-ots verify  mlog_head_20261202d.json.ots          # becomes "Bitcoin block ... " once upgraded
-```
+V5–V7 replace a local node: the header comes from a public explorer, the link between
+header and proof is recomputed locally. `ots verify` itself still wants Bitcoin Core
+(`~/.bitcoin/.cookie`), so it is not the path used here.
 
----
+## What this proves, and what it does not
 
-# 外部时间戳 —— 提交记录（OpenTimestamps）
+Proves: the head's bytes were committed to the Bitcoin chain before block 978436's
+timestamp — nobody, including the operator, can backdate it or swap it for another head.
 
-提交时间：2026-12-02 04:57 UTC。
-被提交文件：`mlog_head_20261202d.json`
-文件 sha256：`61eb56f78829addb2b5073058498e3411e73747761bde140b7756f28e344f228`
-其中树头：15 条，根 `2e7eb7cb284aac3e5d4d320e739a671f09b464a06431f3565d9bf655f65f7ce1`
-证明文件：`mlog_head_20261202d.json.ots`（669 B，sha256 `085ec37d47501d5e…`）
+Does not prove: that the log's contents are true, that any review gate passed, or that any
+outsider took part. **A timestamp anchors a byte string, not a claim.** The ledger still
+reads **0 fully-green rows**, G11 **0/24**, independent witnesses **0**.
 
-## 这是什么
+## 时间戳已锚定（中文）
 
-把树头的哈希提交给四家公开的 OpenTimestamps 日历。每家日历会返回一个签名承诺：这个摘要在其时钟时间之前就已经存在。等包住它的比特币区块出块、再把证明升级之后，这件事就不再依赖任何一家日历的诚实，只依赖比特币的链。
+`mlog_head_20261202d.json` 这份 15 条透明日志的树头已打进比特币 **区块 978436**，区块时间
+2026-12-02 05:25:36 UTC，区块默克尔根 `33bd4f6b…`，与证明里被见证的消息逐字节相同。
 
-现在状态：**已提交并被受理，等待比特币确认。** 让它变成"完成的时间锚"需要跑 `ots upgrade`，那要有出块；这里没跑。
+证明 `mlog_head_20261202d.json.ots`（1,671 B，sha256 `5cf67f12…`）是**完整序列**：从文件摘要
+出发，每一步 append/sha256 都落到那个等于区块默克尔根的节点。此前 669 B 的提交版（`085ec37d…`）
+已被 `ots upgrade` 就地改写成这条直通 978436 的完整链。
 
-受理的日历（`ots info` 原文）：
+**不需要比特币节点也能验**：`python anchor_verify.py --dir .` 七条全过才打印 `STATUS ANCHORED`；
+其中 V5–V7 用 blockstream.info 取 80 字节区块头，本地双 SHA256 核头部哈希，再把头里解出的默克尔根
+与证明里被见证的消息逐字节比对。`ots verify` 要连 Bitcoin Core，所以没有走那条路。
 
-```
-Calendar https://alice.btc.calendar.opentimestamps.org: Pending confirmation in Bitcoin blockchain
-Calendar https://btc.calendar.catallaxy.com: Pending confirmation in Bitcoin blockchain
-Calendar https://finney.calendar.eternitywall.com: Pending confirmation in Bitcoin blockchain
-```
+**证明的是**：树头字节在 978436 出块前已进链，任何人（包括操作者）不能倒填、不能换头。
 
-## 这能证明什么、不能证明什么
-
-- 能证明**这个头不是我事后挑的**：摘要在提交时交给了项目外的第三方，对方的回件带签名。
-- 不能证明日志内容为真、不能证明任何一道门通过、也不能证明有任何人独立复核过。时间戳锚定的是一个字节串，不是一个主张。
-- 现在**还不算**抗篡改：未确认之前，证据依赖日历的签名，日历理论上可以倒填时间。所以这份证明要等比特币升级后才够格叫外部时间锚。
-- 正因为如此，`STATUS_20261202.md` 里的外部时间锚仍然是 **0**。这一页是提交记录，不是完成的锚，我不会改标签。
-
-## 以后怎么复核
-
-```
-python anchor_check.py --dir .
-ots upgrade mlog_head_20261202d.json.ots
-ots verify  mlog_head_20261202d.json.ots
-```
+**证明不了的**：日志内容为真、任何一道门通过、有外人参与。**时间戳锚的是一个字节串，不是一个主张**。
+判定口径不变：全绿 0 件、G11 0/24、独立见证人 0。

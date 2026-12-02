@@ -39,11 +39,15 @@ ITEMS_LOCAL = [
     ("scale_bench",        ["scale_bench.py"],                                  "1e6 条规模：根/证明/一致性仍成立"),
     ("unlock_plan_selftest", ["unlock_plan.py", "--selftest"],                  "解锁路径 U1–U6 判据自测"),
     ("outsider_kit_selftest", ["outsider_kit.py", "--selftest"],                "第三方最小包：包内自验、空签字件必判红"),
-    ("outsider_return_selftest", ["outsider_return.py", "--selftest"],          "交回件判器：错位/篡改/未签 六例必判红")
+    ("outsider_return_selftest", ["outsider_return.py", "--selftest"],          "交回件判器：错位/篡改/未签 六例必判红"),
+    ("anchor_check",       ["anchor_check.py", "--dir", "."],                   "时间戳记录五条：头/证明哈希、链上证明、文档写区块号、边界句")
 ]
 
-NET_ITEM = ("link_recheck", ["link_check.py", "--links", "COMPETITOR_LINKS_20261202.json",
-                             "--out", "LINK_RECHECK_RUN.json"], "88 条引用今日直达")
+NET_ITEMS = [
+    ("link_recheck", ["link_check.py", "--links", "COMPETITOR_LINKS_20261202.json",
+                      "--out", "LINK_RECHECK_RUN.json"], "88 条引用今日直达"),
+    ("anchor_verify", ["anchor_verify.py", "--dir", "."],                      "比特币锚七条：证明→默克尔根→区块头→哈希"),
+]
 
 
 def run_one(d, key, cmd):
@@ -88,7 +92,7 @@ def main():
         print("SELFTEST %d/%d" % (good, len(cases)))
         sys.exit(0 if good == len(cases) else 1)
 
-    items = list(ITEMS_LOCAL) + ([NET_ITEM] if a.with_network else [])
+    items = list(ITEMS_LOCAL) + (list(NET_ITEMS) if a.with_network else [])
     results = [run_one(a.dir, k, c) for k, c, _ in items]
     labels = {k: lbl for k, c, lbl in items}
     for r in results:

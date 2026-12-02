@@ -8,7 +8,7 @@
 | C2 | Merkle consistency proof between two tree sizes | 8→12、12→15 两段一致性证明各节点逐层校验 True；自测含 fr==旧根 负向投毒 | [RFC 9162 §2.1.4](https://www.rfc-editor.org/rfc/rfc9162.html) | aligned |
 | C3 | Public tree head, readable without credentials | 头文件 444 B，落在公开仓，匿名 raw 可取 | [Rekor log API](https://rekor.sigstore.dev/api/v1/log) | partial |
 | C4 | Witness cosigning of tree heads | Ed25519 自测 7/7（含五条投毒）；拿错头验签 FAIL exit 1（负向） | [Sigsum](https://www.sigsum.org/)<br>[witness.dev](https://witness.dev/docs/) | partial |
-| C5 | External time anchoring of the head | 无 | [OpenTimestamps](https://opentimestamps.org/)<br>[FreeTSA (RFC 3161)](https://freetsa.org/)<br>[RFC 3161 TSP](https://datatracker.ietf.org/doc/html/rfc3161) | gap |
+| C5 | External time anchoring of the head | 树头打进比特币区块 978436（2026-12-02 05:25:36 UTC，merkle root 33bd4f6b…）；anchor_verify.py 七条：证明可解、根=文件 sha256、被见证消息 32 B、区块头取自 blockstream、头部 dSHA256=区块哈希、头内根=被见证消息；不依赖本地比特币节点；anchor_check.py 五条防记录被改口径（自测 5/5，含两处投毒） | [OpenTimestamps](https://opentimestamps.org/)<br>[FreeTSA (RFC 3161)](https://freetsa.org/)<br>[RFC 3161 TSP](https://datatracker.ietf.org/doc/html/rfc3161) | aligned |
 | C6 | One-command reproducible audit | run_all 离线 18/18、带网 19/19 PASS；缺脚本记 FAIL 不跳过；GitHub 托管 Ubuntu 干净检出跑同一条命令；云主机按线上文件逐件补齐后同结果 | [in-toto-verify CLI](https://in-toto.readthedocs.io/en/latest/command-line-tools/in-toto-verify.html)<br>[slsa-verifier](https://github.com/slsa-framework/slsa-verifier) | aligned |
 | C7 | Poison/negative testing of one's own checks | 判器 58/58、看板 15/15+5/5、README 6/6+5/5、日志 17/17、见证 7/7；核验器随机破坏 200 次：判红 200、放过 0、崩溃 0 | [OpenID conformance programme](https://openid.net/openid4vp-and-openid4vci-conformance-tests-are-complete-and-open-for-self-certification/)<br>[W3C VC API issuer test suite](https://w3c-ccg.github.io/vc-api-issuer-test-suite/) | aligned |
 | C8 | Reproduction by an unrelated party | 跨机 6 次全绿，但每次都是同一操作者 | [OpenSSF Scorecard viewer](https://scorecard.dev/viewer/) | gap |
@@ -25,6 +25,6 @@
 
 ## 结论
 
-mandatory 三项 C5 / C8 / C9 全为 gap：无外部时间锚、无无关系第三方复现、无真人签字。其余 aligned 只说明机制形态对齐，不构成对外主张。
+mandatory 三项 C5 / C8 / C9 中 C5 已 aligned（比特币区块 978436），C8、C9 仍为 gap：无无关系第三方复现、无真人签字。时间锚只证明树头何时存在，不证明任何门通过。
 
 全绿件数 0、G11 0/24、见证人 0、时间锚 0 —— 矩阵不改变验收结论。

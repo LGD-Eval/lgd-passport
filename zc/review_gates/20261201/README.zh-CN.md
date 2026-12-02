@@ -25,7 +25,7 @@
 git clone --depth 1 https://github.com/zhaoxinghua09-cell/lgd-passport
 cd lgd-passport/zc/review_gates/20261201
 python run_all.py --dir .                  # 17 项，不联网  -> PASS 17/17
-python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 22/22
+python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 24/24
 ```
 
 覆盖：判器 58 例投毒自测、Merkle 日志算法 17 项、见证工具 7 项、看板自检 5 项、链接复核器 3 项、公开名册复算（`all_green=0`、`REFUSE`）、size=15 日志的包含证明 + 前缀根 + RFC 9162 一致性证明离线复验。
@@ -39,12 +39,13 @@ python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 22/22
 - **公开名册**（`registry_20261201.json` + `verify_registry.py`）：逐件逐门布尔、分级、缺哪门，复算器拒绝虚抬分数。
 - **看板页**（`看板_全量_20261202.html`）：零外链、零脚本、内联 SVG，数字与名册对齐，每个图形元素带可读标签；`board_check.py` 逐条复核，数字漂移即红。
 - **别人的机器上的 CI**（`.github/workflows/review-gates.yml`）：每次推 `main` 都在 GitHub 托管 Ubuntu 上跑一遍 `run_all.py`。那是我管不到的机器上的自动化，能说明这些脚本在干净检出上同样跑得出读数；**它不是外人，也不算外人证据**。
+- **外部时间锚**（`mlog_head_20261202d.json.ots`）：15 条树头已打进比特币 **区块 978436**（2026-12-02 05:25:36 UTC，默克尔根 `33bd4f6b…`）。`anchor_verify.py` 不用比特币节点重走整条链——证明 → 默克尔根 → 公共浏览器取 80 字节区块头 → 双 SHA256 等于区块哈希——七条全过才打印 `STATUS ANCHORED`。
 - **引用真实性**（`link_check.py`）：88 条竞品链接在 2026-12-02 同机复抓：首次 **77 / 88**，09:41 CST **82 / 88**，09:49 CST **83 / 88** —— 限流和缓存一松，链接就回来了。这个数按小时、按机器都会变，所以日期、时刻、主机是这条结论的一部分，不是脚注。**不换 token 凑命中**。
 
 ## 这个目录不证明什么
 
 - 没有外部见证人签过任何树头（witnesses = 0）；
-- 没有第三方时间锚（没有 OpenTimestamps、没有 RFC 3161）；
+- 有一条比特币时间戳，但它锚的是**一个字节串，不是一个主张**：不能说明任何一道门通过、任何一件全绿、或有人看过。也没有第二个独立时间源（没有 RFC 3161）；
 - 没有一件全绿，结论仍是 `REFUSE`。
 
 换一台机器自己跑，只能记作跨机复核，不能记作第三方验收。`OPERATOR_20261202.json` 里 witnesses 保持为空，不拿熟人名字去填。
@@ -56,6 +57,7 @@ python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 22/22
 | `run_all.py` | 一条命令跑完全部可复算项 |
 | `STATUS_20261202.md` / `.html` | 同一批数字的一页版，`build_status.py` 从源 JSON 生成，`status_check.py` 逐个回算，漂了就判红 |
 | `outsider_verify.py` | 单文件、只用标准库，陌生人可直接跑：重算根、证明与前缀根，并写出带机器与文件哈希的回执 |
+| `anchor_verify.py` / `TIMESTAMP_20261202.md` | 证明并记录比特币锚（区块 978436）；`anchor_check.py` 防这份记录被改口径 |
 | `referenced_files_check.py` | 文档里点名的每个文件都必须真的存在 |
 | `fuzz_verify.py` | 对核验器做 200 次随机破坏：每次都要判红、且不许崩 |
 | `mlog_cross.py` | 第二套独立实现（金字塔归并 vs 对半切），四代日志重算根、证明与前缀根 |

@@ -47,7 +47,7 @@ def check(d):
     ids = all(r["id"] in page for r in m["rows"])
     verd = all(r["verdict"] in page for r in m["rows"])
     ref = ("REFUSE" in page) and ("all-green 0" in page) and ("G11 0/24" in page) and \
-          ("witnesses 0" in page) and ("anchors 0" in page)
+          ("witnesses 0" in page) and ("anchors %d" % m.get("anchor", {}).get("count", 0) in page)
     res.append({"id": "P3_numbers_and_verdict", "ok": nums and ids and verd and ref,
                 "detail": "计数=%s；11 个 id=%s；判词原文=%s；结论与零值=%s" % (nums, ids, verd, ref)})
 

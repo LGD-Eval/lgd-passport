@@ -25,7 +25,7 @@ Tiers: A 0 / B 1 / C 2 / D 21. Self-provable cells 83 of 204; 72 cells (G5/G10/G
 git clone --depth 1 https://github.com/zhaoxinghua09-cell/lgd-passport
 cd lgd-passport/zc/review_gates/20261201
 python run_all.py --dir .                    # 17 checks, offline  -> PASS 17/17
-python run_all.py --dir . --with-network     # + 88 citation links -> PASS 22/22
+python run_all.py --dir . --with-network     # + 88 citation links -> PASS 24/24
 ```
 
 What that run covers: the gate checker's own 58 poisoned cases, the Merkle log algorithm (17), the witness tool (7), the board self-check (5), the link checker (3), the public registry recomputation (`all_green=0`, `REFUSE`), and an offline verification of the size-15 log (inclusion + prefix roots + RFC 9162 consistency proof).
@@ -39,12 +39,13 @@ A single missing script is reported as FAIL, not skipped. An empty result set is
 - **Public registry** (`registry_20261201.json` + `verify_registry.py`): per-item gate booleans, tier, missing gates, and a recomputation that refuses to inflate any score.
 - **Board page** (`看板_全量_20261202.html`): no external links, no scripts, inline SVG only, numbers tied to the registry, accessibility labels on every element. `board_check.py` re-checks all of that and turns red if any number drifts from the data.
 - **CI on a foreign machine** (`.github/workflows/review-gates.yml`): every push to `main` runs `run_all.py` on GitHub-hosted Ubuntu. That is automation on infrastructure I do not own — it shows the scripts reproduce elsewhere from a clean checkout; it is **not** a human outsider, and it is not counted as one.
+- **External time anchor** (`mlog_head_20261202d.json.ots`): the size-15 head was stamped into Bitcoin **block 978436** (2026-12-02 05:25:36 UTC, merkle root `33bd4f6b…`). `anchor_verify.py` re-checks the chain without a Bitcoin node — proof → merkle root → 80-byte header from a public explorer → double-SHA256 equals the block hash — seven checks, `STATUS ANCHORED` only if all pass.
 - **Citation reality** (`link_check.py`): 88 competitor links re-fetched on 2026-12-02, same host: **77 of 88** at the first run, **82 of 88** at 09:41 CST, **83 of 88** at 09:49 CST — links return as rate limits and caches shift. The count drifts by hours and by host, so the date, the time and the host are part of the claim, not footnotes to it. Tokens are never swapped to manufacture a hit.
 
 ## What this directory does not prove
 
 - No external witness has signed a head (witnesses = 0).
-- No third-party time anchor exists (no OpenTimestamps, no RFC 3161).
+- One Bitcoin timestamp is anchored, but it anchors **a byte string, not a claim**: it does not show that any gate passed, that any row is green, or that anyone else looked. There is no second, independent time source (no RFC 3161).
 - No item is fully green, and the verdict stays `REFUSE`.
 
 A self-run on another machine is recorded as a cross-machine recheck, never as third-party validation. `OPERATOR_20261202.json` keeps the witness list empty rather than filling it with a friendly name.
@@ -57,6 +58,7 @@ A self-run on another machine is recorded as a cross-machine recheck, never as t
 | `STATUS_20261202.md` / `.html` | the same numbers on one page, generated from the source JSON by `build_status.py`; `status_check.py` recomputes every figure and fails on drift |
 | `capability_matrix.py` / `CAPABILITY_MATRIX_20261202.md` | 12 capabilities vs. competitor sources, three verdicts |
 | `matrix_page_check.py` / `能力矩阵_20261202.html` | capability page: zero external refs, numbers match data |
+| `anchor_verify.py` / `TIMESTAMP_20261202.md` | prove and document the Bitcoin anchor (block 978436); `anchor_check.py` keeps the record from drifting |
 | `standards_check_v5.py` | the G1–G12 checker (58 poisoned cases in `--selftest`) |
 | `mlog.py`, `witness.py` | log algorithm (cached tree; O(log n) per proof) and witness tool, each with its own poisoned tests |
 | `referenced_files_check.py` | every file named in the READMEs and the matrix must actually exist |

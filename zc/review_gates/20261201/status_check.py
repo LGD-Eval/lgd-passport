@@ -31,6 +31,10 @@ def rebuild(d):
             raise SystemExit("STALE 回执读数已变（%s 现为 %s/%s %s），页需重生成" % (
                 v["file"], got.get("passed"), got.get("total"), got.get("result")))
     hit = sum(1 for x in links if x.get("status") == 200 and x.get("content_matched"))
+    avp = os.path.join(d, "ANCHOR_VERIFY_20261202.json")
+    av = json.load(open(avp, encoding="utf-8")) if os.path.exists(avp) else None
+    anchor_ok = bool(av) and (av.get("summary") or {}).get("status") == "ANCHORED"
+    anchor_block = (av.get("summary") or {}).get("bitcoin_block") if anchor_ok else None
     v = reg["verdict"]["result"] if isinstance(reg["verdict"], dict) else reg["verdict"]
     return {
         "verdict": v,
@@ -44,6 +48,7 @@ def rebuild(d):
         "links": (len(links), hit),
         "run_all": (rec["run_all"]["passed"], rec["run_all"]["total"], rec["run_all"]["result"]),
         "run_all_net": (rec["run_all_net"]["passed"], rec["run_all_net"]["total"], rec["run_all_net"]["result"]),
+        "anchor": (1 if anchor_ok else 0, anchor_block),
     }
 
 
@@ -68,6 +73,8 @@ def check(d):
     has("可自证三数", "可自证 %d 格已绿 %d，须外人 %d" % r["cells"])
     has("名册件数", "名册 %d 件" % r["items"])
     has("名册件数(公开)", "公开名册 %d 件" % r["items"])
+    n, b = r["anchor"]
+    has("时间锚", ("时间锚 %d（比特币区块 %s）" % (n, b)) if n else "时间锚 0")
     has("复算离线", "%d/%d %s" % r["run_all"])
     has("复算带网", "%d/%d %s" % r["run_all_net"])
 

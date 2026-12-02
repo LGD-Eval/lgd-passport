@@ -52,6 +52,10 @@ def build(d):
     gap = L(d, "GAP_ACTIONS_20261202.json")
     links = L(d, "COMPETITOR_LINKS_20261202.json")
     rech = L(d, "LINK_RECHECK_RUN.json", required=False)
+    av = L(d, "ANCHOR_VERIFY_20261202.json", required=False)
+    # 时间锚只认 anchor_verify.py 的联网结论；它没跑过或没 ANCHORED 就是 0。
+    anchor_ok = bool(av) and (av.get("summary") or {}).get("status") == "ANCHORED"
+    anchor_block = (av.get("summary") or {}).get("bitcoin_block") if anchor_ok else None
 
     hit = sum(1 for x in links if x.get("status") == 200 and x.get("content_matched"))
     n_links = len(links)
@@ -71,7 +75,13 @@ def build(d):
         "registry_items": len(reg["items"]),
         "links": (n_links, hit),
         "recheck": counts,
+        "anchor": (1 if anchor_ok else 0, anchor_block),
     }
+
+def anchor_phrase(s):
+    n, b = s["anchor"]
+    return ("时间锚 %d（比特币区块 %s）" % (n, b)) if n else "时间锚 0"
+
 
 def render_md(s):
     g = s["gates"]
@@ -87,7 +97,7 @@ def render_md(s):
         "",
         "## 结论",
         "",
-        "**%s** —— 全绿 0 件、G11 0/24、见证人 0、时间锚 0。" % s["verdict"],
+        "**%s** —— 全绿 0 件、G11 0/24、见证人 0、%s。" % (s["verdict"], anchor_phrase(s)),
         ("判定理由：%s" % s["verdict_reason"]) if s["verdict_reason"] else "",
         "",
         "## 台账与门",
@@ -137,7 +147,7 @@ def render_html(s):
         '<h1 style="font-size:20px;margin:0 0 4px">状态页（自动生成）</h1>',
         '<p style="font-size:13px;color:#555">生成日期 %s｜判据源 <code>zc/review_gates/20261201</code></p>' % s["when"],
         '<h2 style="font-size:15px">结论</h2>',
-        '<p><strong>%s</strong> —— 全绿 0 件、G11 0/24、见证人 0、时间锚 0。</p>' % s["verdict"],
+        '<p><strong>%s</strong> —— 全绿 0 件、G11 0/24、见证人 0、%s。</p>' % (s["verdict"], anchor_phrase(s)),
         '<h2 style="font-size:15px">台账与门</h2>',
         '<p>台账 %d 行 / 已发出 %d / 十二门全绿 <strong>%d</strong>；分级 A %d / B %d / C %d / D %d；缺口 %d 格；可自证 %d 格已绿 %d，须外人 %d；公开名册 %d 件。</p>' % (
             s["ledger"][0], s["ledger"][1], s["ledger"][2], s["tiers"].get("A", 0), s["tiers"].get("B", 0),

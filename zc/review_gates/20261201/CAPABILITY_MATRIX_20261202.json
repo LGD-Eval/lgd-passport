@@ -1,17 +1,27 @@
 {
-  "schema": "lgd-capability-matrix/1",
+  "anchor": {
+    "bitcoin_block": 978436,
+    "count": 1,
+    "source": "TIMESTAMP_20261202.md"
+  },
+  "counts": {
+    "aligned": 7,
+    "gap": 2,
+    "partial": 3,
+    "rows": 12
+  },
   "generated_at": "2026-12-02",
-  "subject": "lgd-passport zc/review_gates/20261201 @ main",
-  "method": "每一项能力 = 我们仓里能跑出读数的产物 + 竞品侧一条实测可达的公开依据（URL 取自 COMPETITOR_LINKS_20261202.json 88 条内；同一批数据在 2026-12-02 重新生成过一次，旧行保留原判词不改）。判词只有三档：aligned（有产物且有读数）/ partial（有产物但缺一环）/ gap（无产物）。",
   "mandatory": [
     "C5",
     "C8",
     "C9"
   ],
+  "method": "每一项能力 = 我们仓里能跑出读数的产物 + 竞品侧一条实测可达的公开依据（URL 取自 COMPETITOR_LINKS_20261202.json 88 条内；同一批数据在 2026-12-02 重新生成过一次，旧行保留原判词不改）。判词只有三档：aligned（有产物且有读数）/ partial（有产物但缺一环）/ gap（无产物）。",
   "rows": [
     {
-      "id": "C1",
       "capability": "Append-only Merkle log with inclusion proof",
+      "id": "C1",
+      "note": "对齐的是机制，量级不对齐：我们是 15 条的单运营方日志，Trillian 是工业级多租户。",
       "ours": {
         "artifacts": [
           "mlog.py",
@@ -32,12 +42,12 @@
           "url": "https://github.com/google/trillian"
         }
       ],
-      "verdict": "aligned",
-      "note": "对齐的是机制，量级不对齐：我们是 15 条的单运营方日志，Trillian 是工业级多租户。"
+      "verdict": "aligned"
     },
     {
-      "id": "C2",
       "capability": "Merkle consistency proof between two tree sizes",
+      "id": "C2",
+      "note": "第一版漏核 fr==旧根 被投毒抓出后修好，现为 17/17。",
       "ours": {
         "artifacts": [
           "mlog.py",
@@ -51,12 +61,12 @@
           "url": "https://www.rfc-editor.org/rfc/rfc9162.html"
         }
       ],
-      "verdict": "aligned",
-      "note": "第一版漏核 fr==旧根 被投毒抓出后修好，现为 17/17。"
+      "verdict": "aligned"
     },
     {
-      "id": "C3",
       "capability": "Public tree head, readable without credentials",
+      "id": "C3",
+      "note": "头是公开的，但没有对外广播、没有外部监视方订阅，等于只有自己在看。",
       "ours": {
         "artifacts": [
           "mlog_latest.txt",
@@ -70,12 +80,12 @@
           "url": "https://rekor.sigstore.dev/api/v1/log"
         }
       ],
-      "verdict": "partial",
-      "note": "头是公开的，但没有对外广播、没有外部监视方订阅，等于只有自己在看。"
+      "verdict": "partial"
     },
     {
-      "id": "C4",
       "capability": "Witness cosigning of tree heads",
+      "id": "C4",
+      "note": "工具齐、能验真伪，但签名方是我自己；没有外部见证人等于没有见证。",
       "ours": {
         "artifacts": [
           "witness.py",
@@ -95,15 +105,20 @@
           "url": "https://witness.dev/docs/"
         }
       ],
-      "verdict": "partial",
-      "note": "工具齐、能验真伪，但签名方是我自己；没有外部见证人等于没有见证。"
+      "verdict": "partial"
     },
     {
-      "id": "C5",
       "capability": "External time anchoring of the head",
+      "id": "C5",
+      "note": "锚的是树头字节串，不是「门通过了」这个主张；只有一条比特币时间源，没有第二个独立时间源（无 RFC 3161）。",
       "ours": {
-        "artifacts": [],
-        "measured": "无"
+        "artifacts": [
+          "mlog_head_20261202d.json.ots",
+          "TIMESTAMP_20261202.md",
+          "anchor_verify.py",
+          "anchor_check.py"
+        ],
+        "measured": "树头打进比特币区块 978436（2026-12-02 05:25:36 UTC，merkle root 33bd4f6b…）；anchor_verify.py 七条：证明可解、根=文件 sha256、被见证消息 32 B、区块头取自 blockstream、头部 dSHA256=区块哈希、头内根=被见证消息；不依赖本地比特币节点；anchor_check.py 五条防记录被改口径（自测 5/5，含两处投毒）"
       },
       "reference": [
         {
@@ -119,12 +134,12 @@
           "url": "https://datatracker.ietf.org/doc/html/rfc3161"
         }
       ],
-      "verdict": "gap",
-      "note": "竞品都有第三方时间戳；我们一条都没有，所以「什么时候就存在」目前只能由我说。"
+      "verdict": "aligned"
     },
     {
-      "id": "C6",
       "capability": "One-command reproducible audit",
+      "id": "C6",
+      "note": "形态与这两个工具同类：给一条命令，别人自己跑出读数。",
       "ours": {
         "artifacts": [
           "run_all.py",
@@ -143,12 +158,12 @@
           "url": "https://github.com/slsa-framework/slsa-verifier"
         }
       ],
-      "verdict": "aligned",
-      "note": "形态与这两个工具同类：给一条命令，别人自己跑出读数。"
+      "verdict": "aligned"
     },
     {
-      "id": "C7",
       "capability": "Poison/negative testing of one's own checks",
+      "id": "C7",
+      "note": "竞品靠外部测试套；我们自建投毒，性质更接近「自己给自己出题」，可信度低于第三方套件。",
       "ours": {
         "artifacts": [
           "standards_check_v5.py",
@@ -170,12 +185,12 @@
           "url": "https://w3c-ccg.github.io/vc-api-issuer-test-suite/"
         }
       ],
-      "verdict": "aligned",
-      "note": "竞品靠外部测试套；我们自建投毒，性质更接近「自己给自己出题」，可信度低于第三方套件。"
+      "verdict": "aligned"
     },
     {
-      "id": "C8",
       "capability": "Reproduction by an unrelated party",
+      "id": "C8",
+      "note": "竞品把读数交给独立扫描器；我们的「跨机」是同一个人换台机器，明确不算外人实测。",
       "ours": {
         "artifacts": [
           "CROSSENV_RUN_20261202.json",
@@ -189,12 +204,12 @@
           "url": "https://scorecard.dev/viewer/"
         }
       ],
-      "verdict": "gap",
-      "note": "竞品把读数交给独立扫描器；我们的「跨机」是同一个人换台机器，明确不算外人实测。"
+      "verdict": "gap"
     },
     {
-      "id": "C9",
       "capability": "Independent human sign-off",
+      "id": "C9",
+      "note": "有验收器、没有验收人。这一格只能由外部专家填，工具替不了。",
       "ours": {
         "artifacts": [
           "expert_sign_check.py",
@@ -208,12 +223,12 @@
           "url": "https://openid.net/certification/"
         }
       ],
-      "verdict": "gap",
-      "note": "有验收器、没有验收人。这一格只能由外部专家填，工具替不了。"
+      "verdict": "gap"
     },
     {
-      "id": "C10",
       "capability": "Public machine-readable registry + independent verifier",
+      "id": "C10",
+      "note": "形态对齐（名册 + 消费者可复算），内容规模远小于 bestpractices 的项目库。",
       "ours": {
         "artifacts": [
           "registry_20261201.json",
@@ -228,12 +243,12 @@
           "url": "https://www.bestpractices.dev/en/projects"
         }
       ],
-      "verdict": "aligned",
-      "note": "形态对齐（名册 + 消费者可复算），内容规模远小于 bestpractices 的项目库。"
+      "verdict": "aligned"
     },
     {
-      "id": "C11",
       "capability": "Gated sample-size denominators (no invented denominators)",
+      "id": "C11",
+      "note": "分母口径守住了，但 9 件 S5/S9 压根没跑，所以多数格是「该跑未跑」，不是「跑了没绿」。",
       "ours": {
         "artifacts": [
           "universe_align.py",
@@ -248,12 +263,12 @@
           "url": "https://www.bestpractices.dev/en/projects.json"
         }
       ],
-      "verdict": "partial",
-      "note": "分母口径守住了，但 9 件 S5/S9 压根没跑，所以多数格是「该跑未跑」，不是「跑了没绿」。"
+      "verdict": "partial"
     },
     {
-      "id": "C12",
       "capability": "Algorithm-agnostic re-derivation of published hashes",
+      "id": "C12",
+      "note": "CT 生态本来就有多方独立验证者；我们做到的是「自己换一套归并算法重算同一批哈希」，仍是同一个人在做，不等于外部复核。",
       "ours": {
         "artifacts": [
           "mlog_cross.py",
@@ -271,16 +286,11 @@
           "url": "https://github.com/google/trillian"
         }
       ],
-      "verdict": "aligned",
-      "note": "CT 生态本来就有多方独立验证者；我们做到的是「自己换一套归并算法重算同一批哈希」，仍是同一个人在做，不等于外部复核。"
+      "verdict": "aligned"
     }
   ],
+  "schema": "lgd-capability-matrix/1",
+  "subject": "lgd-passport zc/review_gates/20261201 @ main",
   "verdict": "REFUSE",
-  "verdict_reason": "mandatory 三项 C5 / C8 / C9 全为 gap：无外部时间锚、无无关系第三方复现、无真人签字。其余 aligned 只说明机制形态对齐，不构成对外主张。",
-  "counts": {
-    "aligned": 6,
-    "partial": 3,
-    "gap": 3,
-    "rows": 12
-  }
+  "verdict_reason": "mandatory 三项 C5 / C8 / C9 中 C5 已 aligned（比特币区块 978436），C8、C9 仍为 gap：无无关系第三方复现、无真人签字。时间锚只证明树头何时存在，不证明任何门通过。"
 }
