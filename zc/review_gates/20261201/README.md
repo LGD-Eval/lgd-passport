@@ -76,6 +76,7 @@ A self-run on another machine is recorded as a cross-machine recheck, never as t
 | `RECEIPT_22_20261202.md`, `RECEIPT_23_20261202.md` | batch receipts with byte counts and hashes |
 | `CROSSENV*` | cross-machine rechecks (same operator, different host — not outsiders) |
 | `SEVEN_SUITES_20261202.md` / `.json` | our verifiers run as the external verifier on a third party's published corpus: 7 suites, 287 cases, 0 disagreements |
+| `run_suites.py` / `SUITES_ALL_20261202.json` | all seven suites in one pass, one printed line, and a `--selftest` that catches a verifier which always passes |
 | `anchoredchain_verify.py`, `jcs_verify.py`, `sigcov_verify.py`, `cardreceipt_verify.py`, `evidencestate_verify.py`, `traceanchor_verify.py` | one verifier per external suite; none imports the suite's reference implementation |
 
 ## Being judged by someone else's corpus

@@ -76,6 +76,7 @@ python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 25/25
 | `RECEIPT_22_20261202.md`、`RECEIPT_23_20261202.md` | 批次回执（逐件字节与哈希） |
 | `CROSSENV*` | 跨机复核（同一操作者、另一台机器，不是外人） |
 | `SEVEN_SUITES_20261202.md` / `.json` | 我方核验器以「外部核验器」身份跑别人公开语料：7 套件、287 例、0 分歧 |
+| `run_suites.py` / `SUITES_ALL_20261202.json` | 七套件一次跑完、只打一行；`--selftest` 专抓「永远通过」的假验器 |
 | `anchoredchain_verify.py`、`jcs_verify.py`、`sigcov_verify.py`、`cardreceipt_verify.py`、`evidencestate_verify.py`、`traceanchor_verify.py` | 一个外部套件一个核验器；都不 import 对方参考实现 |
 
 ## 让别人家的语料来判我们
