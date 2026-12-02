@@ -36,7 +36,7 @@ A single missing script is reported as FAIL, not skipped. An empty result set is
 - **Witness tooling** (`witness.py`): Ed25519 signing of a tree head, five classes of poisoned input rejected, three-step HOWTO for an outsider.
 - **Public registry** (`registry_20261201.json` + `verify_registry.py`): per-item gate booleans, tier, missing gates, and a recomputation that refuses to inflate any score.
 - **Board page** (`看板_全量_20261202.html`): no external links, no scripts, inline SVG only, numbers tied to the registry, accessibility labels on every element. `board_check.py` re-checks all of that and turns red if any number drifts from the data.
-- **Citation reality** (`link_check.py`): 88 competitor links re-fetched today; 76 still reachable with the registered token, 1 lost to anonymous rate limiting, 5 unreachable for site-side reasons (403/404/503). Tokens are never swapped to manufacture a hit.
+- **Citation reality** (`link_check.py`): 88 competitor links re-fetched today: **77 of 88** match the registered token (76 that were already hits, plus 1 that now resolves — `sum.golang.org`). 1 previously-counted link is lost to anonymous rate limiting, 5 are unreachable for site-side reasons (403/404/503). Tokens are never swapped to manufacture a hit.
 
 ## What this directory does not prove
 
