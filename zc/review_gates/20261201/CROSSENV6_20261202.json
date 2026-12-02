@@ -1,0 +1,36 @@
+{
+  "schema": "lgd-crossenv/1",
+  "run_at": "2026-12-02T00:00:00+08:00",
+  "operator": "zhaoxinghua09-cell (same operator, other machine) — NOT an independent third party",
+  "host": "cloud Linux / Python 3.12.11, fresh anonymous clone",
+  "clone": "https://github.com/zhaoxinghua09-cell/lgd-passport.git (depth 1, public, no credentials)",
+  "head": "e342b7d",
+  "dir_files": 87,
+  "results": {
+    "readme_check": {
+      "result": "PASS",
+      "passed": 6,
+      "checks": 6
+    },
+    "run_all_offline": {
+      "result": "PASS",
+      "passed": 8,
+      "checks": 8
+    },
+    "readme_check_selftest": {
+      "result": "5/5"
+    }
+  },
+  "new_in_this_round": [
+    "readme_check.py",
+    "README_CHECK_20261202.md",
+    "RUN_ALL_20261202_v2.json"
+  ],
+  "fixes": [
+    "README citation count corrected 76 -> 77/88 (sum.golang.org newly reachable)",
+    "readme_check R3 widened to accept labeled tier form",
+    "readme_check R6 scans body only (tone-discipline section mentions banned words by design)",
+    "selftest poison for banned words moved from file tail to body head"
+  ],
+  "acceptance_unchanged": "REFUSE — all-green releases 0, G11 0/24, witnesses 0, third-party time anchors 0"
+}
