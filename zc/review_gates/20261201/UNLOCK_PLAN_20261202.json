@@ -1,0 +1,1611 @@
+{
+ "items": [
+  {
+   "id": "OUT-20261124-01",
+   "score": 5,
+   "remaining": 7,
+   "self": 4,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5"
+   ]
+  },
+  {
+   "id": "OUT-20261124-02",
+   "score": 4,
+   "remaining": 8,
+   "self": 5,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G7"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G7"
+   ]
+  },
+  {
+   "id": "OUT-20261124-03",
+   "score": 1,
+   "remaining": 11,
+   "self": 8,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G12",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G9"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G12",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G9"
+   ]
+  },
+  {
+   "id": "OUT-20261124-04",
+   "score": 5,
+   "remaining": 7,
+   "self": 4,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5"
+   ]
+  },
+  {
+   "id": "OUT-20261124-05",
+   "score": 4,
+   "remaining": 8,
+   "self": 5,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G7"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G7"
+   ]
+  },
+  {
+   "id": "OUT-20261124-06",
+   "score": 4,
+   "remaining": 8,
+   "self": 5,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G7"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G7"
+   ]
+  },
+  {
+   "id": "OUT-20261124-07",
+   "score": 5,
+   "remaining": 7,
+   "self": 4,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5"
+   ]
+  },
+  {
+   "id": "OUT-20261124-08",
+   "score": 4,
+   "remaining": 8,
+   "self": 5,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G8"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G8"
+   ]
+  },
+  {
+   "id": "OUT-20261124-09",
+   "score": 4,
+   "remaining": 8,
+   "self": 5,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G8"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G8"
+   ]
+  },
+  {
+   "id": "OUT-20261124-10",
+   "score": 4,
+   "remaining": 8,
+   "self": 5,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G8"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G8"
+   ]
+  },
+  {
+   "id": "OUT-20261124-11",
+   "score": 4,
+   "remaining": 8,
+   "self": 5,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G8"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G8"
+   ]
+  },
+  {
+   "id": "OUT-20261124-13",
+   "score": 7,
+   "remaining": 5,
+   "self": 2,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G7"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G5",
+    "G7"
+   ]
+  },
+  {
+   "id": "OUT-20261124-14",
+   "score": 7,
+   "remaining": 5,
+   "self": 2,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G7"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G5",
+    "G7"
+   ]
+  },
+  {
+   "id": "OUT-20261124-15",
+   "score": 10,
+   "remaining": 2,
+   "self": 0,
+   "out": 2,
+   "out_gates": [
+    "G11",
+    "G5"
+   ],
+   "self_gates": [],
+   "missing": [
+    "G11",
+    "G5"
+   ]
+  },
+  {
+   "id": "OUT-20261124-16",
+   "score": 11,
+   "remaining": 1,
+   "self": 0,
+   "out": 1,
+   "out_gates": [
+    "G11"
+   ],
+   "self_gates": [],
+   "missing": [
+    "G11"
+   ]
+  },
+  {
+   "id": "OUT-20261124-17",
+   "score": 9,
+   "remaining": 3,
+   "self": 1,
+   "out": 2,
+   "out_gates": [
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G3"
+   ],
+   "missing": [
+    "G11",
+    "G3",
+    "G5"
+   ]
+  },
+  {
+   "id": "OUT-20261126-01",
+   "score": 2,
+   "remaining": 10,
+   "self": 7,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ]
+  },
+  {
+   "id": "OUT-20261126-02",
+   "score": 2,
+   "remaining": 10,
+   "self": 7,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ]
+  },
+  {
+   "id": "OUT-20261126-03",
+   "score": 2,
+   "remaining": 10,
+   "self": 7,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ]
+  },
+  {
+   "id": "OUT-20261127-02",
+   "score": 1,
+   "remaining": 11,
+   "self": 8,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ]
+  },
+  {
+   "id": "OUT-20261127-04",
+   "score": 1,
+   "remaining": 11,
+   "self": 8,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ]
+  },
+  {
+   "id": "OUT-20261127-05",
+   "score": 1,
+   "remaining": 11,
+   "self": 8,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ]
+  },
+  {
+   "id": "OUT-20261127-06",
+   "score": 1,
+   "remaining": 11,
+   "self": 8,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ]
+  },
+  {
+   "id": "OUT-20261127-07",
+   "score": 1,
+   "remaining": 11,
+   "self": 8,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ]
+  }
+ ],
+ "ordered": [
+  {
+   "id": "OUT-20261124-16",
+   "score": 11,
+   "remaining": 1,
+   "self": 0,
+   "out": 1,
+   "out_gates": [
+    "G11"
+   ],
+   "self_gates": [],
+   "missing": [
+    "G11"
+   ]
+  },
+  {
+   "id": "OUT-20261124-15",
+   "score": 10,
+   "remaining": 2,
+   "self": 0,
+   "out": 2,
+   "out_gates": [
+    "G11",
+    "G5"
+   ],
+   "self_gates": [],
+   "missing": [
+    "G11",
+    "G5"
+   ]
+  },
+  {
+   "id": "OUT-20261124-17",
+   "score": 9,
+   "remaining": 3,
+   "self": 1,
+   "out": 2,
+   "out_gates": [
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G3"
+   ],
+   "missing": [
+    "G11",
+    "G3",
+    "G5"
+   ]
+  },
+  {
+   "id": "OUT-20261124-13",
+   "score": 7,
+   "remaining": 5,
+   "self": 2,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G7"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G5",
+    "G7"
+   ]
+  },
+  {
+   "id": "OUT-20261124-14",
+   "score": 7,
+   "remaining": 5,
+   "self": 2,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G7"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G5",
+    "G7"
+   ]
+  },
+  {
+   "id": "OUT-20261124-01",
+   "score": 5,
+   "remaining": 7,
+   "self": 4,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5"
+   ]
+  },
+  {
+   "id": "OUT-20261124-04",
+   "score": 5,
+   "remaining": 7,
+   "self": 4,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5"
+   ]
+  },
+  {
+   "id": "OUT-20261124-07",
+   "score": 5,
+   "remaining": 7,
+   "self": 4,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5"
+   ]
+  },
+  {
+   "id": "OUT-20261124-02",
+   "score": 4,
+   "remaining": 8,
+   "self": 5,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G7"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G7"
+   ]
+  },
+  {
+   "id": "OUT-20261124-05",
+   "score": 4,
+   "remaining": 8,
+   "self": 5,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G7"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G7"
+   ]
+  },
+  {
+   "id": "OUT-20261124-06",
+   "score": 4,
+   "remaining": 8,
+   "self": 5,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G7"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G7"
+   ]
+  },
+  {
+   "id": "OUT-20261124-08",
+   "score": 4,
+   "remaining": 8,
+   "self": 5,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G8"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G8"
+   ]
+  },
+  {
+   "id": "OUT-20261124-09",
+   "score": 4,
+   "remaining": 8,
+   "self": 5,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G8"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G8"
+   ]
+  },
+  {
+   "id": "OUT-20261124-10",
+   "score": 4,
+   "remaining": 8,
+   "self": 5,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G8"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G8"
+   ]
+  },
+  {
+   "id": "OUT-20261124-11",
+   "score": 4,
+   "remaining": 8,
+   "self": 5,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G8"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G8"
+   ]
+  },
+  {
+   "id": "OUT-20261126-01",
+   "score": 2,
+   "remaining": 10,
+   "self": 7,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ]
+  },
+  {
+   "id": "OUT-20261126-02",
+   "score": 2,
+   "remaining": 10,
+   "self": 7,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ]
+  },
+  {
+   "id": "OUT-20261126-03",
+   "score": 2,
+   "remaining": 10,
+   "self": 7,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ]
+  },
+  {
+   "id": "OUT-20261124-03",
+   "score": 1,
+   "remaining": 11,
+   "self": 8,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G12",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G9"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G12",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G9"
+   ]
+  },
+  {
+   "id": "OUT-20261127-02",
+   "score": 1,
+   "remaining": 11,
+   "self": 8,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ]
+  },
+  {
+   "id": "OUT-20261127-04",
+   "score": 1,
+   "remaining": 11,
+   "self": 8,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ]
+  },
+  {
+   "id": "OUT-20261127-05",
+   "score": 1,
+   "remaining": 11,
+   "self": 8,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ]
+  },
+  {
+   "id": "OUT-20261127-06",
+   "score": 1,
+   "remaining": 11,
+   "self": 8,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ]
+  },
+  {
+   "id": "OUT-20261127-07",
+   "score": 1,
+   "remaining": 11,
+   "self": 8,
+   "out": 3,
+   "out_gates": [
+    "G10",
+    "G11",
+    "G5"
+   ],
+   "self_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ],
+   "missing": [
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+   ]
+  }
+ ],
+ "per_gate": {
+  "G1": {
+   "out": 0,
+   "self": 21
+  },
+  "G2": {
+   "out": 0,
+   "self": 19
+  },
+  "G3": {
+   "out": 0,
+   "self": 20
+  },
+  "G4": {
+   "out": 0,
+   "self": 19
+  },
+  "G5": {
+   "out": 23,
+   "self": 0
+  },
+  "G6": {
+   "out": 0,
+   "self": 9
+  },
+  "G7": {
+   "out": 0,
+   "self": 14
+  },
+  "G8": {
+   "out": 0,
+   "self": 12
+  },
+  "G9": {
+   "out": 0,
+   "self": 6
+  },
+  "G10": {
+   "out": 21,
+   "self": 0
+  },
+  "G11": {
+   "out": 24,
+   "self": 0
+  },
+  "G12": {
+   "out": 0,
+   "self": 1
+  }
+ },
+ "gates": [
+  "G1",
+  "G2",
+  "G3",
+  "G4",
+  "G5",
+  "G6",
+  "G7",
+  "G8",
+  "G9",
+  "G10",
+  "G11",
+  "G12"
+ ],
+ "curve": [
+  {
+   "k": 1,
+   "cum_outside_acts": 1,
+   "item": "OUT-20261124-16",
+   "self_fixes": 0
+  },
+  {
+   "k": 2,
+   "cum_outside_acts": 2,
+   "item": "OUT-20261124-15",
+   "self_fixes": 0
+  },
+  {
+   "k": 3,
+   "cum_outside_acts": 3,
+   "item": "OUT-20261124-17",
+   "self_fixes": 1
+  },
+  {
+   "k": 4,
+   "cum_outside_acts": 4,
+   "item": "OUT-20261124-13",
+   "self_fixes": 2
+  },
+  {
+   "k": 5,
+   "cum_outside_acts": 5,
+   "item": "OUT-20261124-14",
+   "self_fixes": 2
+  },
+  {
+   "k": 6,
+   "cum_outside_acts": 6,
+   "item": "OUT-20261124-01",
+   "self_fixes": 4
+  },
+  {
+   "k": 7,
+   "cum_outside_acts": 7,
+   "item": "OUT-20261124-04",
+   "self_fixes": 4
+  },
+  {
+   "k": 8,
+   "cum_outside_acts": 8,
+   "item": "OUT-20261124-07",
+   "self_fixes": 4
+  },
+  {
+   "k": 9,
+   "cum_outside_acts": 9,
+   "item": "OUT-20261124-02",
+   "self_fixes": 5
+  },
+  {
+   "k": 10,
+   "cum_outside_acts": 10,
+   "item": "OUT-20261124-05",
+   "self_fixes": 5
+  },
+  {
+   "k": 11,
+   "cum_outside_acts": 11,
+   "item": "OUT-20261124-06",
+   "self_fixes": 5
+  },
+  {
+   "k": 12,
+   "cum_outside_acts": 12,
+   "item": "OUT-20261124-08",
+   "self_fixes": 5
+  },
+  {
+   "k": 13,
+   "cum_outside_acts": 13,
+   "item": "OUT-20261124-09",
+   "self_fixes": 5
+  },
+  {
+   "k": 14,
+   "cum_outside_acts": 14,
+   "item": "OUT-20261124-10",
+   "self_fixes": 5
+  },
+  {
+   "k": 15,
+   "cum_outside_acts": 15,
+   "item": "OUT-20261124-11",
+   "self_fixes": 5
+  },
+  {
+   "k": 16,
+   "cum_outside_acts": 16,
+   "item": "OUT-20261126-01",
+   "self_fixes": 7
+  },
+  {
+   "k": 17,
+   "cum_outside_acts": 17,
+   "item": "OUT-20261126-02",
+   "self_fixes": 7
+  },
+  {
+   "k": 18,
+   "cum_outside_acts": 18,
+   "item": "OUT-20261126-03",
+   "self_fixes": 7
+  },
+  {
+   "k": 19,
+   "cum_outside_acts": 19,
+   "item": "OUT-20261124-03",
+   "self_fixes": 8
+  },
+  {
+   "k": 20,
+   "cum_outside_acts": 20,
+   "item": "OUT-20261127-02",
+   "self_fixes": 8
+  },
+  {
+   "k": 21,
+   "cum_outside_acts": 21,
+   "item": "OUT-20261127-04",
+   "self_fixes": 8
+  },
+  {
+   "k": 22,
+   "cum_outside_acts": 22,
+   "item": "OUT-20261127-05",
+   "self_fixes": 8
+  },
+  {
+   "k": 23,
+   "cum_outside_acts": 23,
+   "item": "OUT-20261127-06",
+   "self_fixes": 8
+  },
+  {
+   "k": 24,
+   "cum_outside_acts": 24,
+   "item": "OUT-20261127-07",
+   "self_fixes": 8
+  }
+ ],
+ "checks": {
+  "U1": true,
+  "U2": true,
+  "U3": true,
+  "U4": true,
+  "U6": true
+ },
+ "bad": {
+  "U1": [],
+  "U2": []
+ },
+ "totals": {
+  "items": 24,
+  "self": 121,
+  "out": 68,
+  "all_green": 0
+ },
+ "generated_by": "unlock_plan.py",
+ "verdict": "PASS"
+}

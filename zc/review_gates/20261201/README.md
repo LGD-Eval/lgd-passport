@@ -25,7 +25,7 @@ Tiers: A 0 / B 1 / C 2 / D 21. Self-provable cells 83 of 204; 72 cells (G5/G10/G
 git clone --depth 1 https://github.com/zhaoxinghua09-cell/lgd-passport
 cd lgd-passport/zc/review_gates/20261201
 python run_all.py --dir .                    # 17 checks, offline  -> PASS 17/17
-python run_all.py --dir . --with-network     # + 88 citation links -> PASS 18/18
+python run_all.py --dir . --with-network     # + 88 citation links -> PASS 20/20
 ```
 
 What that run covers: the gate checker's own 58 poisoned cases, the Merkle log algorithm (17), the witness tool (7), the board self-check (5), the link checker (3), the public registry recomputation (`all_green=0`, `REFUSE`), and an offline verification of the size-15 log (inclusion + prefix roots + RFC 9162 consistency proof).
@@ -68,6 +68,7 @@ A self-run on another machine is recorded as a cross-machine recheck, never as t
 | `COMPETITOR_LINKS_20261202.json`, `link_check.py`, `LINK_RECHECK_20261202.json` | 88 citation links, today's reachability recheck |
 | `COMPETITOR_ROUND12_20261202.md` | round 12 notes: log anchoring and witnessing ecosystem |
 | `GAP_ACTIONS_20261202.json`, `缺口清单_20261202.md` | 189 gap cells: who fills what, with which evidence |
+| `unlock_plan.py`, `UNLOCK_PLAN_20261202.md`, `解锁路径_20261202.html` | minimum outsider workload: which item leaves REFUSE first, and after how many outside acts |
 | `RECEIPT_22_20261202.md`, `RECEIPT_23_20261202.md` | batch receipts with byte counts and hashes |
 | `CROSSENV*` | cross-machine rechecks (same operator, different host — not outsiders) |
 
