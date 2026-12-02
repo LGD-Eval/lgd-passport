@@ -45,5 +45,35 @@
   "counts_discipline": {
     "run_by": "same operator",
     "external_nodes_lgd": 0
-  }
+  },
+  "trusted_root_probe_20261202": {
+    "source": "https://raw.githubusercontent.com/sigstore/root-signing/main/targets/trusted_root.json (6,787 B, reachable; tuf-repo-cdn.sigstore.dev/targets/... is 404 from this host, /3.root.json and /timestamp.json are 200)",
+    "tlogs": [
+      {
+        "baseUrl": "https://rekor.sigstore.dev",
+        "keyDetails": "PKIX_ECDSA_P256_SHA_256",
+        "keyId": "wNI9atQGlz+VWfO6LRygH4QUfY/8W4RFwiT5i5WRgB0=",
+        "logId_prefix_matches_entry": "c0d23d6a (same as every entry's logID)"
+      },
+      {
+        "baseUrl": "https://log2025-1.rekor.sigstore.dev",
+        "keyDetails": "PKIX_ED25519",
+        "keyId_prefix": "zxGZFVvd0FEmjR8W"
+      }
+    ],
+    "comparison": "note hint is wNI9aj; trusted-root rekor keyId starts wNI9at - first five characters identical, sixth differs, so the hint points at the same key family but not at the key that verifies SET",
+    "verification_attempts": {
+      "keys_tried": [
+        "PEM from /api/v1/log/publicKey",
+        "DER->PEM from trusted_root tlogs[0]"
+      ],
+      "payloads_tried": 16,
+      "digests_tried": [
+        "sha256",
+        "sha512"
+      ],
+      "result": "no combination verifies the checkpoint signature (72-byte DER sig)"
+    }
+  },
+  "status_after_this_probe": "still open: neither the documented endpoint nor sigstore's public trusted root yields a key that verifies the checkpoint; recorded as unverified with the exact hint and keyIds, not as broken"
 }

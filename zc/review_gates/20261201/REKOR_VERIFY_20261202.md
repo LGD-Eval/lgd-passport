@@ -134,3 +134,25 @@ Tag: `rekor-verify-20261202`. 件：`rekor_verify.py`、`REKOR_VERIFY_20261202.j
 - 收口的路：从 sigstore 的 trusted-root 分发里取这把钥匙（本机访问 `tuf-repo-cdn.sigstore.dev` 是 404），按指纹钉死后重跑 R4。这条记为**未完成**，不写成已解决。
 
 代码层面同时修了一处会让所有人误判的细节：解签名前必须先剥掉 6 字提示。同一个坑，UIBC 大概率也踩了——他们的记录里说试过 body、body+换行、body+空行、带前缀四种切法全拒，但从没提过签名行开头那 6 个字符。
+
+## 10. 再往下挖一层：信任根里那把钥匙也对不上
+
+第 9 节说「取不到那把钥匙」。今天把 sigstore 的公开信任根拉下来试了：
+
+- `tuf-repo-cdn.sigstore.dev/targets/trusted_root.json` 本机 404（`/3.root.json`、`/timestamp.json` 是 200）
+- `raw.githubusercontent.com/sigstore/root-signing/main/targets/trusted_root.json` **200，6,787 B**，可用
+
+里面两条日志：
+
+| baseUrl | 算法 | keyId |
+| --- | --- | --- |
+| `rekor.sigstore.dev` | PKIX_ECDSA_P256_SHA_256 | `wNI9atQGlz+VWfO6…`（logID 前缀 `c0d23d6a`，与每条条目的 logID 一致） |
+| `log2025-1.rekor.sigstore.dev` | PKIX_ED25519 | `zxGZFVvd0FEmjR8W` |
+
+关键对照：note 里的提示是 **`wNI9aj`**，信任根里那把 rekor 钥匙的 keyId 开头是 **`wNI9at`** —— **前五位一模一样，第六位不同**。也就是说，提示指向同一族钥匙，但不是验通 SET 的那一把。
+
+于是两种钥匙都试了：`/api/v1/log/publicKey` 的 PEM、信任根 DER 转 PEM；载荷 16 种切法 × SHA-256/512，对那条 72 字节 DER 签名**没有一种通过**。
+
+结论维持「未验通」，但陈述更具体了：**不是"这个日志不给验"，而是 note 指向的钥匙（`wNI9aj`）在任何公开分发里都没有对应物；信任根里名字最像的那把（`wNI9at`）也验不过。** 要收口只能拿到运营方那把检查点钥匙并按指纹钉死，这已超出公开材料的范围。
+
+这条继续记为**未完成**。它不影响 R2/R3——那两项 12/12 与独立包 9/9 一致，是可复跑的事实。
