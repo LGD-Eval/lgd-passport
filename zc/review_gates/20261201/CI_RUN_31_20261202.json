@@ -1,0 +1,20 @@
+{
+  "when": "2026-12-02",
+  "repo": "zhaoxinghua09-cell/lgd-passport",
+  "commit": "8c905a92e90d341821705f10754082a4d90fbd98",
+  "workflow": "review-gates",
+  "run_id": 46790916454,
+  "run_url": "https://github.com/zhaoxinghua09-cell/lgd-passport/actions/runs/46790916454",
+  "conclusion": "success",
+  "artifact": "run-all-receipt",
+  "artifact_bytes": 1877,
+  "receipt_file": "RUN_ALL_CI_8c905a9.json",
+  "receipt_bytes": 3966,
+  "receipt_sha256_16": "1D6050A8EE9E17AA",
+  "passed": 12,
+  "total": 12,
+  "result": "PASS",
+  "items_all_true": true,
+  "note": "GitHub-hosted Ubuntu clean checkout; my workflow, not an outsider, not outsider evidence",
+  "publish_yml_on_same_sha": "failure (pre-existing, untouched)"
+}
