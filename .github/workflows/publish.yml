@@ -1,5 +1,8 @@
 name: publish
 
+# 只在发行与手动触发时跑。push 不发布 —— 每推必红的根源是这里曾经带 push 触发，
+# 加上下面那个用了 secrets 的 if（GitHub 在 if 里不认 secrets，属启动期校验失败，
+# 所以表现为「有 run、jobs=0」）。
 on:
   release:
     types: [published]
@@ -12,8 +15,11 @@ jobs:
   pypi:
     name: build and publish to PyPI (trusted publishing)
     runs-on: ubuntu-latest
+    # 需要先在 PyPI 配好 trusted publisher，再把仓库变量 PYPI_TRUSTED_PUBLISHER 设为 on。
+    # 未配置时跳过，而不是让工作流一直红。
+    if: ${{ vars.PYPI_TRUSTED_PUBLISHER == 'on' }}
     permissions:
-      id-token: write   # required for PyPI Trusted Publishing; no API token needed
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,7 +31,6 @@ jobs:
           python -m build
       - name: upload
         uses: pypa/gh-action-pypi-publish@release/v1
-        # Requires a "trusted publisher" entry on PyPI for this repo + workflow file name.
 
   npm:
     name: publish to npm
@@ -33,6 +38,8 @@ jobs:
     defaults:
       run:
         working-directory: js
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,9 +47,8 @@ jobs:
           node-version: "20"
           registry-url: "https://registry.npmjs.org"
       - name: publish
+        if: env.NODE_AUTH_TOKEN != ''
         run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        # Skip quietly when the secret is not configured, so the workflow is not red for a missing token.
-        if: ${{ secrets.NPM_TOKEN != '' }}
-
+      - name: skip note
+        if: env.NODE_AUTH_TOKEN == ''
+        run: echo "NPM_TOKEN not configured; npm publish skipped on purpose."
