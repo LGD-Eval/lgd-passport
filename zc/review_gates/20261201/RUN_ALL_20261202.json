@@ -1,0 +1,62 @@
+{
+  "dir": "/home/user/Doubao/chats/38455861795205890/_v14/zc/review_gates/20261201",
+  "when": "2026-12-02T08:58:57+08:00",
+  "python": "3.12.11",
+  "with_network": false,
+  "items": [
+    {
+      "item": "mlog_selftest",
+      "ok": true,
+      "exit": 0,
+      "detail": "  OK   投毒10：旧根与实际前缀不符 → 判红 |   OK   投毒11：旧根当新根使 → 判红 | 自测结论：17/17 通过",
+      "label": "日志算法自测"
+    },
+    {
+      "item": "witness_selftest",
+      "ok": true,
+      "exit": 0,
+      "detail": "  OK   投毒5：缺字段的签名 → 判红 |   OK   两把钥匙各自独立（64 位 hex 公钥） | 自测结论：7/7 通过",
+      "label": "见证工具自测"
+    },
+    {
+      "item": "board_selftest",
+      "ok": true,
+      "exit": 0,
+      "detail": "poison[改数字] -> caught ['C1_gate_numbers'] | poison[删结论] -> caught ['D1_refuse'] | SELFTEST 5/5",
+      "label": "看板自检器自测"
+    },
+    {
+      "item": "link_selftest",
+      "ok": true,
+      "exit": 0,
+      "detail": "case         want=changed      got=changed OK | case         want=unreachable  got=unreachable OK | SELFTEST 3/3",
+      "label": "链接复核器自测"
+    },
+    {
+      "item": "registry_verify",
+      "ok": true,
+      "exit": 0,
+      "detail": "registry: version=1.0.0 items=24 all_green=0 verdict=REFUSE | 复算一致：逐件 score / tier / missing / gate_pass / totals / 排序 / 版本 全部吻合",
+      "label": "名册复算"
+    },
+    {
+      "item": "log_verify_d",
+      "ok": true,
+      "exit": 0,
+      "detail": "size=15 root=2e7eb7cb284aac3e… verify=OK（含前缀根）（含一致性证明）",
+      "label": "d 版日志包含+前缀+一致性"
+    },
+    {
+      "item": "board_check_page",
+      "ok": true,
+      "exit": 0,
+      "detail": "D3_no_witness              OK   页面写明「见证人 0」：True | D4_no_anchor               OK   页面写明「时间锚 0」：True | RESULT PASS 15/15",
+      "label": "公开看板页 15 条检查"
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "result": "PASS",
+  "proves": "公开脚本在公开数据上能自证；日志证明、名册复算、看板页自洽",
+  "does_not_prove": "无外部见证、无第三方时间锚、12 门全绿仍为 0；这一跑不是第三方验收"
+}
