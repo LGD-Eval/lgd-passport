@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""cardreceipt_verify.py — an external verifier for agent-card-receipt/v1.
+"""cardreceipt_verify.py — an external verifier for agent-card-receipt/v1 and
+credential-release/v1.
 
 Contract: cardreceipt_verify.py agent-card-receipt/v1 <case-dir> --json
 stdout: one JSON object with ``decision`` and ``reason``; exit 0 accept / 1 reject.
@@ -21,8 +22,11 @@ import jcs_verify
 SUITE = "agent-card-receipt/v1"
 STATEMENT_TYPE = "https://in-toto.io/Statement/v1"
 RECEIPT_TYPE = "https://w3id.org/agent-evidence/predicate/v1/agent-card-receipt"
-REVOCATIONS_PAYLOAD_TYPE = ("application/vnd.agent-evidence.agent-card-receipt-revocations.v1"
-                            "+json")
+REVOCATIONS_PAYLOAD_TYPE = "application/vnd.agent-evidence.agent-card-receipt-revocations.v1+json"
+RELEASE_SUITE = "credential-release/v1"
+RELEASE_TYPE = "https://w3id.org/agent-evidence/predicate/v1/credential-release"
+CREDENTIAL_MEMBERS = {"kind", "audience", "scope"}
+PASSING = ("pass_indirect", "pass")
 RESULTS = ("fail", "degraded", "pass_indirect", "pass")
 TIME = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 HEX = re.compile(r"[0-9a-f]{64}")
@@ -277,16 +281,141 @@ def judge(case_dir):
     return "accept", "receipt_current", None
 
 
+def credential_shape(c):
+    members(c, CREDENTIAL_MEMBERS)
+    text_of(c["kind"])
+    https(c["audience"])
+    scope = c["scope"]
+    need(isinstance(scope, list) and scope != [], "scope")
+    need(all(isinstance(v, str) and v != "" for v in scope), "scope entry")
+    need(scope == sorted(set(scope)), "scope sorted and unique")
+
+
+def release_predicate(p):
+    members(p, {"releaseId", "releasedAt", "ttlSeconds", "receipt", "minResult",
+                "revocationList", "credential", "broker", "registryDigest"})
+    text_of(p["releaseId"])
+    sec(p["releasedAt"])
+    ttl = p["ttlSeconds"]
+    need(isinstance(ttl, int) and not isinstance(ttl, bool) and 0 < ttl < 2**31, "ttl")
+    members(p["receipt"], {"predicateType", "digest", "result", "validUntil"})
+    need(p["receipt"]["predicateType"] == RECEIPT_TYPE, "receipt type")
+    sha_digest(p["receipt"]["digest"])
+    need(p["receipt"]["result"] in RESULTS, "receipt result")
+    sec(p["receipt"]["validUntil"])
+    need(p["minResult"] in PASSING, "minResult")
+    members(p["revocationList"], {"digest"})
+    sha_digest(p["revocationList"]["digest"])
+    credential_shape(p["credential"])
+    members(p["broker"], {"id"})
+    https(p["broker"]["id"])
+    sha_digest(p["registryDigest"])
+
+
+def receipt_statement_failure(raw):
+    """(first failure among the receipt Statement checks, statement)."""
+    try:
+        stmt = strict_object(raw)
+    except Malformed:
+        return "statement_malformed", {}
+    f = statement_failure(stmt, RECEIPT_TYPE)
+    if f:
+        return f, stmt
+    try:
+        receipt_predicate(stmt["predicate"])
+    except Malformed:
+        return "predicate_malformed", stmt
+    return None, stmt
+
+
+def judge_release(case_dir):
+    stmt_raw = read(case_dir + "/statement.json")
+    receipt_raw = read(case_dir + "/receipt.json") or b""
+    rev_raw = read(case_dir + "/revocations.json")
+    try:
+        ctx = strict_object(read(case_dir + "/context.json"))
+        key = b64(ctx["issuerKey"])
+    except (Malformed, KeyError) as e:
+        return "reject", "statement_malformed", {"detail": "context.json: %s" % e}
+
+    try:
+        stmt = strict_object(stmt_raw)
+    except Malformed:
+        return "reject", "statement_malformed", None
+    failure = statement_failure(stmt, RELEASE_TYPE)
+    if failure:
+        return "reject", failure, None
+
+    pred = stmt["predicate"]
+    if isinstance(pred, dict) and isinstance(pred.get("credential"), dict) \
+            and not set(pred["credential"]) <= CREDENTIAL_MEMBERS:
+        return "reject", "credential_fields", None
+    try:
+        release_predicate(pred)
+    except Malformed as e:
+        return "reject", "predicate_malformed", {"detail": str(e)}
+
+    at = sec(pred["releasedAt"])
+    expiry = at + int(pred["ttlSeconds"])
+    declared = pred["receipt"]
+    receipt_failure, held = receipt_statement_failure(receipt_raw)
+    held_pred = held.get("predicate") if isinstance(held.get("predicate"), dict) else {}
+
+    # 6: the receipt the release names
+    if hashlib.sha256(receipt_raw).hexdigest() != declared["digest"]["sha256"]:
+        return "reject", "receipt_digest_mismatch", None
+    if receipt_failure is not None:
+        return "reject", "receipt_malformed", {"detail": receipt_failure}
+    if (declared["result"] != held_pred.get("result")
+            or declared["validUntil"] != held_pred.get("validUntil")):
+        return "reject", "receipt_fields_differ", None
+
+    # 7: the release's subject is the receipt's subject
+    try:
+        if stmt["subject"][0]["digest"] != held["subject"][0]["digest"]:
+            return "reject", "subject_not_receipted", None
+    except (KeyError, IndexError, TypeError):
+        return "reject", "subject_not_receipted", None
+
+    # 8: the receipt's result meets the release's minimum
+    if RESULTS.index(declared["result"]) < RESULTS.index(pred["minResult"]):
+        return "reject", "receipt_not_passing", None
+
+    # 9: the receipt was current when the credential was released
+    try:
+        start, until = sec(held_pred["issuedAt"]), sec(held_pred["validUntil"])
+    except (Malformed, KeyError, TypeError):
+        return "reject", "receipt_not_current", None
+    if not (start <= at < until):
+        return "reject", "receipt_not_current", None
+
+    # 10: the credential does not outlive the receipt
+    if expiry > until:
+        return "reject", "credential_outlives_receipt", None
+
+    # 11: the consulted list, judged at releasedAt
+    named = pred["revocationList"]["digest"]["sha256"]
+    if rev_raw is None or hashlib.sha256(rev_raw).hexdigest() != named:
+        return "reject", "revocation_list_digest_mismatch", None
+    rc = revocation_failure(rev_raw, key, at, hashlib.sha256(receipt_raw).hexdigest())
+    if rc:
+        return "reject", rc, None
+    return "accept", "release_bound", None
+
+
 def main(argv):
     args = [a for a in argv[1:] if a != "--json"]
     if len(args) < 2:
         print(json.dumps({"error": "usage: cardreceipt_verify.py agent-card-receipt/v1 <case-dir> --json"}))
         return 2
     suite, case_dir = args[0], args[1]
-    if suite != SUITE:
+    if suite == SUITE:
+        decision, reason, extra = judge(case_dir)
+    elif suite == RELEASE_SUITE:
+        decision, reason, extra = judge_release(case_dir)
+    else:
         print(json.dumps({"decision": "reject", "reason": "unknown_suite", "suite": suite}))
         return 1
-    decision, reason, extra = judge(case_dir)
     out = {"decision": decision, "reason": reason}
     if extra:
         out.update(extra)
