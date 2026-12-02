@@ -1,261 +1,286 @@
 {
-  "schema": "lgd-capability-matrix/1",
-  "generated_at": "2026-12-02",
-  "subject": "lgd-passport zc/review_gates/20261201 @ main",
-  "method": "每一项能力 = 我们仓里能跑出读数的产物 + 竞品侧一条实测可达的公开依据（URL 取自 COMPETITOR_LINKS_20261202.json 88 条内）。判词只有三档：aligned（有产物且有读数）/ partial（有产物但缺一环）/ gap（无产物）。",
-  "mandatory": [
-    "C5",
-    "C8",
-    "C9"
-  ],
-  "rows": [
+ "schema": "lgd-capability-matrix/1",
+ "generated_at": "2026-12-02",
+ "subject": "lgd-passport zc/review_gates/20261201 @ main",
+ "method": "每一项能力 = 我们仓里能跑出读数的产物 + 竞品侧一条实测可达的公开依据（URL 取自 COMPETITOR_LINKS_20261202.json 88 条内；同一批数据在 2026-12-02 重新生成过一次，旧行保留原判词不改）。判词只有三档：aligned（有产物且有读数）/ partial（有产物但缺一环）/ gap（无产物）。",
+ "mandatory": [
+  "C5",
+  "C8",
+  "C9"
+ ],
+ "rows": [
+  {
+   "id": "C1",
+   "capability": "Append-only Merkle log with inclusion proof",
+   "ours": {
+    "artifacts": [
+     "mlog.py",
+     "mlog_20261202d.jsonl",
+     "mlog_proofs_20261202d.json",
+     "mlog_latest.txt",
+     "mlog_cross.py"
+    ],
+    "measured": "mlog verify 15/15；树头 size=15，root 2e7eb7cb…；自测 17/17；第二实现（mlog_cross --all）四代 39 条证明 39 个前缀根全对"
+   },
+   "reference": [
     {
-      "id": "C1",
-      "capability": "Append-only Merkle log with inclusion proof",
-      "ours": {
-        "artifacts": [
-          "mlog.py",
-          "mlog_20261202d.jsonl",
-          "mlog_proofs_20261202d.json",
-          "mlog_latest.txt"
-        ],
-        "measured": "mlog verify 15/15；树头 size=15，root 2e7eb7cb…；自测 17/17"
-      },
-      "reference": [
-        {
-          "name": "RFC 9162 (CT v2)",
-          "url": "https://www.rfc-editor.org/rfc/rfc9162.html"
-        },
-        {
-          "name": "Google Trillian",
-          "url": "https://github.com/google/trillian"
-        }
-      ],
-      "verdict": "aligned",
-      "note": "对齐的是机制，量级不对齐：我们是 15 条的单运营方日志，Trillian 是工业级多租户。"
+     "name": "RFC 9162 (CT v2)",
+     "url": "https://www.rfc-editor.org/rfc/rfc9162.html"
     },
     {
-      "id": "C2",
-      "capability": "Merkle consistency proof between two tree sizes",
-      "ours": {
-        "artifacts": [
-          "mlog.py",
-          "mlog_consistency_20261202d.json"
-        ],
-        "measured": "8→12、12→15 两段一致性证明各节点逐层校验 True；自测含 fr==旧根 负向投毒"
-      },
-      "reference": [
-        {
-          "name": "RFC 9162 §2.1.4",
-          "url": "https://www.rfc-editor.org/rfc/rfc9162.html"
-        }
-      ],
-      "verdict": "aligned",
-      "note": "第一版漏核 fr==旧根 被投毒抓出后修好，现为 17/17。"
-    },
-    {
-      "id": "C3",
-      "capability": "Public tree head, readable without credentials",
-      "ours": {
-        "artifacts": [
-          "mlog_latest.txt",
-          "透明日志_20261202.md"
-        ],
-        "measured": "头文件 444 B，落在公开仓，匿名 raw 可取"
-      },
-      "reference": [
-        {
-          "name": "Rekor log API",
-          "url": "https://rekor.sigstore.dev/api/v1/log"
-        }
-      ],
-      "verdict": "partial",
-      "note": "头是公开的，但没有对外广播、没有外部监视方订阅，等于只有自己在看。"
-    },
-    {
-      "id": "C4",
-      "capability": "Witness cosigning of tree heads",
-      "ours": {
-        "artifacts": [
-          "witness.py",
-          "WITNESS_HOWTO_20261202.md",
-          "witness_demo_sig_20261202d.json",
-          "witness_demo_sig_20261202.json"
-        ],
-        "measured": "Ed25519 自测 7/7（含五条投毒）；拿错头验签 FAIL exit 1（负向）"
-      },
-      "reference": [
-        {
-          "name": "Sigsum",
-          "url": "https://www.sigsum.org/"
-        },
-        {
-          "name": "witness.dev",
-          "url": "https://witness.dev/docs/"
-        }
-      ],
-      "verdict": "partial",
-      "note": "工具齐、能验真伪，但签名方是我自己；没有外部见证人等于没有见证。"
-    },
-    {
-      "id": "C5",
-      "capability": "External time anchoring of the head",
-      "ours": {
-        "artifacts": [],
-        "measured": "无"
-      },
-      "reference": [
-        {
-          "name": "OpenTimestamps",
-          "url": "https://opentimestamps.org/"
-        },
-        {
-          "name": "FreeTSA (RFC 3161)",
-          "url": "https://freetsa.org/"
-        },
-        {
-          "name": "RFC 3161 TSP",
-          "url": "https://datatracker.ietf.org/doc/html/rfc3161"
-        }
-      ],
-      "verdict": "gap",
-      "note": "竞品都有第三方时间戳；我们一条都没有，所以「什么时候就存在」目前只能由我说。"
-    },
-    {
-      "id": "C6",
-      "capability": "One-command reproducible audit",
-      "ours": {
-        "artifacts": [
-          "run_all.py",
-          "RUN_ALL_20261202_v2.json",
-          "MACHINE_CHECKS_20261202.md"
-        ],
-        "measured": "run_all 离线 8/8 PASS；缺脚本记 FAIL 不跳过；云主机匿名克隆复跑同结果"
-      },
-      "reference": [
-        {
-          "name": "in-toto-verify CLI",
-          "url": "https://in-toto.readthedocs.io/en/latest/command-line-tools/in-toto-verify.html"
-        },
-        {
-          "name": "slsa-verifier",
-          "url": "https://github.com/slsa-framework/slsa-verifier"
-        }
-      ],
-      "verdict": "aligned",
-      "note": "形态与这两个工具同类：给一条命令，别人自己跑出读数。"
-    },
-    {
-      "id": "C7",
-      "capability": "Poison/negative testing of one's own checks",
-      "ours": {
-        "artifacts": [
-          "standards_check_v5.py",
-          "board_check.py",
-          "readme_check.py",
-          "mlog.py",
-          "witness.py"
-        ],
-        "measured": "判器 58/58、看板 15/15+5/5、README 6/6+5/5、日志 17/17、见证 7/7"
-      },
-      "reference": [
-        {
-          "name": "OpenID conformance programme",
-          "url": "https://openid.net/openid4vp-and-openid4vci-conformance-tests-are-complete-and-open-for-self-certification/"
-        },
-        {
-          "name": "W3C VC API issuer test suite",
-          "url": "https://w3c-ccg.github.io/vc-api-issuer-test-suite/"
-        }
-      ],
-      "verdict": "aligned",
-      "note": "竞品靠外部测试套；我们自建投毒，性质更接近「自己给自己出题」，可信度低于第三方套件。"
-    },
-    {
-      "id": "C8",
-      "capability": "Reproduction by an unrelated party",
-      "ours": {
-        "artifacts": [
-          "CROSSENV_RUN_20261202.json",
-          "CROSSENV6_20261202.json"
-        ],
-        "measured": "跨机 6 次全绿，但每次都是同一操作者"
-      },
-      "reference": [
-        {
-          "name": "OpenSSF Scorecard viewer",
-          "url": "https://scorecard.dev/viewer/"
-        }
-      ],
-      "verdict": "gap",
-      "note": "竞品把读数交给独立扫描器；我们的「跨机」是同一个人换台机器，明确不算外人实测。"
-    },
-    {
-      "id": "C9",
-      "capability": "Independent human sign-off",
-      "ours": {
-        "artifacts": [
-          "expert_sign_check.py",
-          "ATTEST_20261202.json"
-        ],
-        "measured": "判据 11/11，但真实签字 0 份（G11 0/24）"
-      },
-      "reference": [
-        {
-          "name": "OpenID certification",
-          "url": "https://openid.net/certification/"
-        }
-      ],
-      "verdict": "gap",
-      "note": "有验收器、没有验收人。这一格只能由外部专家填，工具替不了。"
-    },
-    {
-      "id": "C10",
-      "capability": "Public machine-readable registry + independent verifier",
-      "ours": {
-        "artifacts": [
-          "registry_20261201.json",
-          "verify_registry.py",
-          "公开名册_20261201.html"
-        ],
-        "measured": "verify_registry 7/7；registry 24 件、items 逐条可复算"
-      },
-      "reference": [
-        {
-          "name": "bestpractices.dev projects",
-          "url": "https://www.bestpractices.dev/en/projects"
-        }
-      ],
-      "verdict": "aligned",
-      "note": "形态对齐（名册 + 消费者可复算），内容规模远小于 bestpractices 的项目库。"
-    },
-    {
-      "id": "C11",
-      "capability": "Gated sample-size denominators (no invented denominators)",
-      "ours": {
-        "artifacts": [
-          "universe_align.py",
-          "GAP_ACTIONS_20261202.json",
-          "缺口清单_20261202.md"
-        ],
-        "measured": "universe 对齐自测 10/10；G10 仍 3/24 —— 分母是真跑出来的，不是补的"
-      },
-      "reference": [
-        {
-          "name": "bestpractices.dev projects.json",
-          "url": "https://www.bestpractices.dev/en/projects.json"
-        }
-      ],
-      "verdict": "partial",
-      "note": "分母口径守住了，但 9 件 S5/S9 压根没跑，所以多数格是「该跑未跑」，不是「跑了没绿」。"
+     "name": "Google Trillian",
+     "url": "https://github.com/google/trillian"
     }
-  ],
-  "verdict": "REFUSE",
-  "verdict_reason": "mandatory 三项 C5 / C8 / C9 全为 gap：无外部时间锚、无无关系第三方复现、无真人签字。其余 aligned 只说明机制形态对齐，不构成对外主张。",
-  "counts": {
-    "aligned": 5,
-    "partial": 3,
-    "gap": 3,
-    "rows": 11
+   ],
+   "verdict": "aligned",
+   "note": "对齐的是机制，量级不对齐：我们是 15 条的单运营方日志，Trillian 是工业级多租户。"
+  },
+  {
+   "id": "C2",
+   "capability": "Merkle consistency proof between two tree sizes",
+   "ours": {
+    "artifacts": [
+     "mlog.py",
+     "mlog_consistency_20261202d.json"
+    ],
+    "measured": "8→12、12→15 两段一致性证明各节点逐层校验 True；自测含 fr==旧根 负向投毒"
+   },
+   "reference": [
+    {
+     "name": "RFC 9162 §2.1.4",
+     "url": "https://www.rfc-editor.org/rfc/rfc9162.html"
+    }
+   ],
+   "verdict": "aligned",
+   "note": "第一版漏核 fr==旧根 被投毒抓出后修好，现为 17/17。"
+  },
+  {
+   "id": "C3",
+   "capability": "Public tree head, readable without credentials",
+   "ours": {
+    "artifacts": [
+     "mlog_latest.txt",
+     "透明日志_20261202.md"
+    ],
+    "measured": "头文件 444 B，落在公开仓，匿名 raw 可取"
+   },
+   "reference": [
+    {
+     "name": "Rekor log API",
+     "url": "https://rekor.sigstore.dev/api/v1/log"
+    }
+   ],
+   "verdict": "partial",
+   "note": "头是公开的，但没有对外广播、没有外部监视方订阅，等于只有自己在看。"
+  },
+  {
+   "id": "C4",
+   "capability": "Witness cosigning of tree heads",
+   "ours": {
+    "artifacts": [
+     "witness.py",
+     "WITNESS_HOWTO_20261202.md",
+     "witness_demo_sig_20261202d.json",
+     "witness_demo_sig_20261202.json"
+    ],
+    "measured": "Ed25519 自测 7/7（含五条投毒）；拿错头验签 FAIL exit 1（负向）"
+   },
+   "reference": [
+    {
+     "name": "Sigsum",
+     "url": "https://www.sigsum.org/"
+    },
+    {
+     "name": "witness.dev",
+     "url": "https://witness.dev/docs/"
+    }
+   ],
+   "verdict": "partial",
+   "note": "工具齐、能验真伪，但签名方是我自己；没有外部见证人等于没有见证。"
+  },
+  {
+   "id": "C5",
+   "capability": "External time anchoring of the head",
+   "ours": {
+    "artifacts": [],
+    "measured": "无"
+   },
+   "reference": [
+    {
+     "name": "OpenTimestamps",
+     "url": "https://opentimestamps.org/"
+    },
+    {
+     "name": "FreeTSA (RFC 3161)",
+     "url": "https://freetsa.org/"
+    },
+    {
+     "name": "RFC 3161 TSP",
+     "url": "https://datatracker.ietf.org/doc/html/rfc3161"
+    }
+   ],
+   "verdict": "gap",
+   "note": "竞品都有第三方时间戳；我们一条都没有，所以「什么时候就存在」目前只能由我说。"
+  },
+  {
+   "id": "C6",
+   "capability": "One-command reproducible audit",
+   "ours": {
+    "artifacts": [
+     "run_all.py",
+     "RUN_ALL_20261202_v8.json",
+     "MACHINE_CHECKS_20261202.md"
+    ],
+    "measured": "run_all 离线 14/14、带网 15/15 PASS；缺脚本记 FAIL 不跳过；GitHub 托管 Ubuntu 干净检出 15/15；云主机匿名克隆复跑同结果"
+   },
+   "reference": [
+    {
+     "name": "in-toto-verify CLI",
+     "url": "https://in-toto.readthedocs.io/en/latest/command-line-tools/in-toto-verify.html"
+    },
+    {
+     "name": "slsa-verifier",
+     "url": "https://github.com/slsa-framework/slsa-verifier"
+    }
+   ],
+   "verdict": "aligned",
+   "note": "形态与这两个工具同类：给一条命令，别人自己跑出读数。"
+  },
+  {
+   "id": "C7",
+   "capability": "Poison/negative testing of one's own checks",
+   "ours": {
+    "artifacts": [
+     "standards_check_v5.py",
+     "board_check.py",
+     "readme_check.py",
+     "mlog.py",
+     "witness.py",
+     "fuzz_verify.py"
+    ],
+    "measured": "判器 58/58、看板 15/15+5/5、README 6/6+5/5、日志 17/17、见证 7/7；核验器随机破坏 200 次：判红 200、放过 0、崩溃 0"
+   },
+   "reference": [
+    {
+     "name": "OpenID conformance programme",
+     "url": "https://openid.net/openid4vp-and-openid4vci-conformance-tests-are-complete-and-open-for-self-certification/"
+    },
+    {
+     "name": "W3C VC API issuer test suite",
+     "url": "https://w3c-ccg.github.io/vc-api-issuer-test-suite/"
+    }
+   ],
+   "verdict": "aligned",
+   "note": "竞品靠外部测试套；我们自建投毒，性质更接近「自己给自己出题」，可信度低于第三方套件。"
+  },
+  {
+   "id": "C8",
+   "capability": "Reproduction by an unrelated party",
+   "ours": {
+    "artifacts": [
+     "CROSSENV_RUN_20261202.json",
+     "CROSSENV6_20261202.json"
+    ],
+    "measured": "跨机 6 次全绿，但每次都是同一操作者"
+   },
+   "reference": [
+    {
+     "name": "OpenSSF Scorecard viewer",
+     "url": "https://scorecard.dev/viewer/"
+    }
+   ],
+   "verdict": "gap",
+   "note": "竞品把读数交给独立扫描器；我们的「跨机」是同一个人换台机器，明确不算外人实测。"
+  },
+  {
+   "id": "C9",
+   "capability": "Independent human sign-off",
+   "ours": {
+    "artifacts": [
+     "expert_sign_check.py",
+     "ATTEST_20261202.json"
+    ],
+    "measured": "判据 11/11，但真实签字 0 份（G11 0/24）"
+   },
+   "reference": [
+    {
+     "name": "OpenID certification",
+     "url": "https://openid.net/certification/"
+    }
+   ],
+   "verdict": "gap",
+   "note": "有验收器、没有验收人。这一格只能由外部专家填，工具替不了。"
+  },
+  {
+   "id": "C10",
+   "capability": "Public machine-readable registry + independent verifier",
+   "ours": {
+    "artifacts": [
+     "registry_20261201.json",
+     "verify_registry.py",
+     "公开名册_20261201.html"
+    ],
+    "measured": "verify_registry 7/7；registry 24 件、items 逐条可复算"
+   },
+   "reference": [
+    {
+     "name": "bestpractices.dev projects",
+     "url": "https://www.bestpractices.dev/en/projects"
+    }
+   ],
+   "verdict": "aligned",
+   "note": "形态对齐（名册 + 消费者可复算），内容规模远小于 bestpractices 的项目库。"
+  },
+  {
+   "id": "C11",
+   "capability": "Gated sample-size denominators (no invented denominators)",
+   "ours": {
+    "artifacts": [
+     "universe_align.py",
+     "GAP_ACTIONS_20261202.json",
+     "缺口清单_20261202.md"
+    ],
+    "measured": "universe 对齐自测 10/10；G10 仍 3/24 —— 分母是真跑出来的，不是补的"
+   },
+   "reference": [
+    {
+     "name": "bestpractices.dev projects.json",
+     "url": "https://www.bestpractices.dev/en/projects.json"
+    }
+   ],
+   "verdict": "partial",
+   "note": "分母口径守住了，但 9 件 S5/S9 压根没跑，所以多数格是「该跑未跑」，不是「跑了没绿」。"
+  },
+  {
+   "id": "C12",
+   "capability": "Algorithm-agnostic re-derivation of published hashes",
+   "ours": {
+    "artifacts": [
+     "mlog_cross.py",
+     "MLOG_CROSS_20261202.md"
+    ],
+    "measured": "四代 8/10/12/15：根全对、39 条包含证明逐元素相同且可还原、39 个前缀根全对；自测 6/6（五条投毒）"
+   },
+   "reference": [
+    {
+     "name": "RFC 9162 (CT v2)",
+     "url": "https://www.rfc-editor.org/rfc/rfc9162.html"
+    },
+    {
+     "name": "Google Trillian",
+     "url": "https://github.com/google/trillian"
+    }
+   ],
+   "verdict": "aligned",
+   "note": "CT 生态本来就有多方独立验证者；我们做到的是「自己换一套归并算法重算同一批哈希」，仍是同一个人在做，不等于外部复核。"
   }
+ ],
+ "verdict": "REFUSE",
+ "verdict_reason": "mandatory 三项 C5 / C8 / C9 全为 gap：无外部时间锚、无无关系第三方复现、无真人签字。其余 aligned 只说明机制形态对齐，不构成对外主张。",
+ "counts": {
+  "aligned": 6,
+  "partial": 3,
+  "gap": 3,
+  "rows": 12
+ }
 }

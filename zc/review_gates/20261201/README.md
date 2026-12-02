@@ -52,7 +52,7 @@ A self-run on another machine is recorded as a cross-machine recheck, never as t
 | File | What it is |
 |---|---|
 | `run_all.py` | one-command reproduction of every check above |
-| `capability_matrix.py` / `CAPABILITY_MATRIX_20261202.md` | 11 capabilities vs. competitor sources, three verdicts |
+| `capability_matrix.py` / `CAPABILITY_MATRIX_20261202.md` | 12 capabilities vs. competitor sources, three verdicts |
 | `matrix_page_check.py` / `能力矩阵_20261202.html` | capability page: zero external refs, numbers match data |
 | `standards_check_v5.py` | the G1–G12 checker (58 poisoned cases in `--selftest`) |
 | `mlog.py`, `witness.py` | log algorithm and witness tool, each with its own poisoned tests |

@@ -24,7 +24,7 @@ def main():
     parts = []
     parts.append('<rect x="0" y="0" width="%d" height="%d" fill="#ffffff"/>' % (W, h))
     parts.append('<text x="40" y="44" font-size="22" font-weight="bold" fill="#1c1c1c">'
-                 'Capability matrix vs. publicly verifiable practice (11 items)</text>')
+                 'Capability matrix vs. publicly verifiable practice (%d items)</text>' % len(rows))
     c = d["counts"]
     parts.append('<text x="40" y="70" font-size="13" fill="#555">aligned %d / partial %d / gap %d '
                  '— verdict %s (mandatory C5, C8, C9 all gap)</text>' %
@@ -50,13 +50,13 @@ def main():
                  % (ax + 22, "91e7f05579dc963f"[:16]))
 
     svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" '
-           'role="img" aria-label="Eleven-row capability matrix: %d aligned, %d partial, %d gap, overall REFUSE">'
-           '%s</svg>') % (W, h, W, h, c["aligned"], c["partial"], c["gap"], "".join(parts))
+           'role="img" aria-label="Capability matrix, %d rows: %d aligned, %d partial, %d gap, overall REFUSE">'
+           '%s</svg>') % (W, h, W, h, len(rows), c["aligned"], c["partial"], c["gap"], "".join(parts))
 
     html = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Capability matrix (11 items) — lgd-passport review gates</title>
+<title>Capability matrix ({N} items) — lgd-passport review gates</title>
 <style>body{margin:0;background:#fafaf8;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:960px;margin:0 auto;padding:24px}</style></head>
 <body><main>
@@ -66,6 +66,7 @@ against a competitor source that resolved today. Machine-readable source is cite
 %s
 </main></body></html>
 """ % svg
+    html = html.replace("{N}", str(len(rows)))
     out = os.path.join(here, "能力矩阵_20261202.html")
     open(out, "w", encoding="utf-8").write(html)
     print("written", out, len(html.encode("utf-8")), "bytes")

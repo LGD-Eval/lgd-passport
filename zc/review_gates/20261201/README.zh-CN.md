@@ -55,7 +55,7 @@ python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 15/15
 | `outsider_verify.py` | 单文件、只用标准库，陌生人可直接跑：重算根、证明与前缀根，并写出带机器与文件哈希的回执 |
 | `fuzz_verify.py` | 对核验器做 200 次随机破坏：每次都要判红、且不许崩 |
 | `mlog_cross.py` | 第二套独立实现（金字塔归并 vs 对半切），四代日志重算根、证明与前缀根 |
-| `capability_matrix.py` / `CAPABILITY_MATRIX_20261202.md` | 11 项能力对竞品，三档判词 |
+| `capability_matrix.py` / `CAPABILITY_MATRIX_20261202.md` | 12 项能力对竞品，三档判词 |
 | `matrix_page_check.py` / `能力矩阵_20261202.html` | 能力页：零外链、数字与数据一致 |
 | `standards_check_v5.py` | 十二门判器（`--selftest` 58 例） |
 | `mlog.py`、`witness.py` | 日志算法与见证工具，各带投毒自测 |
