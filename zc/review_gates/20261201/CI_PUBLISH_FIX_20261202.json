@@ -1,0 +1,67 @@
+{
+  "artifact": "ci_publish_diagnosis_20261202",
+  "repo": "zhaoxinghua09-cell/lgd-passport",
+  "workflow": ".github/workflows/publish.yml",
+  "symptom_before": {
+    "what": "every push produced a publish run with conclusion=failure and jobs total_count=0",
+    "runs_observed": 15,
+    "all_events": "push",
+    "jobs_endpoint_results": "0 for run 46863599648, 46863284648, 46862890188"
+  },
+  "correction_of_earlier_claim": {
+    "earlier": "attributed the red to missing PyPI trusted publisher / NPM_TOKEN at the account side, unverified",
+    "now": "job-less failure means failure happens before any job is created, i.e. workflow validation/dispatch stage, not inside a job step; the account-side explanation was not supported by evidence and is withdrawn"
+  },
+  "what_was_wrong": [
+    "publish.yml was being dispatched on push (runs recorded event=push) although the text read back declared only release + workflow_dispatch",
+    "a step condition referenced secrets directly (if: ${{ secrets.NPM_TOKEN != '' }}); the secrets context is not available to if, which fails at workflow validation stage and yields runs with zero jobs"
+  ],
+  "fix_applied": {
+    "commit_1": "d1f0e1b8c681d96f8e83a13cb12d5695414ec795",
+    "commit_2": "d51077bcf90bfd00e710427db641ee7591fa3d77",
+    "changes": [
+      "triggers reduced to release[published] + workflow_dispatch only",
+      "no secrets referenced in any if; npm token injected via job-level env NODE_AUTH_TOKEN",
+      "pypi job gated by repository variable PYPI_TRUSTED_PUBLISHER == 'on'",
+      "npm job gated by repository variable NPM_PUBLISH == 'on'",
+      "skip notes kept so an unconfigured release path exits cleanly instead of going red"
+    ]
+  },
+  "verification": {
+    "dispatch_run_1": {
+      "id": 46864542623,
+      "head_sha": "d1f0e1b8",
+      "jobs_created": 2,
+      "pypi": "skipped (vars.PYPI_TRUSTED_PUBLISHER unset)",
+      "npm": "failure"
+    },
+    "npm_step_log_evidence": {
+      "published_artifact": "lgd-passport-2.0.2.tgz, 3 files, 10.4 kB",
+      "registry": "https://registry.npmjs.org",
+      "error": "E404 404 Not Found - PUT https://registry.npmjs.org/lgd-passport - Not found",
+      "reading": "NPM_TOKEN is present and accepted by npm (auth passed, tarball built); the package name lgd-passport does not exist under this account and the token cannot create it"
+    },
+    "dispatch_run_2": {
+      "id": 46864793084,
+      "head_sha": "d51077bc",
+      "conclusion": "skipped",
+      "jobs": "npm skipped, pypi skipped",
+      "reading": "green only in the sense of not-red; nothing was published because nothing is configured"
+    },
+    "push_after_fix": {
+      "observed": "no publish run appeared for commit d1f0e1b nor d51077b; push no longer dispatches the release workflow",
+      "note": "review-gates also produced no run for these two commits (they only touch .github/workflows), consistent with its path filter"
+    }
+  },
+  "remaining_to_actually_publish": [
+    "create the npm package (or claim the name) under the account owning NPM_TOKEN, then set repository variable NPM_PUBLISH=on",
+    "register PyPI trusted publisher for this repo/workflow, then set repository variable PYPI_TRUSTED_PUBLISHER=on",
+    "until then no release is published anywhere, and that is stated on the status page rather than implied by a green check"
+  ],
+  "counts_discipline": {
+    "external_nodes_lgd": 0,
+    "counterparty_runs": 0,
+    "all_green_gates": "0/24",
+    "self_runs_are_not_outsider_tests": true
+  }
+}
