@@ -1,8 +1,12 @@
 name: publish
 
-# 只在发行与手动触发时跑。push 不发布 —— 每推必红的根源是这里曾经带 push 触发，
-# 加上下面那个用了 secrets 的 if（GitHub 在 if 里不认 secrets，属启动期校验失败，
-# 所以表现为「有 run、jobs=0」）。
+# 只在发行与手动触发时跑，push 不发布。
+# 历史症状：每次 push 都出现一条 publish 运行且 jobs=0（启动期校验失败就结束，拿不到步骤状态）。
+# 成因两条：(1) 工作流曾带 push 触发；(2) 条件里直接引用 secrets（GitHub 的 if 不认 secrets）。
+# 现在：触发只留 release/workflow_dispatch，条件只用 vars 和 env。
+# 实测 2026-12-02（workflow_dispatch，run 46864542623）：作业能正常创建；
+# npm 步骤真实报错 E404 —— NPM_TOKEN 存在，但 npm 上 lgd-passport 这个包名不存在/无创建权限。
+# 所以两条发布路径都改为「未配置即跳过」，等凭据齐了再把仓库变量置 on。
 on:
   release:
     types: [published]
@@ -15,8 +19,7 @@ jobs:
   pypi:
     name: build and publish to PyPI (trusted publishing)
     runs-on: ubuntu-latest
-    # 需要先在 PyPI 配好 trusted publisher，再把仓库变量 PYPI_TRUSTED_PUBLISHER 设为 on。
-    # 未配置时跳过，而不是让工作流一直红。
+    # 先在 PyPI 配好 trusted publisher，再把仓库变量 PYPI_TRUSTED_PUBLISHER 设为 on。
     if: ${{ vars.PYPI_TRUSTED_PUBLISHER == 'on' }}
     permissions:
       id-token: write
@@ -35,6 +38,9 @@ jobs:
   npm:
     name: publish to npm
     runs-on: ubuntu-latest
+    # 实测：NPM_TOKEN 已存在，但 npm 侧包名 lgd-passport 未创建/无创建权限，PUT 返回 404。
+    # 包建好、token 有 write 权限后，把仓库变量 NPM_PUBLISH 设为 on。
+    if: ${{ vars.NPM_PUBLISH == 'on' }}
     defaults:
       run:
         working-directory: js
