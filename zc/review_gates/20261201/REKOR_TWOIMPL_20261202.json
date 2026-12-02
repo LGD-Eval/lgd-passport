@@ -1,0 +1,70 @@
+{
+  "artifact": "rekor_two_impl_agreement_20261202",
+  "rows": [
+    {
+      "logIndex": 2,
+      "treeSize": 4163431,
+      "siblings": 22,
+      "ours": "PASS",
+      "independent_pkg": "PASS"
+    },
+    {
+      "logIndex": 1000,
+      "treeSize": 4163431,
+      "siblings": 22,
+      "ours": "PASS",
+      "independent_pkg": "PASS"
+    },
+    {
+      "logIndex": 100000,
+      "treeSize": 4163431,
+      "siblings": 22,
+      "ours": "PASS",
+      "independent_pkg": "PASS"
+    },
+    {
+      "logIndex": 1000000,
+      "treeSize": 4163431,
+      "siblings": 22,
+      "ours": "PASS",
+      "independent_pkg": "PASS"
+    },
+    {
+      "logIndex": 4000000,
+      "treeSize": 4163431,
+      "siblings": 22,
+      "ours": "PASS",
+      "independent_pkg": "PASS"
+    },
+    {
+      "logIndex": 4163000,
+      "treeSize": 4163431,
+      "siblings": 18,
+      "ours": "PASS",
+      "independent_pkg": "PASS"
+    },
+    {
+      "logIndex": 4163430,
+      "treeSize": 4163431,
+      "siblings": 14,
+      "ours": "PASS",
+      "independent_pkg": "PASS"
+    },
+    {
+      "logIndex": 3944456508,
+      "treeSize": 4093844401,
+      "siblings": 32,
+      "ours": "PASS",
+      "independent_pkg": "PASS"
+    },
+    {
+      "logIndex": 4215689857,
+      "treeSize": 4093844883,
+      "siblings": 23,
+      "ours": "PASS",
+      "independent_pkg": "PASS"
+    }
+  ],
+  "agreement": 9,
+  "total": 9
+}
