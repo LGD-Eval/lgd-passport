@@ -322,6 +322,41 @@ def run_dlist(spec, root):
 
 
 
+
+def run_ietf(spec, root):
+    """Suites across several drafts: one case file per member, verdict plus the
+    first refusal code. An indeterminate member conforms on any verdict its
+    readings list."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows, fields, hits = [], 0, 0
+    for vec in man["vectors"]:
+        body, code, err = call([spec["verifier"], os.path.join(d, vec["file"]), "--json"])
+        answer = body if isinstance(body, dict) else {}
+        expected = vec["expected"]
+        if "verdict" in expected:
+            agree = answer.get("verdict") == expected["verdict"] and \
+                set(answer.get("codes") or []) == set(expected.get("codes") or [])
+            fields += 2
+            hits += (answer.get("verdict") == expected["verdict"]) + \
+                (set(answer.get("codes") or []) == set(expected.get("codes") or []))
+        else:
+            allowed = {r["verdict"] for r in vec.get("readings", [])}
+            agree = answer.get("verdict") in allowed
+            fields += 1
+            hits += agree
+        rows.append({"id": vec["id"], "answered": bool(answer), "agree": agree,
+                     "fieldsAgree": int(agree), "diffs": [] if agree else
+                     ["%s: derived %r" % (vec.get("slug"), answer.get("verdict"))],
+                     "stderr": err if not answer else None})
+    return {"suite": man["suite"], "dir": spec["dir"], "profile": "three drafts",
+            "verifier": spec["verifier"], "contract": spec.get("contract"),
+            "corpusDigest": man.get("corpusDigest"),
+            "vectors": len(rows), "answered": sum(1 for r in rows if r["answered"]),
+            "disagreements": sum(1 for r in rows if not r["agree"]),
+            "fields": fields, "fieldsAgree": hits, "rows": rows}
+
+
 def run_anchors(spec, root):
     """Suites that name a stream, a sidecar and the platform bytes: the score
     is the outcome, the exit code and the stop reason, because a verdict
@@ -1049,6 +1084,9 @@ SPECS = [
      "verifier": "observed_verify.py", "style": "observed", "runner": "observed"},
     {"dir": "vectors-w3c-report", "suite": "w3c-report-v01-conformance",
      "verifier": "w3c_verify.py", "style": "w3c", "runner": "w3c"},
+    {"dir": "vectors-ietf-agent-record-drafts", "suite": "ietf-agent-record-drafts-conformance",
+     "verifier": "ietf_verify.py", "style": "ietf", "runner": "ietf",
+     "contract": "verifier <case.json> --json"},
     {"dir": "vectors-anchor-stream", "suite": "anchor-stream-conformance",
      "verifier": "anchors_verify.py", "style": "anchors", "runner": "anchors",
      "expectRepo": ["aos-standard/catalog"],
@@ -1115,7 +1153,7 @@ def main():
         fn = {"a2a": run_a2a, "receipt": run_receipt, "firing": run_firing,
               "recorded": run_recorded, "audit": run_audit, "decision": run_decision,
               "contract": run_contract, "binding": run_binding, "restart": run_restart, "containment": run_containment,
-              "refund": run_refund, "dlist": run_dlist, "observed": run_observed, "w3c": run_w3c, "aigen": run_aigen, "anchors": run_anchors}.get(spec["runner"], run_simple)
+              "refund": run_refund, "dlist": run_dlist, "observed": run_observed, "w3c": run_w3c, "aigen": run_aigen, "anchors": run_anchors, "ietf": run_ietf}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six
