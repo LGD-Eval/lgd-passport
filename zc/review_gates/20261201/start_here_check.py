@@ -58,9 +58,9 @@ def check(d):
                 "detail": "REFUSE=%s 非证据声明=%s 越界词=%s" % (has_refuse, has_disclaim, words or "无")})
 
     # S4：三条路径
-    tracks = all(t in md for t in ("Track A", "Track B", "Track C")) and \
-             all(t in md for t in ("A 路径", "B 路径", "C 路径"))
-    res.append({"id": "S4_three_tracks", "ok": tracks, "detail": "A/B/C 三条路径：%s" % ("在" if tracks else "缺")})
+    tracks = all(t in md for t in ("Track A", "Track B", "Track C", "Track D")) and \
+             all(t in md for t in ("A 路径", "B 路径", "C 路径", "D 路径"))
+    res.append({"id": "S4_four_tracks", "ok": tracks, "detail": "A/B/C/D 四条路径：%s" % ("在" if tracks else "缺")})
     return res
 
 
@@ -71,7 +71,8 @@ def selftest():
             "OUTSIDER_VERIFY_RECEIPT.example.json", "OUTSIDER_PACK_who.template.json",
             "STATUS_20261202.md", "build_status.py", "status_check.py", "standards_check_v5.py",
             "registry_20261201.json", "PUBLIC_GREEN_LIST_v2.json", "GAP_ACTIONS_20261202.json",
-            "COMPETITOR_LINKS_20261202.json", "RUN_ALL_latest.json", "RUN_ALL_latest_NET.json"]
+            "COMPETITOR_LINKS_20261202.json", "RUN_ALL_latest.json", "RUN_ALL_latest_NET.json",
+            "INVITE_20261202.md", "SHORT_INVITE_20261202.md"]
     tmp = tempfile.mkdtemp()
     good = total = 0
     try:
@@ -92,6 +93,7 @@ def selftest():
         total += 1; good += 1 if run("指向改名后的文件", base.replace("WITNESS_HOWTO_20261202.md", "WITNESS_HOWTO_V9.md"), False) else 0
         total += 1; good += 1 if run("命令里换一个不存在的脚本", base.replace("python witness.py keygen", "python witness_all.py keygen"), False) else 0
         total += 1; good += 1 if run("删掉 C 路径", base.replace("## Track C", "## Track Z").replace("## C 路径", "## Z 路径"), False) else 0
+        total += 1; good += 1 if run("删掉 D 路径", base.replace("## Track D", "## Track Y").replace("## D 路径", "## Y 路径"), False) else 0
         total += 1; good += 1 if run("加一句「全部通过」", base + "\n\n本文所列检查全部通过。\n", False) else 0
         print("SELFTEST %d/%d" % (good, total))
         return 0 if good == total else 1
