@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""one_check.py (v2) —— 一条命令的自检入口，判词从二元改五档（stdlib only）
+"""one_check.py (v3) —— 一条命令的自检入口，判词从二元改五档（stdlib only）
+
+v3 只加一件：第七步 `suites`，把 2026-12-02 逐个接进来的七个外部一致性套件
+收成一条命令（`run_suites.py`，287 例）。加它的理由不是凑数——此前"287/287、
+0 分歧"这个数字是在七个不同驱动里各算一次得来的，七个形状就有七种漂法；
+现在这一个数字每次都由同一次运行算出，且该运行自带"喂坏验器必须被抓"的自测。
 
 改动的由来：2026-12-02 复盘了 `aos-standard/catalog` 在 tag `anchors-verify-v0.4` 上
 的 `anchors_verify.py`。它把结果分成五档，各自独立 exit code，并在规范正文里明写
@@ -32,6 +37,7 @@ STEPS = [
     ("interop", ["interop_bridge.py", "--check", "--dir", "."]),
     ("matrix", ["matrix_page_check.py", "--dir", "."]),
     ("readme", ["readme_check.py", "--dir", "."]),
+    ("suites", ["run_suites.py", "--quiet", "--json-out", "SUITES_ALL_20261202.json"]),
 ]
 
 # 钉住的信任根：改这里等于换信任根，属外发前须复核的改动。
@@ -54,7 +60,7 @@ def run(script, args, d):
     return ("OK" if r.returncode == 0 else "RED", tail[-1] if tail else ""), out
 
 
-CORE = ("registry", "anchor", "interop", "matrix", "readme")
+CORE = ("registry", "anchor", "interop", "matrix", "readme", "suites")
 
 
 def decide(rows, *, offline, pinned):
@@ -98,6 +104,7 @@ def main():
             ([("a", "OK", ""), ("anchor", "OK", ""), ("rfc3161", "OK", "")], False, False, "UNPINNED"),
             ([("a", "RED", ""), ("anchor", "OK", ""), ("rfc3161", "OK", "")], False, True, "FAILED"),
             ([("a", "TIMEOUT", ""), ("anchor", "OK", ""), ("rfc3161", "OK", "")], False, True, "FAILED"),
+            ([("suites", "RED", "")], False, True, "FAILED"),
         ]
         bad = 0
         for rows, offline, pinned, want in cases:
@@ -105,7 +112,7 @@ def main():
             ok = got == want
             bad += 0 if ok else 1
             print("%-4s want=%-10s got=%-10s %s" % ("PASS" if ok else "FAIL", want, got, why))
-        print("SELFTEST", "OK" if not bad else "RED", "6/6" if not bad else "%d 例不符" % bad)
+        print("SELFTEST", "OK" if not bad else "RED", "7/7" if not bad else "%d 例不符" % bad)
         return 0 if not bad else 1
 
     rows = []

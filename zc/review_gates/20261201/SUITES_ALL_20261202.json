@@ -1,0 +1,2880 @@
+{
+  "doc": "SUITES_ALL_20261202",
+  "generated_by": "run_suites.py",
+  "operator": "same operator (self-run)",
+  "package": "agent-evidence-vectors 0.36.3",
+  "suites_total_in_package": 62,
+  "vectors_total_in_package": 2963,
+  "suites_run": 7,
+  "totals": {
+    "vectors": 287,
+    "answered": 287,
+    "disagreements": 0
+  },
+  "results": [
+    {
+      "suite": "anchored-record-chain/v1",
+      "dir": "vectors-anchored-chain",
+      "verifier": "anchoredchain_verify.py",
+      "contract": "verifier case.json --json; exit 0 verified, 1 rejected",
+      "corpusDigest": "a92cf47c64f905ec6a57c4bf624c2667c075da4a76d58b4d251584831202dc86",
+      "vectors": 14,
+      "answered": 14,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "verified",
+          "answered": true,
+          "reason": "chain_anchored",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "intact"
+        },
+        {
+          "verdict": "verified",
+          "answered": true,
+          "reason": "records_after_last_anchor",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "records-after-last-anchor"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "t1-content-tamper"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "anchored_head_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "t2-tail-removal"
+        },
+        {
+          "verdict": "verified",
+          "answered": true,
+          "reason": "chain_anchored",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "t2-tail-removal-after-last-anchor"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "chain_link_broken",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "t3-middle-deletion"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "chain_link_broken",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "t4-reorder"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "t5-forged-insertion"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "record_from_other_chain",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "t6-cross-context-replay"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "chain_link_broken",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "t7-rollback-older-record"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "t8-metadata-tamper"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "anchored_head_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "t9-snapshot-rollback"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "anchored_head_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "rollback-to-abandoned-branch"
+        },
+        {
+          "verdict": "rejected",
+          "answered": true,
+          "reason": "anchor_signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "tail-removal-reanchored"
+        }
+      ]
+    },
+    {
+      "suite": "a2a-agent-card-canonicalization-conformance",
+      "dir": "vectors-a2a-jcs-v01",
+      "verifier": "jcs_verify.py",
+      "corpusDigest": "29b3f2c5a9c2e6b07dc7e925b13c81563e2efd407a62ce05df513fca04e9361c",
+      "rails": {
+        "rfc8785": {
+          "vectors": 53,
+          "answered": 53,
+          "disagreements": 0,
+          "vectors_report": [
+            {
+              "id": "A3-001",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b2261223a312c2262223a322c2263223a337d",
+              "expected": "7b2261223a312c2262223a322c2263223a337d",
+              "exit": 0
+            },
+            {
+              "id": "A3-002",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b226170706c65223a322c226d616e676f223a332c227a65627261223a317d",
+              "expected": "7b226170706c65223a322c226d616e676f223a332c227a65627261223a317d",
+              "exit": 0
+            },
+            {
+              "id": "A3-003",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b224170706c65223a322c226170706c65223a317d",
+              "expected": "7b224170706c65223a322c226170706c65223a317d",
+              "exit": 0
+            },
+            {
+              "id": "A3-004",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b2231223a332c223130223a312c2232223a327d",
+              "expected": "7b2231223a332c223130223a312c2232223a327d",
+              "exit": 0
+            },
+            {
+              "id": "A3-005",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b2263616665223a312c22636166c3a9223a327d",
+              "expected": "7b2263616665223a312c22636166c3a9223a327d",
+              "exit": 0
+            },
+            {
+              "id": "A3-006",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b2262f09f98806b6579223a312c2262efbc816b6579223a327d",
+              "expected": "7b2262f09f98806b6579223a312c2262efbc816b6579223a327d",
+              "exit": 0
+            },
+            {
+              "id": "A3-007",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b2278f0908080656e64223a312c2278ee8080656e64223a327d",
+              "expected": "7b2278f0908080656e64223a312c2278ee8080656e64223a327d",
+              "exit": 0
+            },
+            {
+              "id": "A3-008",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b2263616665cc81223a322c22636166c3a9223a317d",
+              "expected": "7b2263616665cc81223a322c22636166c3a9223a317d",
+              "exit": 0
+            },
+            {
+              "id": "A3-009",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b22223a312c2261223a327d",
+              "expected": "7b22223a312c2261223a327d",
+              "exit": 0
+            },
+            {
+              "id": "A3-010",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b22316b6579223a392c22396b6579223a362c22427261766f223a332c2244656c7461223a352c22466f7874726f74223a382c22486f74656c223a31312c225a756c75223a312c22616c706861223a322c22636861726c6965223a342c226563686f223a372c22676f6c66223a31307d",
+              "expected": "7b22316b6579223a392c22396b6579223a362c22427261766f223a332c2244656c7461223a352c22466f7874726f74223a382c22486f74656c223a31312c225a756c75223a312c22616c706861223a322c22636861726c6965223a342c226563686f223a372c22676f6c66223a31307d",
+              "exit": 0
+            },
+            {
+              "id": "A3-REJECT-011",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": null,
+              "expected": null,
+              "exit": 1
+            },
+            {
+              "id": "A3-REJECT-012",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": null,
+              "expected": null,
+              "exit": 1
+            },
+            {
+              "id": "A4-001",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226465736372697074696f6e223a22506c616e6966696520646573206974696ec3a97261697265732e222c226e616d65223a22436166c3a9204167656e74227d",
+              "expected": "7b226465736372697074696f6e223a22506c616e6966696520646573206974696ec3a97261697265732e222c226e616d65223a22436166c3a9204167656e74227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-002",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e616d65223a224578616d706c65204167656e74227d",
+              "expected": "7b226e616d65223a224578616d706c65204167656e74227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-003",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e6f7465223a2268656c6c6f20f09f988020776f726c64227d",
+              "expected": "7b226e6f7465223a2268656c6c6f20f09f988020776f726c64227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-004",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b22726177223a2261205c2271756f7465645c22205c5c20706174685c6e776974682061206e65776c696e65227d",
+              "expected": "7b22726177223a2261205c2271756f7465645c22205c5c20706174685c6e776974682061206e65776c696e65227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-005",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b22656d707479223a22227d",
+              "expected": "7b22656d707479223a22227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-006",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226374726c223a22615c7530303031625c753030316663227d",
+              "expected": "7b226374726c223a22615c7530303031625c753030316663227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-007",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226c6162656c223a22e4b8ade69687227d",
+              "expected": "7b226c6162656c223a22e4b8ade69687227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-008",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b2264656c223a22617f62227d",
+              "expected": "7b2264656c223a22617f62227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-009",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b22636f6d62696e696e67223a2265cc81636c616972227d",
+              "expected": "7b22636f6d62696e696e67223a2265cc81636c616972227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-010",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b2272746c223a22d8a7d984d8b3d984d8a7d985227d",
+              "expected": "7b2272746c223a22d8a7d984d8b3d984d8a7d985227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-011",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b2275726c223a2268747470733a2f2f6578616d706c652e636f6d2f6132612f7631227d",
+              "expected": "7b2275726c223a2268747470733a2f2f6578616d706c652e636f6d2f6132612f7631227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-012",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b22656d6f6a695f70616972223a22f09f9880f09f9881227d",
+              "expected": "7b22656d6f6a695f70616972223a22f09f9880f09f9881227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-REJECT-013",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": null,
+              "expected": null,
+              "exit": 1
+            },
+            {
+              "id": "A4-REJECT-014",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": null,
+              "expected": null,
+              "exit": 1
+            },
+            {
+              "id": "A4-REJECT-015",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": null,
+              "expected": null,
+              "exit": 1
+            },
+            {
+              "id": "A5-001",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b22746f6c6572616e6365223a302e3030303030317d",
+              "expected": "7b22746f6c6572616e6365223a302e3030303030317d",
+              "exit": 0
+            },
+            {
+              "id": "A5-002",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b22626967223a31652b32317d",
+              "expected": "7b22626967223a31652b32317d",
+              "exit": 0
+            },
+            {
+              "id": "A5-003",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a34327d",
+              "expected": "7b226e223a34327d",
+              "exit": 0
+            },
+            {
+              "id": "A5-004",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a2d31377d",
+              "expected": "7b226e223a2d31377d",
+              "exit": 0
+            },
+            {
+              "id": "A5-005",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a307d",
+              "expected": "7b226e223a307d",
+              "exit": 0
+            },
+            {
+              "id": "A5-006",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a307d",
+              "expected": "7b226e223a307d",
+              "exit": 0
+            },
+            {
+              "id": "A5-007",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a302e317d",
+              "expected": "7b226e223a302e317d",
+              "exit": 0
+            },
+            {
+              "id": "A5-008",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a332e31343135397d",
+              "expected": "7b226e223a332e31343135397d",
+              "exit": 0
+            },
+            {
+              "id": "A5-009",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a393030373139393235343734303939317d",
+              "expected": "7b226e223a393030373139393235343734303939317d",
+              "exit": 0
+            },
+            {
+              "id": "A5-010",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a2d3132332e3435367d",
+              "expected": "7b226e223a2d3132332e3435367d",
+              "exit": 0
+            },
+            {
+              "id": "A5-011",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a31652d377d",
+              "expected": "7b226e223a31652d377d",
+              "exit": 0
+            },
+            {
+              "id": "A5-012",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a3130303030303030303030303030303030303030307d",
+              "expected": "7b226e223a3130303030303030303030303030303030303030307d",
+              "exit": 0
+            },
+            {
+              "id": "A5-013",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a302e33303030303030303030303030303030347d",
+              "expected": "7b226e223a302e33303030303030303030303030303030347d",
+              "exit": 0
+            },
+            {
+              "id": "A5-014",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a3130307d",
+              "expected": "7b226e223a3130307d",
+              "exit": 0
+            },
+            {
+              "id": "A5-015",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226578705f7570706572223a31302c22747261696c696e675f7a65726f223a317d",
+              "expected": "7b226578705f7570706572223a31302c22747261696c696e675f7a65726f223a317d",
+              "exit": 0
+            },
+            {
+              "id": "A5-REJECT-016",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": null,
+              "expected": null,
+              "exit": 1
+            },
+            {
+              "id": "A5-REJECT-017",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": null,
+              "expected": null,
+              "exit": 1
+            },
+            {
+              "id": "A5-REJECT-018",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": null,
+              "expected": null,
+              "exit": 1
+            },
+            {
+              "id": "A6-001",
+              "group": "a6-arrays-nesting-literals",
+              "agree": true,
+              "answered": true,
+              "got": "7b226974656d73223a5b5d7d",
+              "expected": "7b226974656d73223a5b5d7d",
+              "exit": 0
+            },
+            {
+              "id": "A6-002",
+              "group": "a6-arrays-nesting-literals",
+              "agree": true,
+              "answered": true,
+              "got": "7b22636f6e666967223a7b7d7d",
+              "expected": "7b22636f6e666967223a7b7d7d",
+              "exit": 0
+            },
+            {
+              "id": "A6-003",
+              "group": "a6-arrays-nesting-literals",
+              "agree": true,
+              "answered": true,
+              "got": "7b226d6174726978223a5b5b312c325d2c5b332c345d5d7d",
+              "expected": "7b226d6174726978223a5b5b312c325d2c5b332c345d5d7d",
+              "exit": 0
+            },
+            {
+              "id": "A6-004",
+              "group": "a6-arrays-nesting-literals",
+              "agree": true,
+              "answered": true,
+              "got": "7b2261223a7b2262223a7b2263223a317d7d7d",
+              "expected": "7b2261223a7b2262223a7b2263223a317d7d7d",
+              "exit": 0
+            },
+            {
+              "id": "A6-005",
+              "group": "a6-arrays-nesting-literals",
+              "agree": true,
+              "answered": true,
+              "got": "7b226d69786564223a5b312c2274776f222c747275652c66616c73652c6e756c6c2c332e355d7d",
+              "expected": "7b226d69786564223a5b312c2274776f222c747275652c66616c73652c6e756c6c2c332e355d7d",
+              "exit": 0
+            },
+            {
+              "id": "A6-006",
+              "group": "a6-arrays-nesting-literals",
+              "agree": true,
+              "answered": true,
+              "got": "7b2276616c7565223a6e756c6c7d",
+              "expected": "7b2276616c7565223a6e756c6c7d",
+              "exit": 0
+            },
+            {
+              "id": "A6-007",
+              "group": "a6-arrays-nesting-literals",
+              "agree": true,
+              "answered": true,
+              "got": "7b22666c61675f66616c7365223a66616c73652c22666c61675f74727565223a747275657d",
+              "expected": "7b22666c61675f66616c7365223a66616c73652c22666c61675f74727565223a747275657d",
+              "exit": 0
+            },
+            {
+              "id": "A6-008",
+              "group": "a6-arrays-nesting-literals",
+              "agree": true,
+              "answered": true,
+              "got": "7b2264656570223a5b7b2278223a5b312c7b2279223a327d5d7d2c7b2278223a5b5d7d5d7d",
+              "expected": "7b2264656570223a5b7b2278223a5b312c7b2279223a327d5d7d2c7b2278223a5b5d7d5d7d",
+              "exit": 0
+            }
+          ]
+        },
+        "card-signing-input": {
+          "vectors": 57,
+          "answered": 57,
+          "disagreements": 0,
+          "vectors_report": [
+            {
+              "id": "A2-001",
+              "group": "a2-signatures-exclusion",
+              "agree": true,
+              "answered": true,
+              "got": "7b226361706162696c6974696573223a7b22707573684e6f74696669636174696f6e73223a66616c73652c2273747265616d696e67223a747275657d2c226e616d65223a224578616d706c65204167656e74227d",
+              "expected": "7b226361706162696c6974696573223a7b22707573684e6f74696669636174696f6e73223a66616c73652c2273747265616d696e67223a747275657d2c226e616d65223a224578616d706c65204167656e74227d",
+              "exit": 0
+            },
+            {
+              "id": "A2-002",
+              "group": "a2-signatures-exclusion",
+              "agree": true,
+              "answered": true,
+              "got": "7b226361706162696c6974696573223a7b22707573684e6f74696669636174696f6e73223a66616c73652c2273747265616d696e67223a747275657d2c226e616d65223a224578616d706c65204167656e74227d",
+              "expected": "7b226361706162696c6974696573223a7b22707573684e6f74696669636174696f6e73223a66616c73652c2273747265616d696e67223a747275657d2c226e616d65223a224578616d706c65204167656e74227d",
+              "exit": 0
+            },
+            {
+              "id": "A2-REJECT-003",
+              "group": "a2-signatures-exclusion",
+              "agree": true,
+              "answered": true,
+              "got": "7b226361706162696c6974696573223a7b22707573684e6f74696669636174696f6e73223a66616c73652c2273747265616d696e67223a747275657d2c226e616d65223a224578616d706c65204167656e74227d",
+              "expected": null,
+              "exit": 0
+            },
+            {
+              "id": "A2-REJECT-004",
+              "group": "a2-signatures-exclusion",
+              "agree": true,
+              "answered": true,
+              "got": "7b226361706162696c6974696573223a7b22707573684e6f74696669636174696f6e73223a66616c73652c2273747265616d696e67223a747275657d2c226e616d65223a224578616d706c65204167656e74227d",
+              "expected": null,
+              "exit": 0
+            },
+            {
+              "id": "A3-001",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b2261223a312c2262223a322c2263223a337d",
+              "expected": "7b2261223a312c2262223a322c2263223a337d",
+              "exit": 0
+            },
+            {
+              "id": "A3-002",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b226170706c65223a322c226d616e676f223a332c227a65627261223a317d",
+              "expected": "7b226170706c65223a322c226d616e676f223a332c227a65627261223a317d",
+              "exit": 0
+            },
+            {
+              "id": "A3-003",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b224170706c65223a322c226170706c65223a317d",
+              "expected": "7b224170706c65223a322c226170706c65223a317d",
+              "exit": 0
+            },
+            {
+              "id": "A3-004",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b2231223a332c223130223a312c2232223a327d",
+              "expected": "7b2231223a332c223130223a312c2232223a327d",
+              "exit": 0
+            },
+            {
+              "id": "A3-005",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b2263616665223a312c22636166c3a9223a327d",
+              "expected": "7b2263616665223a312c22636166c3a9223a327d",
+              "exit": 0
+            },
+            {
+              "id": "A3-006",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b2262f09f98806b6579223a312c2262efbc816b6579223a327d",
+              "expected": "7b2262f09f98806b6579223a312c2262efbc816b6579223a327d",
+              "exit": 0
+            },
+            {
+              "id": "A3-007",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b2278f0908080656e64223a312c2278ee8080656e64223a327d",
+              "expected": "7b2278f0908080656e64223a312c2278ee8080656e64223a327d",
+              "exit": 0
+            },
+            {
+              "id": "A3-008",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b2263616665cc81223a322c22636166c3a9223a317d",
+              "expected": "7b2263616665cc81223a322c22636166c3a9223a317d",
+              "exit": 0
+            },
+            {
+              "id": "A3-009",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b22223a312c2261223a327d",
+              "expected": "7b22223a312c2261223a327d",
+              "exit": 0
+            },
+            {
+              "id": "A3-010",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": "7b22316b6579223a392c22396b6579223a362c22427261766f223a332c2244656c7461223a352c22466f7874726f74223a382c22486f74656c223a31312c225a756c75223a312c22616c706861223a322c22636861726c6965223a342c226563686f223a372c22676f6c66223a31307d",
+              "expected": "7b22316b6579223a392c22396b6579223a362c22427261766f223a332c2244656c7461223a352c22466f7874726f74223a382c22486f74656c223a31312c225a756c75223a312c22616c706861223a322c22636861726c6965223a342c226563686f223a372c22676f6c66223a31307d",
+              "exit": 0
+            },
+            {
+              "id": "A3-REJECT-011",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": null,
+              "expected": null,
+              "exit": 1
+            },
+            {
+              "id": "A3-REJECT-012",
+              "group": "a3-object-key-ordering",
+              "agree": true,
+              "answered": true,
+              "got": null,
+              "expected": null,
+              "exit": 1
+            },
+            {
+              "id": "A4-001",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226465736372697074696f6e223a22506c616e6966696520646573206974696ec3a97261697265732e222c226e616d65223a22436166c3a9204167656e74227d",
+              "expected": "7b226465736372697074696f6e223a22506c616e6966696520646573206974696ec3a97261697265732e222c226e616d65223a22436166c3a9204167656e74227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-002",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e616d65223a224578616d706c65204167656e74227d",
+              "expected": "7b226e616d65223a224578616d706c65204167656e74227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-003",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e6f7465223a2268656c6c6f20f09f988020776f726c64227d",
+              "expected": "7b226e6f7465223a2268656c6c6f20f09f988020776f726c64227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-004",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b22726177223a2261205c2271756f7465645c22205c5c20706174685c6e776974682061206e65776c696e65227d",
+              "expected": "7b22726177223a2261205c2271756f7465645c22205c5c20706174685c6e776974682061206e65776c696e65227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-005",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b22656d707479223a22227d",
+              "expected": "7b22656d707479223a22227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-006",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226374726c223a22615c7530303031625c753030316663227d",
+              "expected": "7b226374726c223a22615c7530303031625c753030316663227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-007",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226c6162656c223a22e4b8ade69687227d",
+              "expected": "7b226c6162656c223a22e4b8ade69687227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-008",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b2264656c223a22617f62227d",
+              "expected": "7b2264656c223a22617f62227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-009",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b22636f6d62696e696e67223a2265cc81636c616972227d",
+              "expected": "7b22636f6d62696e696e67223a2265cc81636c616972227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-010",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b2272746c223a22d8a7d984d8b3d984d8a7d985227d",
+              "expected": "7b2272746c223a22d8a7d984d8b3d984d8a7d985227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-011",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b2275726c223a2268747470733a2f2f6578616d706c652e636f6d2f6132612f7631227d",
+              "expected": "7b2275726c223a2268747470733a2f2f6578616d706c652e636f6d2f6132612f7631227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-012",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b22656d6f6a695f70616972223a22f09f9880f09f9881227d",
+              "expected": "7b22656d6f6a695f70616972223a22f09f9880f09f9881227d",
+              "exit": 0
+            },
+            {
+              "id": "A4-REJECT-013",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": null,
+              "expected": null,
+              "exit": 1
+            },
+            {
+              "id": "A4-REJECT-014",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": null,
+              "expected": null,
+              "exit": 1
+            },
+            {
+              "id": "A4-REJECT-015",
+              "group": "a4-string-serialization",
+              "agree": true,
+              "answered": true,
+              "got": null,
+              "expected": null,
+              "exit": 1
+            },
+            {
+              "id": "A5-001",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b22746f6c6572616e6365223a302e3030303030317d",
+              "expected": "7b22746f6c6572616e6365223a302e3030303030317d",
+              "exit": 0
+            },
+            {
+              "id": "A5-002",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b22626967223a31652b32317d",
+              "expected": "7b22626967223a31652b32317d",
+              "exit": 0
+            },
+            {
+              "id": "A5-003",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a34327d",
+              "expected": "7b226e223a34327d",
+              "exit": 0
+            },
+            {
+              "id": "A5-004",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a2d31377d",
+              "expected": "7b226e223a2d31377d",
+              "exit": 0
+            },
+            {
+              "id": "A5-005",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a307d",
+              "expected": "7b226e223a307d",
+              "exit": 0
+            },
+            {
+              "id": "A5-006",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a307d",
+              "expected": "7b226e223a307d",
+              "exit": 0
+            },
+            {
+              "id": "A5-007",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a302e317d",
+              "expected": "7b226e223a302e317d",
+              "exit": 0
+            },
+            {
+              "id": "A5-008",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a332e31343135397d",
+              "expected": "7b226e223a332e31343135397d",
+              "exit": 0
+            },
+            {
+              "id": "A5-009",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a393030373139393235343734303939317d",
+              "expected": "7b226e223a393030373139393235343734303939317d",
+              "exit": 0
+            },
+            {
+              "id": "A5-010",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a2d3132332e3435367d",
+              "expected": "7b226e223a2d3132332e3435367d",
+              "exit": 0
+            },
+            {
+              "id": "A5-011",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a31652d377d",
+              "expected": "7b226e223a31652d377d",
+              "exit": 0
+            },
+            {
+              "id": "A5-012",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a3130303030303030303030303030303030303030307d",
+              "expected": "7b226e223a3130303030303030303030303030303030303030307d",
+              "exit": 0
+            },
+            {
+              "id": "A5-013",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a302e33303030303030303030303030303030347d",
+              "expected": "7b226e223a302e33303030303030303030303030303030347d",
+              "exit": 0
+            },
+            {
+              "id": "A5-014",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226e223a3130307d",
+              "expected": "7b226e223a3130307d",
+              "exit": 0
+            },
+            {
+              "id": "A5-015",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": "7b226578705f7570706572223a31302c22747261696c696e675f7a65726f223a317d",
+              "expected": "7b226578705f7570706572223a31302c22747261696c696e675f7a65726f223a317d",
+              "exit": 0
+            },
+            {
+              "id": "A5-REJECT-016",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": null,
+              "expected": null,
+              "exit": 1
+            },
+            {
+              "id": "A5-REJECT-017",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": null,
+              "expected": null,
+              "exit": 1
+            },
+            {
+              "id": "A5-REJECT-018",
+              "group": "a5-number-serialization",
+              "agree": true,
+              "answered": true,
+              "got": null,
+              "expected": null,
+              "exit": 1
+            },
+            {
+              "id": "A6-001",
+              "group": "a6-arrays-nesting-literals",
+              "agree": true,
+              "answered": true,
+              "got": "7b226974656d73223a5b5d7d",
+              "expected": "7b226974656d73223a5b5d7d",
+              "exit": 0
+            },
+            {
+              "id": "A6-002",
+              "group": "a6-arrays-nesting-literals",
+              "agree": true,
+              "answered": true,
+              "got": "7b22636f6e666967223a7b7d7d",
+              "expected": "7b22636f6e666967223a7b7d7d",
+              "exit": 0
+            },
+            {
+              "id": "A6-003",
+              "group": "a6-arrays-nesting-literals",
+              "agree": true,
+              "answered": true,
+              "got": "7b226d6174726978223a5b5b312c325d2c5b332c345d5d7d",
+              "expected": "7b226d6174726978223a5b5b312c325d2c5b332c345d5d7d",
+              "exit": 0
+            },
+            {
+              "id": "A6-004",
+              "group": "a6-arrays-nesting-literals",
+              "agree": true,
+              "answered": true,
+              "got": "7b2261223a7b2262223a7b2263223a317d7d7d",
+              "expected": "7b2261223a7b2262223a7b2263223a317d7d7d",
+              "exit": 0
+            },
+            {
+              "id": "A6-005",
+              "group": "a6-arrays-nesting-literals",
+              "agree": true,
+              "answered": true,
+              "got": "7b226d69786564223a5b312c2274776f222c747275652c66616c73652c6e756c6c2c332e355d7d",
+              "expected": "7b226d69786564223a5b312c2274776f222c747275652c66616c73652c6e756c6c2c332e355d7d",
+              "exit": 0
+            },
+            {
+              "id": "A6-006",
+              "group": "a6-arrays-nesting-literals",
+              "agree": true,
+              "answered": true,
+              "got": "7b2276616c7565223a6e756c6c7d",
+              "expected": "7b2276616c7565223a6e756c6c7d",
+              "exit": 0
+            },
+            {
+              "id": "A6-007",
+              "group": "a6-arrays-nesting-literals",
+              "agree": true,
+              "answered": true,
+              "got": "7b22666c61675f66616c7365223a66616c73652c22666c61675f74727565223a747275657d",
+              "expected": "7b22666c61675f66616c7365223a66616c73652c22666c61675f74727565223a747275657d",
+              "exit": 0
+            },
+            {
+              "id": "A6-008",
+              "group": "a6-arrays-nesting-literals",
+              "agree": true,
+              "answered": true,
+              "got": "7b2264656570223a5b7b2278223a5b312c7b2279223a327d5d7d2c7b2278223a5b5d7d5d7d",
+              "expected": "7b2264656570223a5b7b2278223a5b312c7b2279223a327d5d7d2c7b2278223a5b5d7d5d7d",
+              "exit": 0
+            }
+          ]
+        }
+      },
+      "vectors": 110,
+      "answered": 110,
+      "disagreements": 0,
+      "reasonParityMismatch": 0
+    },
+    {
+      "suite": "signature-coverage/v1",
+      "dir": "vectors-signature-coverage",
+      "verifier": "sigcov_verify.py",
+      "contract": "verifier record.json --json; exit 0 allow, 1 deny",
+      "corpusDigest": "9675d858355f9ceaf071380551de090ddec20ea5cbf6605241601712e882523d",
+      "vectors": 37,
+      "answered": 37,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "signature_covers_reading",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-one-entry-for-the-key"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "signature_covers_reading",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-empty-source"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "signature_covers_reading",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-key-repeated-in-sibling-maps"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "signature_covers_reading",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-key-repeated-across-list-elements"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "signature_covers_reading",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-keys-differing-in-case"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "signature_covers_reading",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-keys-differing-in-normal-form"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "signature_covers_reading",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-declared-exclusion-not-read"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "signature_covers_reading",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-largest-exact-integer"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "signature_covers_reading",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-number-spelled-another-way"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "contract_id_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-contract-id-missing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "contract_id_unknown",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-contract-id-unknown"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-signature-by-another-key"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-signature-over-other-bytes"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "payload_repeated_member",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-payload-repeats-member"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "payload_repeated_member",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-payload-repeats-nested-member"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "payload_repeated_member",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-payload-repeats-member-by-escape"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "number_not_interoperable",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-payload-integer-past-exact-range"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "number_not_interoperable",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-source-integer-past-exact-range"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "source_repeated_key",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-repeat-kept-last"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "source_repeated_key",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-repeat-kept-first"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "source_repeated_key",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-repeat-identical-values"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "source_repeated_key",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-repeat-with-entry-between"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "source_repeated_key",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-repeat-three-times"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "source_repeated_key",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-repeat-empty-key"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "source_repeated_key",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-repeat-in-nested-map"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "source_repeated_key",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-repeat-in-list-element"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "source_repeated_key",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-repeat-under-excluded-key"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "reading_differs_from_signed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-value-changed-after-signing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "reading_differs_from_signed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-member-added-after-signing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "reading_differs_from_signed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-member-missing-from-source"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "reading_differs_from_signed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-keys-folded-by-case"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "reading_differs_from_signed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-keys-folded-by-normal-form"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "reading_differs_from_signed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-null-member-dropped"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "reading_differs_from_signed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-number-signed-as-string"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "reading_differs_from_signed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-boolean-signed-as-number"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "consumer_reads_unsigned",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-consumer-reads-excluded-key"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "consumer_reads_unsigned",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-consumer-reads-under-excluded-key"
+        }
+      ]
+    },
+    {
+      "suite": "agent-card-receipt/v1",
+      "dir": "vectors-agent-card-receipt",
+      "verifier": "cardreceipt_verify.py",
+      "contract": "verifier <suite> <case-dir> --json; exit 0 accept, 1 reject",
+      "corpusDigest": "99c46fa19029691a1bdfb9f78f80c457639d9df985bf05e9609255006f07dd6e",
+      "vectors": 44,
+      "answered": 44,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "accept",
+          "answered": true,
+          "reason": "receipt_current",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "accept-card-without-signatures"
+        },
+        {
+          "verdict": "accept",
+          "answered": true,
+          "reason": "receipt_current",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "accept-signatures-excluded"
+        },
+        {
+          "verdict": "accept",
+          "answered": true,
+          "reason": "receipt_current",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "accept-default-members-kept"
+        },
+        {
+          "verdict": "accept",
+          "answered": true,
+          "reason": "receipt_current",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "accept-rfc8785-edges"
+        },
+        {
+          "verdict": "accept",
+          "answered": true,
+          "reason": "receipt_current",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "accept-receipt-extension-declared"
+        },
+        {
+          "verdict": "accept",
+          "answered": true,
+          "reason": "receipt_current",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "accept-unknown-member-kept"
+        },
+        {
+          "verdict": "accept",
+          "answered": true,
+          "reason": "receipt_current",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "accept-agent-key-thumbprints"
+        },
+        {
+          "verdict": "accept",
+          "answered": true,
+          "reason": "receipt_current",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "accept-result-degraded"
+        },
+        {
+          "verdict": "accept",
+          "answered": true,
+          "reason": "receipt_current",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "accept-other-receipt-revoked"
+        },
+        {
+          "verdict": "accept",
+          "answered": true,
+          "reason": "receipt_current",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "accept-at-issued-at"
+        },
+        {
+          "verdict": "accept",
+          "answered": true,
+          "reason": "receipt_current",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "accept-list-at-issued-at"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "statement_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "statement-duplicate-member"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "statement_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "statement-member-unexpected"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "statement_type_wrong",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "statement-type-wrong"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_type_wrong",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-type-wrong"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "subject_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "subject-two-members"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "subject_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "subject-digest-uppercase"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-result-unregistered"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-member-unexpected"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-registry-missing"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-time-fraction"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-time-offset"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-revocation-list-http"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-thumbprints-unsorted"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-run-digest-short"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "validity_window_inverted",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "validity-window-inverted"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "card_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "card-duplicate-member"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "card_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "card-not-an-object"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "card_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "card-integer-outside-i-json"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "card_digest_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "digest-defaults-pruned"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "card_digest_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "digest-signatures-included"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "card_digest_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "digest-not-rfc8785"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "card_digest_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "card-changed-after-receipt"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "receipt_not_yet_valid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-not-yet-valid"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "receipt_expired",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-expired"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "receipt_expired",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-expired-at-valid-until"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "revocation_list_absent",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "revocation-list-absent"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "revocation_list_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "revocation-list-payload-type-wrong"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "revocation_list_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "revocation-list-unsorted"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "revocation_list_signature",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "revocation-list-other-signer"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "revocation_list_signature",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "revocation-list-edited-after-signing"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "revocation_list_stale",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "revocation-list-stale"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "revocation_list_stale",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "revocation-list-not-yet-issued"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "receipt_revoked",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-revoked"
+        }
+      ]
+    },
+    {
+      "suite": "credential-release/v1",
+      "dir": "vectors-credential-release",
+      "verifier": "cardreceipt_verify.py",
+      "contract": "verifier <suite> <case-dir> --json; exit 0 accept, 1 reject",
+      "corpusDigest": "585eb6e3fabced309e7d27e1240f49574e4c2cdeb42bb5d05f2fb6e1f83a6ef2",
+      "vectors": 30,
+      "answered": 30,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "accept",
+          "answered": true,
+          "reason": "release_bound",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "accept-release-on-passing-receipt"
+        },
+        {
+          "verdict": "accept",
+          "answered": true,
+          "reason": "release_bound",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "accept-pass-indirect-minimum"
+        },
+        {
+          "verdict": "accept",
+          "answered": true,
+          "reason": "release_bound",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "accept-ttl-ends-at-receipt-expiry"
+        },
+        {
+          "verdict": "accept",
+          "answered": true,
+          "reason": "release_bound",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "accept-released-at-receipt-issued-at"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "statement_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "statement-not-json"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "statement_type_wrong",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "statement-type-wrong"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_type_wrong",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-type-wrong"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "subject_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "subject-digest-uppercase"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "credential_fields",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "credential-carries-secret"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "credential_fields",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "credential-carries-token-hash"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-min-result-degraded"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-ttl-zero"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-ttl-boolean"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-scope-unsorted"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-scope-empty"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-receipt-type-other"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "predicate_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-broker-missing"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "receipt_digest_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-digest-mismatch"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "receipt_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-malformed"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "receipt_fields_differ",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-fields-differ"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "subject_not_receipted",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "subject-not-receipted"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "receipt_not_passing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-not-passing"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "receipt_not_current",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-not-current"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "receipt_not_current",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-not-current-at-valid-until"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "credential_outlives_receipt",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "credential-outlives-receipt"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "revocation_list_digest_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "revocation-list-digest-mismatch"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "revocation_list_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "revocation-list-malformed"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "revocation_list_signature",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "revocation-list-other-signer"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "revocation_list_stale",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "revocation-list-stale"
+        },
+        {
+          "verdict": "reject",
+          "answered": true,
+          "reason": "receipt_revoked",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-revoked"
+        }
+      ]
+    },
+    {
+      "suite": "evidence-state/v1",
+      "dir": "vectors-evidence-state",
+      "verifier": "evidencestate_verify.py",
+      "contract": "verifier record.json --json; exit 0 allow, 1 deny",
+      "corpusDigest": "394408df7e8a0a0cb1abf5ac92f9729463dac4a0dfb5bdd78fdb43c88573a578",
+      "vectors": 25,
+      "answered": 25,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "state_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-es0"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "state_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-es1"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "state_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-es2"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "state_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-es3"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "state_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-es4"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "state_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-es5"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "state_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-es6"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "state_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-es7"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "state_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-es8"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "state_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-es2-two-anomalies-below-threshold"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "state_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-es2-no-threshold-declared"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "contract_id_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-contract-id-missing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "contract_id_unknown",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-contract-id-unknown"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "record_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-record-malformed"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "evidence_state_unregistered",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-state-unregistered"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "observations_inconsistent",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-pathway-without-propagation"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "observations_inconsistent",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-propagation-without-anomaly"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "observations_inconsistent",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-verified-containment-unrecorded"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "clean_without_coverage",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-clean-without-coverage"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "evidence_state_unsupported",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-es3-below-threshold"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "evidence_state_unsupported",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-es6-containment-unverified"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "evidence_state_unsupported",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-es8-containment-unrecorded"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "evidence_state_understated",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-es1-with-anomaly"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "evidence_state_understated",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-es2-with-propagation"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "evidence_state_understated",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-es6-with-external-effects"
+        }
+      ]
+    },
+    {
+      "suite": "trace-registry-anchor/v1",
+      "dir": "vectors-trace-anchor",
+      "verifier": "traceanchor_verify.py",
+      "contract": null,
+      "corpusDigest": "bda9952cc553d78d4315e6119e745bb15bb0078fe70c2de29d196679d0582144",
+      "vectors": 27,
+      "answered": 27,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "anchored",
+          "answered": true,
+          "reason": "included_link_unchecked",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "anchored-one-leaf"
+        },
+        {
+          "verdict": "anchored",
+          "answered": true,
+          "reason": "included_link_unchecked",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "anchored-five-leaves-right-edge"
+        },
+        {
+          "verdict": "anchored",
+          "answered": true,
+          "reason": "included_link_unchecked",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "anchored-eight-leaves-interior"
+        },
+        {
+          "verdict": "anchored",
+          "answered": true,
+          "reason": "included_link_unchecked",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "anchored-proof-only-receipt"
+        },
+        {
+          "verdict": "anchored",
+          "answered": true,
+          "reason": "included_link_unchecked",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "anchored-non-ascii-signed-record"
+        },
+        {
+          "verdict": "anchored",
+          "answered": true,
+          "reason": "included_link_unchecked",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "anchored-max-safe-integer"
+        },
+        {
+          "verdict": "anchored",
+          "answered": true,
+          "reason": "included_link_unchecked",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "anchored-transparency-names-other-batch"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "receipt_absent",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-absent"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "receipt_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-path-uppercase-hex"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "receipt_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-index-boolean"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "receipt_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-root-unprefixed"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "entry_absent",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "entry-absent"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "entry_absent",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "self-anchored-no-entry"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "entry_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "entry-leaf-count-boolean"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "entry_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "entry-producer-empty"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "entry_malformed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "entry-missing-ts"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "receipt_root_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "self-anchored-with-real-entry"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "receipt_root_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-root-lies"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "receipt_root_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-subtree-root"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "receipt_count_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "receipt-count-lies"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "index_out_of_range",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "index-equals-count"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "index_out_of_range",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "index-negative"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "claim_outside_profile",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "claim-float"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "claim_outside_profile",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "claim-integer-2-53"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "proof_does_not_replay",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "pre-signature-anchored"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "proof_does_not_replay",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "truncated-path"
+        },
+        {
+          "verdict": "refused",
+          "answered": true,
+          "reason": "proof_does_not_replay",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "proof-only-receipt-other-batch"
+        }
+      ]
+    }
+  ]
+}
