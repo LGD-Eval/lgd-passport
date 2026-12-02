@@ -26,16 +26,27 @@ def L(d, n, required=True):
     with open(p, encoding="utf-8") as f:
         return json.load(f)
 
-def build(d):
-    def pick(base):
-        for v in ("v14", "v13", "v12", "latest"):
-            n = ("RUN_ALL_latest%s.json" % ("_NET" if base else "")) if v == "latest" else "RUN_ALL_20261202_%s%s.json" % (v, "_NET" if base else "")
-            if os.path.exists(os.path.join(d, n)):
-                return L(d, n)
-        print("MISSING " + base)
+def pick(d, net):
+    """挑版本号最大的那份回执：不许写死 v14（写死了就会出现「页上 18/18、实际 20/20」）。"""
+    import re
+    suf = "_NET" if net else ""
+    best = None
+    for n in os.listdir(d):
+        m = re.match(r"^RUN_ALL_20261202_v(\d+)%s\.json$" % suf, n)
+        if m:
+            v = int(m.group(1))
+            if best is None or v > best[0]:
+                best = (v, n)
+    name = best[1] if best else ("RUN_ALL_latest%s.json" % suf)
+    if not os.path.exists(os.path.join(d, name)):
+        print("MISSING RUN_ALL" + suf)
         sys.exit(2)
-    ra = pick(False)
-    ra_net = pick(True)
+    return L(d, name), name
+
+
+def build(d):
+    ra, ra_name = pick(d, False)
+    ra_net, ra_net_name = pick(d, True)
     reg = L(d, "registry_20261201.json")
     gl = L(d, "PUBLIC_GREEN_LIST_v2.json")
     gap = L(d, "GAP_ACTIONS_20261202.json")
@@ -144,17 +155,7 @@ def snapshot(d, s):
     """把「这一页的数字取自哪两个回执」连同哈希记下来，供 status_check 认账。"""
     rec = {}
     for key, net in (("run_all", False), ("run_all_net", True)):
-        name = None
-        # 优先指向会入库的那份：STATUS_INPUT 里写的名字，别人拉下来也得能对上
-        for cand in (("RUN_ALL_20261202_v14%s.json" % ("_NET" if net else "")),
-                     ("RUN_ALL_20261202_v13%s.json" % ("_NET" if net else "")),
-                     ("RUN_ALL_20261202_v12%s.json" % ("_NET" if net else "")),
-                     ("RUN_ALL_latest%s.json" % ("_NET" if net else ""))):
-            if os.path.exists(os.path.join(d, cand)):
-                name = cand
-                break
-        if name is None:
-            continue
+        _, name = pick(d, net)
         b = open(os.path.join(d, name), "rb").read()
         rec[key] = {"file": name, "sha256": hashlib.sha256(b).hexdigest(),
                     "passed": s[key][0], "total": s[key][1], "result": s[key][2]}

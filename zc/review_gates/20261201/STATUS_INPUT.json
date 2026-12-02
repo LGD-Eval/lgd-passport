@@ -2,17 +2,17 @@
   "when": "2026-12-02",
   "run": {
     "run_all": {
-      "file": "RUN_ALL_20261202_v14.json",
-      "sha256": "f8f20d885a31277bd29462c3e4b48b1aa2098905c052e7f4b2c83712d92269c6",
-      "passed": 18,
-      "total": 18,
+      "file": "RUN_ALL_20261202_v16.json",
+      "sha256": "473bb78914e2582da6adf3a82110cedebfa7ba1a3c3827a867201b5c91d2ac70",
+      "passed": 20,
+      "total": 20,
       "result": "PASS"
     },
     "run_all_net": {
-      "file": "RUN_ALL_20261202_v14_NET.json",
-      "sha256": "f56d5ed321ed200f9e75a5726b0d1614e2a780a1a4c2be8655ad83e9bb6da5eb",
-      "passed": 19,
-      "total": 19,
+      "file": "RUN_ALL_20261202_v16_NET.json",
+      "sha256": "80ca2106114daaf81980d0ae3d6fc06fb1c2138e47f27156576b5903d311bc56",
+      "passed": 21,
+      "total": 21,
       "result": "PASS"
     }
   }
