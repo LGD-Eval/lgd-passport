@@ -1,0 +1,20 @@
+{
+  "corpusDigest": "9675d858355f9ceaf071380551de090ddec20ea5cbf6605241601712e882523d",
+  "failures": [],
+  "rail": "external",
+  "suite": "signature-coverage/v1",
+  "totals": {
+    "conform": 37,
+    "fail": 0,
+    "suiteRefusals": 0,
+    "vectors": 37
+  },
+  "verifier": {
+    "command": [
+      "python3",
+      "/home/user/Doubao/chats/38455861795205890/sigcov_verify.py"
+    ],
+    "note": "external verifier: python3 /home/user/Doubao/chats/38455861795205890/sigcov_verify.py",
+    "vectorsExecuted": 37
+  }
+}
