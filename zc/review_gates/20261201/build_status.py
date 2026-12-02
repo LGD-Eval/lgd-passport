@@ -28,7 +28,7 @@ def L(d, n, required=True):
 
 def build(d):
     def pick(base):
-        for v in ("latest", "v11", "v10"):
+        for v in ("v14", "v13", "v12", "latest"):
             n = ("RUN_ALL_latest%s.json" % ("_NET" if base else "")) if v == "latest" else "RUN_ALL_20261202_%s%s.json" % (v, "_NET" if base else "")
             if os.path.exists(os.path.join(d, n)):
                 return L(d, n)
@@ -146,7 +146,8 @@ def snapshot(d, s):
     for key, net in (("run_all", False), ("run_all_net", True)):
         name = None
         # 优先指向会入库的那份：STATUS_INPUT 里写的名字，别人拉下来也得能对上
-        for cand in (("RUN_ALL_20261202_v13%s.json" % ("_NET" if net else "")),
+        for cand in (("RUN_ALL_20261202_v14%s.json" % ("_NET" if net else "")),
+                     ("RUN_ALL_20261202_v13%s.json" % ("_NET" if net else "")),
                      ("RUN_ALL_20261202_v12%s.json" % ("_NET" if net else "")),
                      ("RUN_ALL_latest%s.json" % ("_NET" if net else ""))):
             if os.path.exists(os.path.join(d, cand)):
