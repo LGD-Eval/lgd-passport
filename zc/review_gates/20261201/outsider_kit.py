@@ -42,6 +42,14 @@ README = """# 请先读我（给无关系第三方）
 这个包请你独立跑一遍、独立签一次字。**我们不要求你同意任何结论**，只要求：
 你自己跑、如实写你是谁、如实写你和我是什么关系。跑出问题就照有问题写，那也是有效证据。
 
+## 先做一步（否则后面的回执作废）
+
+打开 `who.json`，**只填 `runner` 这一项**（你的名字或账号），其余空跑完再补。
+
+原因写在 `run_me.py` 里：它启动时读 `who.json.runner` 传给核验器，决定回执上的 `run_by`。
+如果 `runner` 空着就跑，回执会被标成「匿名干跑」，收件判器会退回——不是怀疑你，是这份回执无法归因。
+填好后如果已经跑过，重跑一次 `run_me.py` 即可。
+
 ## 三条命令（Python 3.9+，不需要联网、不需要装任何东西）
 
 ```
@@ -105,6 +113,11 @@ try:
     run_by = (json.load(open(os.path.join(here, "who.json"), encoding="utf-8")).get("runner") or "").strip()
 except Exception:
     pass
+if not run_by:
+    print("== 注意：who.json 里 runner 还是空的 ==")
+    print("   本次回执会被标成「匿名干跑」，收件判器会退回。")
+    print("   请先在 who.json 填 runner（你的名字或账号），再重跑一次本命令。")
+    print("")
 cmd = [sys.executable, os.path.join(here, "verify_log.py"), "--dir", os.path.join(here, "files"), "--gen", "d"]
 if run_by:
     cmd += ["--run-by", run_by]
