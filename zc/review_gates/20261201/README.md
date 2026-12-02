@@ -22,8 +22,8 @@ Tiers: A 0 / B 1 / C 2 / D 21. Self-provable cells 83 of 204; 72 cells (G5/G10/G
 ```bash
 git clone --depth 1 https://github.com/zhaoxinghua09-cell/lgd-passport
 cd lgd-passport/zc/review_gates/20261201
-python run_all.py --dir .                    # 14 checks, offline  -> PASS 14/14
-python run_all.py --dir . --with-network     # + 88 citation links -> PASS 15/15
+python run_all.py --dir .                    # 15 checks, offline  -> PASS 15/15
+python run_all.py --dir . --with-network     # + 88 citation links -> PASS 16/16
 ```
 
 What that run covers: the gate checker's own 58 poisoned cases, the Merkle log algorithm (17), the witness tool (7), the board self-check (5), the link checker (3), the public registry recomputation (`all_green=0`, `REFUSE`), and an offline verification of the size-15 log (inclusion + prefix roots + RFC 9162 consistency proof).
@@ -56,6 +56,7 @@ A self-run on another machine is recorded as a cross-machine recheck, never as t
 | `matrix_page_check.py` / `能力矩阵_20261202.html` | capability page: zero external refs, numbers match data |
 | `standards_check_v5.py` | the G1–G12 checker (58 poisoned cases in `--selftest`) |
 | `mlog.py`, `witness.py` | log algorithm and witness tool, each with its own poisoned tests |
+| `referenced_files_check.py` | every file named in the READMEs and the matrix must actually exist |
 | `fuzz_verify.py` | 200 random mutations against the checker: every one must be judged red, none may crash |
 | `outsider_verify.py` | one-file, stdlib-only checker a stranger can run: re-derives root, proofs and prefix roots, writes a receipt with machine and file hashes |
 | `mlog_cross.py` | a second, independent tree implementation (pyramid vs split) that re-derives root, proofs and prefix roots |
