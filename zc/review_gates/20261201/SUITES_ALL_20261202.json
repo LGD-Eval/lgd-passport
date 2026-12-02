@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 29,
+  "suites_run": 30,
   "totals": {
-    "vectors": 822,
-    "answered": 822,
+    "vectors": 833,
+    "answered": 833,
     "disagreements": 0
   },
   "results": [
@@ -8544,6 +8544,145 @@
           "agree": true,
           "reason": "PASS",
           "reasons": []
+        }
+      ]
+    },
+    {
+      "suite": "self-reported-record-conformance",
+      "dir": "vectors-self-reported-record",
+      "verifier": "selfrecord_verify.py",
+      "contract": "<member.json> --json; verdict + every code that fired",
+      "corpusDigest": "75393685568336f1ca2a5b1836f42d7e498b4927930234e7cc11d8f4aa81a064",
+      "vectors": 11,
+      "answered": 11,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "statusCounts": {
+        "PASS": 11,
+        "FAIL": 0
+      },
+      "vectors_report": [
+        {
+          "id": "v27d7d1f2907c93b7",
+          "verdict": "invalid",
+          "codes": [
+            "memory-digest-not-over-named-path"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "memory-digest-not-over-named-path",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "v308c9f77bd7e1006",
+          "verdict": "valid",
+          "codes": [],
+          "answered": true,
+          "agree": true,
+          "reason": "",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "v4c2b7e742b70b493",
+          "verdict": "invalid",
+          "codes": [
+            "attesting-key-in-self-signers"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "attesting-key-in-self-signers",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "v6ba13900c29be2ca",
+          "verdict": "invalid",
+          "codes": [
+            "ledger-members-disagree"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "ledger-members-disagree",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "v730be9199668cf6d",
+          "verdict": "valid",
+          "codes": [],
+          "answered": true,
+          "agree": true,
+          "reason": "",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "v95b74832c6cc3173",
+          "verdict": "valid",
+          "codes": [],
+          "answered": true,
+          "agree": true,
+          "reason": "",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "v9e808d2647227acf",
+          "verdict": "valid",
+          "codes": [],
+          "answered": true,
+          "agree": true,
+          "reason": "",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "vaab489ae4d909406",
+          "verdict": "invalid",
+          "codes": [
+            "field-claims-coverage-uncovered"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "field-claims-coverage-uncovered",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "vac020bc4f647790d",
+          "verdict": "valid",
+          "codes": [],
+          "answered": true,
+          "agree": true,
+          "reason": "",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "vb3ad83a8e48d43d1",
+          "verdict": "malformed",
+          "codes": [
+            "record-malformed"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "record-malformed",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "vcfa46b7eb3d08f55",
+          "verdict": "invalid",
+          "codes": [
+            "turn-unsigned-by-attesting-key"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "turn-unsigned-by-attesting-key",
+          "reasons": [],
+          "stderr": null
         }
       ]
     }

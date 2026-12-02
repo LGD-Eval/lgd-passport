@@ -230,6 +230,47 @@ def run_receipt(spec, root):
     }
 
 
+def run_firing(spec, root):
+    """Suites whose manifest declares a verdict and a code list rather than one reason.
+
+    Every rule that fires is reported, so the comparison is on the whole list: a
+    verifier that answers the right verdict with the wrong set of codes has not
+    found the same defects.
+    """
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows = []
+    for vec in man["vectors"]:
+        expected = vec.get("expected") or {}
+        body, code, err = call([spec["verifier"], os.path.join(d, vec["file"]), "--json"])
+        codes = body.get("reasons") if isinstance(body, dict) else None
+        decision = body.get("decision") if isinstance(body, dict) else None
+        rows.append({
+            "id": vec["id"],
+            "verdict": decision,
+            "codes": codes,
+            "answered": decision is not None,
+            "agree": decision == expected.get("verdict") and codes == expected.get("codes"),
+            "reason": ",".join(codes) if isinstance(codes, list) else None,
+            "reasons": [],
+            "stderr": err if decision is None else None,
+        })
+    return {
+        "suite": man["suite"],
+        "dir": spec["dir"],
+        "verifier": spec["verifier"],
+        "contract": "<member.json> --json; verdict + every code that fired",
+        "corpusDigest": man.get("corpusDigest"),
+        "vectors": len(rows),
+        "answered": sum(1 for r in rows if r["answered"]),
+        "disagreements": sum(1 for r in rows if not r["agree"]),
+        "reasonParityMismatch": 0,
+        "statusCounts": {"PASS": sum(1 for r in rows if r["agree"]),
+                         "FAIL": sum(1 for r in rows if not r["agree"])},
+        "vectors_report": rows,
+    }
+
+
 def run_a2a(spec, root):
     """Two rails over the same 57 cards; the signatures-exclusion group is card-only."""
     d = os.path.join(root, spec["dir"])
@@ -391,6 +432,8 @@ SPECS = [
     {"dir": "vectors-receipt-signature", "suite": "receipt-signature-conformance",
      "verifier": "receiptsignature_verify.py", "style": "receipt",
      "runner": "receipt"},
+    {"dir": "vectors-self-reported-record", "suite": "self-reported-record-conformance",
+     "verifier": "selfrecord_verify.py", "style": "firing", "runner": "firing"},
 ]
 
 
@@ -444,7 +487,8 @@ def main():
     root = corpus_root()
     results = []
     for spec in SPECS:
-        fn = {"a2a": run_a2a, "receipt": run_receipt}.get(spec["runner"], run_simple)
+        fn = {"a2a": run_a2a, "receipt": run_receipt,
+              "firing": run_firing}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six
