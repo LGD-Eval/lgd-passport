@@ -268,6 +268,12 @@ SPECS = [
     {"dir": "vectors-decision-client-failure-modes", "suite": "decision-client-failure-modes/v1",
      "verifier": "decisionclient_verify.py", "style": "file", "entry": "record.json",
      "runner": "simple"},
+    {"dir": "vectors-agent-change-admission", "suite": "agent-change-admission/v1",
+     "verifier": "changeadmission_verify.py", "style": "file", "entry": "case.json",
+     "runner": "simple"},
+    {"dir": "vectors-agentic-process-evidence", "suite": "agentic-process-evidence/v0.1",
+     "verifier": "agenticprocess_verify.py", "style": "file", "entry": "case.json",
+     "runner": "simple"},
 ]
 
 

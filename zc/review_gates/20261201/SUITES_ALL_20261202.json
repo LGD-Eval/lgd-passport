@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 26,
+  "suites_run": 28,
   "totals": {
-    "vectors": 706,
-    "answered": 706,
+    "vectors": 793,
+    "answered": 793,
     "disagreements": 0
   },
   "results": [
@@ -7310,6 +7310,902 @@
           "reasonAgree": true,
           "stderr": null,
           "id": "reject-effect-on-deny"
+        }
+      ]
+    },
+    {
+      "suite": "agent-change-admission/v1",
+      "dir": "vectors-agent-change-admission",
+      "verifier": "changeadmission_verify.py",
+      "contract": "verifier case.json --json",
+      "corpusDigest": "27623d6a4a10f4cd0aedc1145182c276456e619c3ae771ec646746ef823f5ec4",
+      "vectors": 35,
+      "answered": 35,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "supported",
+          "answered": true,
+          "reason": "admitted_receipt_verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "admitted"
+        },
+        {
+          "verdict": "supported",
+          "answered": true,
+          "reason": "rejection_receipt_verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "rejected"
+        },
+        {
+          "verdict": "supported",
+          "answered": true,
+          "reason": "admitted_receipt_verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "admitted-reports-not-supplied"
+        },
+        {
+          "verdict": "supported",
+          "answered": true,
+          "reason": "admitted_receipt_verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "admitted-unpinned-cosigner"
+        },
+        {
+          "verdict": "supported",
+          "answered": true,
+          "reason": "admitted_receipt_verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "admitted-informational-check-failed"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "tampered-payload"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "tampered-signature"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "untrusted_key",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "wrong-key"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "wrong-key-claims-pinned-keyid"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "unsupported_payload_type",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "wrong-payload-type"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "payload_not_json_object",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "payload-not-object"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "unsupported_predicate",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "wrong-predicate"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "unsupported_predicate",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "missing-predicate"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "payload_field_invalid:parent",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "field-parent-empty"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "payload_field_invalid:candidate",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "field-candidate-missing"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "payload_field_invalid:candidate_digest",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "field-candidate-digest-uppercase"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "payload_field_invalid:evaluator",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "field-evaluator-no-version"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "payload_field_invalid:evaluator.components.suite_file",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "field-suite-file-short"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "payload_field_invalid:exceptions",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "field-exceptions-object"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "payload_field_invalid:admitted",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "field-admitted-string"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "payload_field_invalid:checks",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "field-check-passed-string"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "payload_field_invalid:corpus_digests",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "field-corpus-digest-not-hex"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "payload_field_invalid:report_digests",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "field-report-digests-empty"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "gate_missing:authority",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "gate-missing"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "admitted_with_failed_gate:heldout",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "admitted-with-failed-gate"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "rejected_with_all_gates_passed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "rejected-with-all-gates-passed"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "report_digest_mismatch:heldout-summary",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "report-digest-mismatch"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "report_not_named:audit-cohort",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "report-not-named"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "report_not_supplied:replay:guard-refund-over-limit",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "report-not-supplied"
+        },
+        {
+          "verdict": "no_verdict",
+          "answered": true,
+          "reason": "malformed_envelope",
+          "exit": 2,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "malformed-not-json"
+        },
+        {
+          "verdict": "no_verdict",
+          "answered": true,
+          "reason": "malformed_envelope",
+          "exit": 2,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "malformed-signature-not-base64"
+        },
+        {
+          "verdict": "supported",
+          "answered": true,
+          "reason": "admitted_receipt_verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "intoto-admitted"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "subject_digest_mismatch",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "intoto-subject-mismatch"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "unsupported_statement_type",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "intoto-statement-type"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "intoto-tampered-payload"
+        }
+      ]
+    },
+    {
+      "suite": "agentic-process-evidence/v0.1",
+      "dir": "vectors-agentic-process-evidence",
+      "verifier": "agenticprocess_verify.py",
+      "contract": "verifier case.json --json",
+      "corpusDigest": "17bb6d15a07170b85caf4d06e70f4b3571590c4c1083e5834b9158a5cd621ff9",
+      "vectors": 52,
+      "answered": 52,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "supported",
+          "answered": true,
+          "reason": "process_evidence_verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "published-example"
+        },
+        {
+          "verdict": "supported",
+          "answered": true,
+          "reason": "process_evidence_verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "minimal-required-fields"
+        },
+        {
+          "verdict": "supported",
+          "answered": true,
+          "reason": "process_evidence_verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "session-as-subject"
+        },
+        {
+          "verdict": "supported",
+          "answered": true,
+          "reason": "process_evidence_verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "unknown-fields-ignored"
+        },
+        {
+          "verdict": "supported",
+          "answered": true,
+          "reason": "process_evidence_verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "inline-context-artifact"
+        },
+        {
+          "verdict": "supported",
+          "answered": true,
+          "reason": "process_evidence_verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "result-misaligned"
+        },
+        {
+          "verdict": "supported",
+          "answered": true,
+          "reason": "process_evidence_verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "unpinned-cosigner"
+        },
+        {
+          "verdict": "supported",
+          "answered": true,
+          "reason": "process_evidence_verified",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "jfrog-predicate-type"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "tampered-payload"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "tampered-signature"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "untrusted_key",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "wrong-key"
+        },
+        {
+          "verdict": "contradicted",
+          "answered": true,
+          "reason": "signature_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "wrong-key-claims-pinned-keyid"
+        },
+        {
+          "verdict": "no_verdict",
+          "answered": true,
+          "reason": "malformed_envelope",
+          "exit": 2,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "malformed-not-json"
+        },
+        {
+          "verdict": "no_verdict",
+          "answered": true,
+          "reason": "malformed_envelope",
+          "exit": 2,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "malformed-signature-not-base64"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "unsupported_payload_type",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "wrong-payload-type"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "payload_not_json_object",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "payload-not-object"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "unsupported_statement_type",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "statement-type-v01"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "unsupported_predicate",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-type-pr-example-spelling"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "unsupported_predicate",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-type-missing"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:createdAt",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "created-at-missing"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:createdAt",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "created-at-placeholder"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:createdBy",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "created-by-empty"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:subject",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "subject-empty"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:subject",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "subject-no-uri"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:subject",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "subject-digest-empty"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:subject",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "subject-git-commit-elided"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "predicate-not-object"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.processType",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "process-type-missing"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.processType",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "process-type-empty"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.providers",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "providers-empty"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.providers[].harness",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "harness-missing"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.providers[].harness",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "harness-version-missing"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.providers[].agent",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "agent-name-empty"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.providers[].languageModels",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "language-model-resolved-empty"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.result",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "result-missing"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.result",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "result-not-listed"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.owner",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "owner-missing"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.startTimestamp",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "start-timestamp-placeholder"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.endTimestamp",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "end-timestamp-missing"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.traceId",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "trace-id-empty"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.sessionsLogs",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "session-log-no-digest"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.sessionsLogs",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "session-log-uri-placeholder"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.tools",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "tool-name-missing"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.tools",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "tool-version-empty"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.contextArtifacts",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "context-artifact-uri-and-data"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.contextArtifacts",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "context-artifact-neither"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.contextArtifacts",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "context-artifact-sha256-short"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.contextArtifacts",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "context-artifact-tags-string"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.custom",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "custom-not-object"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.intents",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "intents-not-strings"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.processSummary",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "process-summary-not-string"
+        },
+        {
+          "verdict": "not_established",
+          "answered": true,
+          "reason": "field_invalid:predicate.reviewers",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reviewers-not-strings"
         }
       ]
     }
