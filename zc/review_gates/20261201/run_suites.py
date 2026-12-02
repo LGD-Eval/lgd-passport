@@ -250,6 +250,15 @@ SPECS = [
     {"dir": "vectors-incident-evidence-cell", "suite": "incident-evidence-cell/v1",
      "verifier": "evidencecell_verify.py", "style": "file", "entry": "record.json",
      "runner": "simple"},
+    {"dir": "vectors-agent-payment-mandate", "suite": "agent-payment-mandate/v1",
+     "verifier": "paymentmandate_verify.py", "style": "file", "entry": "case.json",
+     "runner": "simple"},
+    {"dir": "vectors-aggregate-accounting", "suite": "aggregate-accounting/v1",
+     "verifier": "aggregateaccounting_verify.py", "style": "file", "entry": "record.json",
+     "runner": "simple"},
+    {"dir": "vectors-grade-floor", "suite": "evidence-grade-floor/v1",
+     "verifier": "gradefloor_verify.py", "style": "file", "entry": "case.json",
+     "runner": "simple"},
 ]
 
 
