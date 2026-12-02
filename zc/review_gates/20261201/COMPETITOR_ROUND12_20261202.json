@@ -1,0 +1,113 @@
+{
+  "round": 12,
+  "date": "2026-12-02",
+  "checked_from": "云主机（Linux，Python 3.12），UA=Mozilla/5.0",
+  "checked": 8,
+  "hits": 7,
+  "records": [
+    {
+      "name": "RFC 9162（证书透明 v2）",
+      "url": "https://www.rfc-editor.org/rfc/rfc9162.html",
+      "token": "Merkle",
+      "status": 200,
+      "bytes": 293964,
+      "content_matched": true,
+      "round": 12,
+      "fail_note": ""
+    },
+    {
+      "name": "Google Trillian",
+      "url": "https://github.com/google/trillian",
+      "token": "transparency",
+      "status": 200,
+      "bytes": 407511,
+      "content_matched": true,
+      "round": 12,
+      "fail_note": ""
+    },
+    {
+      "name": "transparency-dev/tessera",
+      "url": "https://github.com/transparency-dev/tessera",
+      "token": "tessera",
+      "status": 200,
+      "bytes": 479438,
+      "content_matched": true,
+      "round": 12,
+      "fail_note": ""
+    },
+    {
+      "name": "OpenTimestamps",
+      "url": "https://opentimestamps.org",
+      "token": "Bitcoin",
+      "status": 200,
+      "bytes": 28217,
+      "content_matched": true,
+      "round": 12,
+      "fail_note": ""
+    },
+    {
+      "name": "FreeTSA",
+      "url": "https://www.freetsa.org/",
+      "token": "timestamp",
+      "status": 200,
+      "bytes": 32770,
+      "content_matched": true,
+      "round": 12,
+      "fail_note": ""
+    },
+    {
+      "name": "SCITT 架构草稿",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-scitt-architecture/",
+      "token": "Transparency",
+      "status": 200,
+      "bytes": 112808,
+      "content_matched": true,
+      "round": 12,
+      "fail_note": ""
+    },
+    {
+      "name": "W3C VC Data Integrity",
+      "url": "https://www.w3.org/TR/vc-data-integrity/",
+      "token": "proof",
+      "status": 200,
+      "bytes": 329758,
+      "content_matched": true,
+      "round": 12,
+      "fail_note": ""
+    },
+    {
+      "name": "Sigsum 设计页",
+      "url": "https://www.sigsum.org/sigsum-design/",
+      "token": "witness",
+      "status": 404,
+      "bytes": 0,
+      "content_matched": false,
+      "round": 12,
+      "fail_note": "该路径 404；按 G7 记 FAIL，不换 token 凑命中"
+    }
+  ],
+  "separate_probe": [
+    {
+      "name": "Sigsum 首页（URL 修正后单列）",
+      "url": "https://www.sigsum.org/",
+      "token": "witness",
+      "status": 200,
+      "bytes": 4373,
+      "content_matched": true,
+      "note": "与上条 404 是两个 URL，不并入命中数"
+    }
+  ],
+  "cumulative": {
+    "records": 88,
+    "hits": 77,
+    "rounds": 12
+  },
+  "discipline": "token 未命中/页面 404 一律记 FAIL；环境侧不可达单列；不事后换 token。",
+  "reading": [
+    "RFC 9162 把日志做成「Merkle 树 + 签名树头」，一致性证明是标准动作 —— 我们 mlog.py 的实现路径与之对齐（v3 已做 RFC 9162 §2.1.4 一致性证明）。",
+    "Trillian / tessera 是同一套思想的工程化落地，前者偏 CT 生态、后者偏通用日志；差别在部署形态，不在证明种类。",
+    "OpenTimestamps 与 FreeTSA 提供的是「时间锚」，正是我们缺的第三方时间戳两条常见路线（比特币 / RFC 3161）。",
+    "SCITT 架构草稿把「透明日志 + 声明 + 见证」组织成规范；VC Data Integrity 把签名证明写进凭证。两者说明：证明要能脱离平台被复算。",
+    "Sigsum 的站点直达路径与本轮记录的 404 不一致，已单列为修正探针，不混进命中数。"
+  ]
+}
