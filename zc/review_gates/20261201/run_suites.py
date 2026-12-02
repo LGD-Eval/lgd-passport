@@ -116,6 +116,120 @@ def run_simple(spec, root):
     }
 
 
+def _receipt_decl(outcome):
+    if not isinstance(outcome, dict):
+        return "absent"
+    verdict = str(outcome.get("verdict"))
+    code = outcome.get("code")
+    return verdict + (" " + str(code) if code else "")
+
+
+def _receipt_ask(verifier, receipt, key_path, context_path):
+    env = dict(os.environ)
+    env["AEV_RECEIPT_JWKS"] = key_path
+    if context_path:
+        env["AEV_RECEIPT_CONTEXT"] = context_path
+    try:
+        r = subprocess.run([sys.executable, verifier, receipt], cwd=HERE, capture_output=True,
+                           text=True, timeout=120, env=env)
+    except subprocess.TimeoutExpired:
+        return None, "TIMEOUT"
+    verdict = {0: "valid", 1: "invalid", 2: "undecidable"}.get(r.returncode)
+    if verdict is None:
+        return None, "exit %d has no meaning in the contract" % r.returncode
+    lines = [ln for ln in (r.stdout or "").splitlines() if ln.strip()]
+    if not lines:
+        return None, "no answer line"
+    try:
+        line = json.loads(lines[-1])
+    except ValueError:
+        return None, "answer line is not JSON"
+    if not isinstance(line, dict) or line.get("verdict") != verdict:
+        return None, "exit status and answer line disagree"
+    code = line.get("code")
+    return verdict + (" " + code if isinstance(code, str) and code else ""), None
+
+
+def run_receipt(spec, root):
+    """A member is judged twice, with and against a key set that carries no windows.
+
+    Three outcomes, as the corpus grades them: a member whose only defect is a SHOULD
+    (the key window) is NOT-HONOURED rather than failed when a verifier accepts it;
+    a gap member is CLOSES-GAP when the verifier answers the closing rule's verdict in
+    both passes. Nothing else is a pass.
+    """
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    sets = man["keySets"]
+    keys = (os.path.abspath(os.path.join(d, sets["withWindows"]["file"])),
+            os.path.abspath(os.path.join(d, sets["withoutWindows"]["file"])))
+    work = tempfile.mkdtemp(prefix="receipt-context-")
+    rows = []
+    for vec in man["vectors"]:
+        receipt = os.path.abspath(os.path.join(d, vec["file"]))
+        context_path = None
+        context = vec.get("context")
+        if isinstance(context, dict):
+            handed = {"chain": [os.path.abspath(os.path.join(d, str(rel)))
+                                for rel in context["chain"]]}
+            if context.get("commitment"):
+                handed["commitment"] = os.path.abspath(os.path.join(d, str(context["commitment"])))
+                handed["commitmentLoggedAt"] = context.get("commitmentLoggedAt")
+            context_path = os.path.join(work, "%s.context.json" % vec["id"])
+            with open(context_path, "w", encoding="utf-8") as f:
+                json.dump(handed, f, indent=2)
+                f.write("\n")
+        with_windows, why_w = _receipt_ask(spec["verifier"], receipt, keys[0], context_path)
+        without, why_n = _receipt_ask(spec["verifier"], receipt, keys[1], context_path)
+        expected = _receipt_decl(vec.get("expected"))
+        without_expected = _receipt_decl(vec.get("expectedWithoutWindows"))
+        status, reasons = "FAIL", []
+        if with_windows is None or without is None:
+            reasons = [r for r in (why_w, why_n) if r]
+        elif vec.get("kind") == "gap":
+            draft = (expected, without_expected)
+            closed = (_receipt_decl(vec.get("expectedIfGapClosed")),
+                      _receipt_decl(vec.get("expectedIfGapClosedWithoutWindows")))
+            if (with_windows, without) == draft:
+                status = "PASS"
+            elif (with_windows, without) == closed:
+                status = "CLOSES-GAP"
+            else:
+                reasons = ["draft %s/%s, closing rule %s/%s, answered %s/%s" % (
+                    draft[0], draft[1], closed[0], closed[1], with_windows, without)]
+        elif without != without_expected:
+            reasons = ["without the windows: expected %s, answered %s" % (
+                without_expected, without)]
+        elif with_windows == expected:
+            status = "PASS"
+        elif (vec.get("kind") == "indeterminate"
+              and with_windows == _receipt_decl(vec.get("expectedIfNotHonoured"))):
+            status = "NOT-HONOURED"
+            reasons = ["with the windows: answered %s, not honouring the SHOULD this member "
+                       "tests (expected when honoured: %s)" % (with_windows, expected)]
+        else:
+            reasons = ["with the windows: expected %s, answered %s" % (expected, with_windows)]
+        rows.append({"id": vec["id"], "kind": vec.get("kind"), "status": status,
+                     "withWindows": with_windows, "withoutWindows": without,
+                     "answered": with_windows is not None and without is not None,
+                     "agree": status in ("PASS", "CLOSES-GAP"), "reason": status,
+                     "reasons": reasons})
+    return {
+        "suite": man["suite"],
+        "dir": spec["dir"],
+        "verifier": spec["verifier"],
+        "contract": "receipt path last; AEV_RECEIPT_JWKS; AEV_RECEIPT_CONTEXT; exit 0/1/2",
+        "corpusDigest": man.get("corpusDigest"),
+        "vectors": len(rows),
+        "answered": sum(1 for r in rows if r["answered"]),
+        "disagreements": sum(1 for r in rows if not r["agree"]),
+        "reasonParityMismatch": 0,
+        "statusCounts": {st: sum(1 for r in rows if r["status"] == st)
+                         for st in ("PASS", "CLOSES-GAP", "NOT-HONOURED", "FAIL")},
+        "vectors_report": rows,
+    }
+
+
 def run_a2a(spec, root):
     """Two rails over the same 57 cards; the signatures-exclusion group is card-only."""
     d = os.path.join(root, spec["dir"])
@@ -274,6 +388,9 @@ SPECS = [
     {"dir": "vectors-agentic-process-evidence", "suite": "agentic-process-evidence/v0.1",
      "verifier": "agenticprocess_verify.py", "style": "file", "entry": "case.json",
      "runner": "simple"},
+    {"dir": "vectors-receipt-signature", "suite": "receipt-signature-conformance",
+     "verifier": "receiptsignature_verify.py", "style": "receipt",
+     "runner": "receipt"},
 ]
 
 
@@ -327,7 +444,7 @@ def main():
     root = corpus_root()
     results = []
     for spec in SPECS:
-        fn = run_a2a if spec["runner"] == "a2a" else run_simple
+        fn = {"a2a": run_a2a, "receipt": run_receipt}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six

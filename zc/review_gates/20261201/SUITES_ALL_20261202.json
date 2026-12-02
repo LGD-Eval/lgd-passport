@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 28,
+  "suites_run": 29,
   "totals": {
-    "vectors": 793,
-    "answered": 793,
+    "vectors": 822,
+    "answered": 822,
     "disagreements": 0
   },
   "results": [
@@ -8206,6 +8206,344 @@
           "reasonAgree": true,
           "stderr": null,
           "id": "reviewers-not-strings"
+        }
+      ]
+    },
+    {
+      "suite": "receipt-signature-conformance",
+      "dir": "vectors-receipt-signature",
+      "verifier": "receiptsignature_verify.py",
+      "contract": "receipt path last; AEV_RECEIPT_JWKS; AEV_RECEIPT_CONTEXT; exit 0/1/2",
+      "corpusDigest": "54c2d588c2bcb52c2056f5d6faab6c48d059517301e87c84c4115e866d88e330",
+      "vectors": 29,
+      "answered": 29,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "statusCounts": {
+        "PASS": 27,
+        "CLOSES-GAP": 2,
+        "NOT-HONOURED": 0,
+        "FAIL": 0
+      },
+      "vectors_report": [
+        {
+          "id": "v0142580fad54af78",
+          "kind": "accept",
+          "status": "PASS",
+          "withWindows": "valid",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "v03377fbbac6d12f8",
+          "kind": "accept",
+          "status": "PASS",
+          "withWindows": "valid",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "v0340fed8ef07e072",
+          "kind": "reject",
+          "status": "PASS",
+          "withWindows": "invalid signature_invalid",
+          "withoutWindows": "invalid signature_invalid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "v1adc0db0267a742b",
+          "kind": "reject",
+          "status": "PASS",
+          "withWindows": "invalid signature_invalid",
+          "withoutWindows": "invalid signature_invalid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "v2c8c0aabb75e8aa0",
+          "kind": "reject",
+          "status": "PASS",
+          "withWindows": "invalid signature_in_signing_input",
+          "withoutWindows": "invalid signature_in_signing_input",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "v2e98d2f14251c8d6",
+          "kind": "reject",
+          "status": "PASS",
+          "withWindows": "invalid signature_in_signing_input",
+          "withoutWindows": "invalid signature_in_signing_input",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "v2f0a83c1364e52bc",
+          "kind": "accept",
+          "status": "PASS",
+          "withWindows": "valid",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "v390b5e86d1184069",
+          "kind": "accept",
+          "status": "PASS",
+          "withWindows": "valid",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "v3bb98f09b3068de5",
+          "kind": "reject",
+          "status": "PASS",
+          "withWindows": "invalid signature_in_signing_input",
+          "withoutWindows": "invalid signature_in_signing_input",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "v429ea40212de7b5d",
+          "kind": "indeterminate",
+          "status": "PASS",
+          "withWindows": "undecidable window_not_applicable",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "v4ec9fa36ae77ce07",
+          "kind": "indeterminate",
+          "status": "PASS",
+          "withWindows": "invalid key_outside_validity_window",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "v4f9fe96e52a39bfb",
+          "kind": "accept",
+          "status": "PASS",
+          "withWindows": "valid",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "v5397adb77c3e6754",
+          "kind": "reject",
+          "status": "PASS",
+          "withWindows": "invalid signature_in_signing_input",
+          "withoutWindows": "invalid signature_in_signing_input",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "v6d872b14889dc9e2",
+          "kind": "gap",
+          "status": "CLOSES-GAP",
+          "withWindows": "invalid issued_at_precedes_excluding_commitment",
+          "withoutWindows": "invalid issued_at_precedes_excluding_commitment",
+          "answered": true,
+          "agree": true,
+          "reason": "CLOSES-GAP",
+          "reasons": []
+        },
+        {
+          "id": "v75158ebfd05a56e5",
+          "kind": "accept",
+          "status": "PASS",
+          "withWindows": "valid",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "v814de39bf68212fc",
+          "kind": "accept",
+          "status": "PASS",
+          "withWindows": "valid",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "v967bcffede491026",
+          "kind": "reject",
+          "status": "PASS",
+          "withWindows": "invalid chain_link_mismatch",
+          "withoutWindows": "invalid chain_link_mismatch",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "v9f2a63a5186a2fa8",
+          "kind": "gap",
+          "status": "CLOSES-GAP",
+          "withWindows": "invalid key_revoked",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "CLOSES-GAP",
+          "reasons": []
+        },
+        {
+          "id": "vaafe541bbd74c320",
+          "kind": "accept",
+          "status": "PASS",
+          "withWindows": "valid",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "vab0c4dde2038340e",
+          "kind": "accept",
+          "status": "PASS",
+          "withWindows": "valid",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "vad088133176d7114",
+          "kind": "accept",
+          "status": "PASS",
+          "withWindows": "valid",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "vb19450def8dcc5cd",
+          "kind": "accept",
+          "status": "PASS",
+          "withWindows": "valid",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "vb27b15aa51e9da9b",
+          "kind": "reject",
+          "status": "PASS",
+          "withWindows": "invalid malformed_chain_link",
+          "withoutWindows": "invalid malformed_chain_link",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "vbc25ef71da0567f9",
+          "kind": "indeterminate",
+          "status": "PASS",
+          "withWindows": "invalid key_outside_validity_window",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "vc4b43c5739979581",
+          "kind": "indeterminate",
+          "status": "PASS",
+          "withWindows": "invalid key_outside_validity_window",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "vcc3cdb871ff27027",
+          "kind": "accept",
+          "status": "PASS",
+          "withWindows": "valid",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "ve116653dd041dda0",
+          "kind": "reject",
+          "status": "PASS",
+          "withWindows": "invalid signature_invalid",
+          "withoutWindows": "invalid signature_invalid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "ve24bce7210cacee9",
+          "kind": "reject",
+          "status": "PASS",
+          "withWindows": "invalid chain_link_mismatch",
+          "withoutWindows": "invalid chain_link_mismatch",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
+        },
+        {
+          "id": "vea8370fb85e1b4b1",
+          "kind": "accept",
+          "status": "PASS",
+          "withWindows": "valid",
+          "withoutWindows": "valid",
+          "answered": true,
+          "agree": true,
+          "reason": "PASS",
+          "reasons": []
         }
       ]
     }
