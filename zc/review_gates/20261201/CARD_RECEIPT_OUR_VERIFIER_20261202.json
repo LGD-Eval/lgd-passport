@@ -1,0 +1,52 @@
+{
+ "suite": "agent-card-receipt/v1",
+ "corpusDigest": "99c46fa19029691a1bdfb9f78f80c457639d9df985bf05e9609255006f07dd6e",
+ "vectors": 44,
+ "conform": 44,
+ "fail": 0,
+ "suiteRefusals": 0,
+ "rail": "external",
+ "verifier": "cardreceipt_verify.py",
+ "verifierSha256_16": "21cb3e984f52ec15",
+ "verifierBytes": 10729,
+ "depends_on": "jcs_verify.py (this repository's own RFC 8785 canonicalizer, suite 2)",
+ "contract": "cardreceipt_verify.py agent-card-receipt/v1 <case-dir> --json; exit 0 accept, 1 reject",
+ "checks_in_order": [
+  "statement_malformed",
+  "statement_type_wrong",
+  "predicate_type_wrong",
+  "subject_malformed",
+  "predicate_malformed",
+  "validity_window_inverted",
+  "card_malformed",
+  "card_digest_mismatch",
+  "receipt_not_yet_valid",
+  "receipt_expired",
+  "revocation_list_absent",
+  "revocation_list_malformed",
+  "revocation_list_signature",
+  "revocation_list_stale",
+  "receipt_revoked"
+ ],
+ "crypto_paths_tested": {
+  "cryptography_45.0.7": "44/44",
+  "openssl_3.0.2_fallback": "44/44 (cryptography hidden)"
+ },
+ "negative_control": {
+  "what": "a verifier that accepts everything",
+  "disagreements": 33,
+  "vectors": 44,
+  "meaning": "all 33 reject cases bite"
+ },
+ "cumulative": {
+  "suites_with_our_verifier": 4,
+  "vectors_run": 205,
+  "suite_total": 62,
+  "vector_total": 2963,
+  "coverage_pct": 6.92
+ },
+ "run_by": "same operator",
+ "external_node": null,
+ "date_utc": "2026-12-02T14:27:53Z",
+ "note": "the receipt's subject digest is the SHA-256 of RFC 8785 of the card without top-level signatures, so suite 4 reuses the canonicalizer validated in suite 2"
+}

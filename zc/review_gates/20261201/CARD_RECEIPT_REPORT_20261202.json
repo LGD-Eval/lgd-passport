@@ -1,0 +1,20 @@
+{
+  "corpusDigest": "99c46fa19029691a1bdfb9f78f80c457639d9df985bf05e9609255006f07dd6e",
+  "failures": [],
+  "rail": "external",
+  "suite": "agent-card-receipt/v1",
+  "totals": {
+    "conform": 44,
+    "fail": 0,
+    "suiteRefusals": 0,
+    "vectors": 44
+  },
+  "verifier": {
+    "command": [
+      "python3",
+      "/home/user/Doubao/chats/38455861795205890/cardreceipt_verify.py"
+    ],
+    "note": "external verifier: python3 /home/user/Doubao/chats/38455861795205890/cardreceipt_verify.py",
+    "vectorsExecuted": 44
+  }
+}
