@@ -30,6 +30,7 @@ ITEMS_LOCAL = [
     ("matrix_check",       ["capability_matrix.py", "--dir", "."],              "能力矩阵 3 条判据"),
     ("matrix_page_check",  ["matrix_page_check.py", "--dir", "."],              "能力矩阵页 3 条判据"),
     ("outsider_intake_selftest", ["outsider_intake.py", "--selftest"],           "外人收件预检自测 8 例"),
+    ("mlog_cross",         ["mlog_cross.py"],                                   "第二实现交叉验证根/包含/前缀"),
 ]
 
 NET_ITEM = ("link_recheck", ["link_check.py", "--links", "COMPETITOR_LINKS_20261202.json",

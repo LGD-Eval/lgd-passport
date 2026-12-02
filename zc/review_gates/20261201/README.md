@@ -22,8 +22,8 @@ Tiers: A 0 / B 1 / C 2 / D 21. Self-provable cells 83 of 204; 72 cells (G5/G10/G
 ```bash
 git clone --depth 1 https://github.com/zhaoxinghua09-cell/lgd-passport
 cd lgd-passport/zc/review_gates/20261201
-python run_all.py --dir .                    # 11 checks, offline  -> PASS 11/11
-python run_all.py --dir . --with-network     # + 88 citation links -> PASS 12/12
+python run_all.py --dir .                    # 12 checks, offline  -> PASS 12/12
+python run_all.py --dir . --with-network     # + 88 citation links -> PASS 13/13
 ```
 
 What that run covers: the gate checker's own 58 poisoned cases, the Merkle log algorithm (17), the witness tool (7), the board self-check (5), the link checker (3), the public registry recomputation (`all_green=0`, `REFUSE`), and an offline verification of the size-15 log (inclusion + prefix roots + RFC 9162 consistency proof).
@@ -56,6 +56,7 @@ A self-run on another machine is recorded as a cross-machine recheck, never as t
 | `matrix_page_check.py` / `能力矩阵_20261202.html` | capability page: zero external refs, numbers match data |
 | `standards_check_v5.py` | the G1–G12 checker (58 poisoned cases in `--selftest`) |
 | `mlog.py`, `witness.py` | log algorithm and witness tool, each with its own poisoned tests |
+| `mlog_cross.py` | a second, independent tree implementation (pyramid vs split) that re-derives root, proofs and prefix roots |
 | `registry_20261201.json`, `verify_registry.py` | public registry and its recomputation |
 | `看板_全量_20261202.html`, `board_check.py` | single-page board and its self-check |
 | `COMPETITOR_LINKS_20261202.json`, `link_check.py`, `LINK_RECHECK_20261202.json` | 88 citation links, today's reachability recheck |

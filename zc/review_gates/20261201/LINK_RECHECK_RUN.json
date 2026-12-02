@@ -2,8 +2,8 @@
   "total": 88,
   "counts": {
     "still_ok": 81,
-    "unreachable": 5,
-    "now_hit": 2
+    "unreachable": 6,
+    "now_hit": 1
   },
   "rows": [
     {
@@ -301,7 +301,7 @@
       "was": 200,
       "was_matched": true,
       "now": 200,
-      "now_bytes": 407512,
+      "now_bytes": 407513,
       "now_matched": true,
       "class": "still_ok",
       "err": ""
@@ -313,7 +313,7 @@
       "was": 200,
       "was_matched": true,
       "now": 200,
-      "now_bytes": 407512,
+      "now_bytes": 407513,
       "now_matched": true,
       "class": "still_ok",
       "err": ""
@@ -325,7 +325,7 @@
       "was": 200,
       "was_matched": true,
       "now": 200,
-      "now_bytes": 263383,
+      "now_bytes": 263382,
       "now_matched": true,
       "class": "still_ok",
       "err": ""
@@ -349,7 +349,7 @@
       "was": 200,
       "was_matched": true,
       "now": 200,
-      "now_bytes": 366905,
+      "now_bytes": 366909,
       "now_matched": true,
       "class": "still_ok",
       "err": ""
@@ -373,7 +373,7 @@
       "was": 200,
       "was_matched": true,
       "now": 200,
-      "now_bytes": 482630,
+      "now_bytes": 482629,
       "now_matched": true,
       "class": "still_ok",
       "err": ""
@@ -397,7 +397,7 @@
       "was": 200,
       "was_matched": true,
       "now": 200,
-      "now_bytes": 479440,
+      "now_bytes": 479439,
       "now_matched": true,
       "class": "still_ok",
       "err": ""
@@ -409,7 +409,7 @@
       "was": 200,
       "was_matched": true,
       "now": 200,
-      "now_bytes": 335895,
+      "now_bytes": 335894,
       "now_matched": true,
       "class": "still_ok",
       "err": ""
@@ -444,11 +444,11 @@
       "round": 11,
       "was": 503,
       "was_matched": false,
-      "now": 200,
-      "now_bytes": 223453,
-      "now_matched": true,
-      "class": "now_hit",
-      "err": ""
+      "now": 0,
+      "now_bytes": 0,
+      "now_matched": false,
+      "class": "unreachable",
+      "err": "HTTP Error 503: Service Unavailable"
     },
     {
       "url": "https://openid.net/certification-old/conformance-testing-for-openid-for-verifiable-credential-issuance/",
@@ -493,7 +493,7 @@
       "was": 200,
       "was_matched": true,
       "now": 200,
-      "now_bytes": 152565,
+      "now_bytes": 152595,
       "now_matched": true,
       "class": "still_ok",
       "err": ""
@@ -637,7 +637,7 @@
       "was": 200,
       "was_matched": true,
       "now": 200,
-      "now_bytes": 257739,
+      "now_bytes": 257728,
       "now_matched": true,
       "class": "still_ok",
       "err": ""
@@ -649,7 +649,7 @@
       "was": 200,
       "was_matched": true,
       "now": 200,
-      "now_bytes": 1151,
+      "now_bytes": 1155,
       "now_matched": true,
       "class": "still_ok",
       "err": ""
