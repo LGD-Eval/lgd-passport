@@ -75,9 +75,9 @@ python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 25/25
 | `outsider_return.py` | 包交回来一步判：回执的 run_by 必须与声明一致、签名必须绑住文件、改过即红 |
 | `RECEIPT_22_20261202.md`、`RECEIPT_23_20261202.md` | 批次回执（逐件字节与哈希） |
 | `CROSSENV*` | 跨机复核（同一操作者、另一台机器，不是外人） |
-| `SEVEN_SUITES_20261202.md` / `.json` | 我方核验器以「外部核验器」身份跑别人公开语料：7 套件、287 例、0 分歧 |
-| `run_suites.py` / `SUITES_ALL_20261202.json` | 七套件一次跑完、只打一行；`--selftest` 专抓「永远通过」的假验器 |
-| `anchoredchain_verify.py`、`jcs_verify.py`、`sigcov_verify.py`、`cardreceipt_verify.py`、`evidencestate_verify.py`、`traceanchor_verify.py` | 一个外部套件一个核验器；都不 import 对方参考实现 |
+| `SUITES_11_20261202.md`、`SEVEN_SUITES_20261202.md` | 我方核验器以「外部核验器」身份跑别人公开语料：11 套件、351 例、0 分歧（七套件页是较早的快照） |
+| `run_suites.py` / `SUITES_ALL_20261202.json` | 十一个套件一次跑完、只打一行；`--selftest` 专抓「永远通过」的假验器 |
+| `anchoredchain_verify.py`、`jcs_verify.py`、`sigcov_verify.py`、`cardreceipt_verify.py`、`evidencestate_verify.py`、`traceanchor_verify.py`、`propagationstep_verify.py`、`dispatchfence_verify.py`、`connectorscope_verify.py`、`delegatorright_verify.py` | 一个外部套件一个核验器；都不 import 对方参考实现 |
 
 ## 让别人家的语料来判我们
 
@@ -92,10 +92,14 @@ python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 25/25
 | `credential-release/v1` | 30 | 30/30，0 |
 | `evidence-state/v1` | 25 | 25/25，0 |
 | `trace-registry-anchor/v1` | 27 | 27/27，0 |
+| `propagation-step/v1` | 12 | 12/12，0 |
+| `dispatch-fence/v1` | 13 | 13/13，0 |
+| `connector-scope-record/v1` | 13 | 13/13，0 |
+| `delegator-right/v1` | 26 | 26/26，0 |
 
-2,963 例中的 287 例，62 套件中的 7 套。每套都配一个「天真核验器」说明它存在的理由：`evidence-state/v1` 上，照抄声明状态码、只查前四步的那种会错 10/25；`trace-registry-anchor/v1` 上，拿回执自带的根去重放的那种会错 4/27 —— 正是 trace-spec PR #533 新增的那几例。
+2,963 例中的 351 例，62 套件中的 11 套。每套都配一个「天真核验器」说明它存在的理由：`evidence-state/v1` 上，照抄声明状态码、只查前四步的那种会错 10/25；`trace-registry-anchor/v1` 上，拿回执自带的根去重放的那种会错 4/27 —— 正是 trace-spec PR #533 新增的那几例；`delegator-right/v1` 上，只查链条收窄、不查授权人当时有没有这项权限的那种会错 9/26。
 
-同一口气把边界讲清楚：**这些是我自己跑的。** 自跑记为自跑。9.7% 的语料不等于覆盖了整个生态；`vectors-agent-audit-record`（217 例）与 `vectors-done-receipt`（227 例）是刻意没做，而不是做得草率。细节与复跑方法见 `SEVEN_SUITES_20261202.md`。
+同一口气把边界讲清楚：**这些是我自己跑的。** 自跑记为自跑。11.9% 的语料不等于覆盖了整个生态；`vectors-agent-audit-record`（217 例）、`vectors-done-receipt`（227 例）、`vectors-w3c-report`（273 例）是刻意没做，而不是做得草率。细节与复跑方法见 `SUITES_11_20261202.md`。
 
 ## 语气纪律
 

@@ -211,6 +211,18 @@ SPECS = [
     {"dir": "vectors-trace-anchor", "suite": "trace-registry-anchor/v1",
      "verifier": "traceanchor_verify.py", "style": "file", "entry": "case.json",
      "runner": "simple"},
+    {"dir": "vectors-propagation-step", "suite": "propagation-step/v1",
+     "verifier": "propagationstep_verify.py", "style": "file", "entry": "record.json",
+     "runner": "simple"},
+    {"dir": "vectors-dispatch-fence", "suite": "dispatch-fence/v1",
+     "verifier": "dispatchfence_verify.py", "style": "file", "entry": "record.json",
+     "runner": "simple"},
+    {"dir": "vectors-connector-scope", "suite": "connector-scope-record/v1",
+     "verifier": "connectorscope_verify.py", "style": "file", "entry": "case.json",
+     "runner": "simple"},
+    {"dir": "vectors-delegator-right", "suite": "delegator-right/v1",
+     "verifier": "delegatorright_verify.py", "style": "file", "entry": "record.json",
+     "runner": "simple"},
 ]
 
 
