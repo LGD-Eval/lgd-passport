@@ -1,0 +1,62 @@
+{
+  "schema": "lgd-outsider-verify/1",
+  "when_local": "2026-12-02T10:01:04+0800",
+  "when_utc": "2026-12-02T02:01:04Z",
+  "run_by": "",
+  "anonymous": true,
+  "host": "vefaas-m3wjfmyi-j2tgph0np1-dc7nd8o2pc6b9daa4oig-sandbox",
+  "os": "Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35",
+  "python": "3.12.11",
+  "gen": "d",
+  "entries": 15,
+  "root": "2e7eb7cb284aac3e5d4d320e739a671f09b464a06431f3565d9bf655f65f7ce1",
+  "checks": [
+    {
+      "check": "根：记录数与根哈希",
+      "expected": "15 条 / 2e7eb7cb284aac3e",
+      "got": "15 条 / 2e7eb7cb284aac3e",
+      "ok": true
+    },
+    {
+      "check": "包含证明：兄弟链逐元素 + 还原到根",
+      "expected": "15 条全部一致",
+      "got": "链不符 0 条、还原不符 0 条",
+      "ok": true
+    },
+    {
+      "check": "前缀根 1..n",
+      "expected": "15 个",
+      "got": "不符 0 个",
+      "ok": true
+    }
+  ],
+  "files": {
+    "log": {
+      "name": "mlog_20261202d.jsonl",
+      "bytes": 2305,
+      "sha256_16": "AB92A0DEC33FD11A"
+    },
+    "head": {
+      "name": "mlog_head_20261202d.json",
+      "bytes": 174,
+      "sha256_16": "61EB56F78829ADDB"
+    },
+    "proofs": {
+      "name": "mlog_proofs_20261202d.json",
+      "bytes": 5669,
+      "sha256_16": "D37431623AC332CF"
+    },
+    "prefixes": {
+      "name": "mlog_prefix_heads_20261202d.json",
+      "bytes": 1615,
+      "sha256_16": "67DC7B8AEE76800D"
+    }
+  },
+  "pass": true,
+  "does_not_cover": [
+    "consistency proofs",
+    "whether the log operator is trustworthy",
+    "any signature"
+  ],
+  "note": "这是本机读数，不是我方署名；请自行核对文件 sha256 后再决定是否采信"
+}

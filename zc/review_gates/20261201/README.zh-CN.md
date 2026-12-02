@@ -22,8 +22,8 @@
 ```bash
 git clone --depth 1 https://github.com/zhaoxinghua09-cell/lgd-passport
 cd lgd-passport/zc/review_gates/20261201
-python run_all.py --dir .                  # 12 项，不联网  -> PASS 12/12
-python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 13/13
+python run_all.py --dir .                  # 13 项，不联网  -> PASS 13/13
+python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 14/14
 ```
 
 覆盖：判器 58 例投毒自测、Merkle 日志算法 17 项、见证工具 7 项、看板自检 5 项、链接复核器 3 项、公开名册复算（`all_green=0`、`REFUSE`）、size=15 日志的包含证明 + 前缀根 + RFC 9162 一致性证明离线复验。
@@ -52,7 +52,8 @@ python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 13/13
 | 文件 | 是什么 |
 |---|---|
 | `run_all.py` | 一条命令跑完全部可复算项 |
-| `mlog_cross.py` | 第二套独立实现（金字塔归并 vs 对半切），重算根、证明与前缀根 |
+| `outsider_verify.py` | 单文件、只用标准库，陌生人可直接跑：重算根、证明与前缀根，并写出带机器与文件哈希的回执 |
+| `mlog_cross.py` | 第二套独立实现（金字塔归并 vs 对半切），四代日志重算根、证明与前缀根 |
 | `capability_matrix.py` / `CAPABILITY_MATRIX_20261202.md` | 11 项能力对竞品，三档判词 |
 | `matrix_page_check.py` / `能力矩阵_20261202.html` | 能力页：零外链、数字与数据一致 |
 | `standards_check_v5.py` | 十二门判器（`--selftest` 58 例） |
