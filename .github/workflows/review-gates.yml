@@ -1,0 +1,50 @@
+name: review-gates
+
+# 目的：让「一条命令复算」在 GitHub 托管机器上每推一次就跑一遍。
+# 这台机器不是我的，也不是任何"第三方人"的 —— 它是自动化基础设施。
+# 它能证明「这些脚本在干净机器上能跑出同样读数」，不能证明「有个外人独立验证过」。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'zc/review_gates/**'
+      - '.github/workflows/review-gates.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    name: one-command reproduction (offline)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: install runtime dependency
+        run: python -m pip install --quiet --disable-pip-version-check cryptography
+
+      - name: show interpreter
+        run: python -VV
+
+      - name: run every check
+        working-directory: zc/review_gates/20261201
+        run: |
+          python run_all.py --dir . --out RUN_ALL_CI.json
+          python -c "import json,sys; d=json.load(open('RUN_ALL_CI.json')); \
+          print('passed', d['passed'], 'of', d['total'], d['result']); \
+          sys.exit(0 if d['result']=='PASS' else 1)"
+
+      - name: upload the receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-all-receipt
+          path: zc/review_gates/20261201/RUN_ALL_CI.json
+          if-no-files-found: warn

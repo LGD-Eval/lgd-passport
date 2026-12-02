@@ -36,6 +36,7 @@ A single missing script is reported as FAIL, not skipped. An empty result set is
 - **Witness tooling** (`witness.py`): Ed25519 signing of a tree head, five classes of poisoned input rejected, three-step HOWTO for an outsider.
 - **Public registry** (`registry_20261201.json` + `verify_registry.py`): per-item gate booleans, tier, missing gates, and a recomputation that refuses to inflate any score.
 - **Board page** (`看板_全量_20261202.html`): no external links, no scripts, inline SVG only, numbers tied to the registry, accessibility labels on every element. `board_check.py` re-checks all of that and turns red if any number drifts from the data.
+- **CI on a foreign machine** (`.github/workflows/review-gates.yml`): every push to `main` runs `run_all.py` on GitHub-hosted Ubuntu. That is automation on infrastructure I do not own — it shows the scripts reproduce elsewhere from a clean checkout; it is **not** a human outsider, and it is not counted as one.
 - **Citation reality** (`link_check.py`): 88 competitor links re-fetched on 2026-12-02, same host: **77 of 88** at the first run, **82 of 88** at 09:41 CST, **83 of 88** at 09:49 CST — links return as rate limits and caches shift. The count drifts by hours and by host, so the date, the time and the host are part of the claim, not footnotes to it. Tokens are never swapped to manufacture a hit.
 
 ## What this directory does not prove
