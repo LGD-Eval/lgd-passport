@@ -223,6 +223,18 @@ SPECS = [
     {"dir": "vectors-delegator-right", "suite": "delegator-right/v1",
      "verifier": "delegatorright_verify.py", "style": "file", "entry": "record.json",
      "runner": "simple"},
+    {"dir": "vectors-authority-at-dispatch", "suite": "authority-at-dispatch/v1",
+     "verifier": "authoritydispatch_verify.py", "style": "file", "entry": "record.json",
+     "runner": "simple"},
+    {"dir": "vectors-monitor-coverage", "suite": "monitor-coverage/v1",
+     "verifier": "monitorcoverage_verify.py", "style": "file", "entry": "record.json",
+     "runner": "simple"},
+    {"dir": "vectors-chunked-export", "suite": "chunked-export/v1",
+     "verifier": "chunkedexport_verify.py", "style": "file", "entry": "record.json",
+     "runner": "simple"},
+    {"dir": "vectors-completion-confirmation", "suite": "completion-confirmation/v1",
+     "verifier": "completionconfirmation_verify.py", "style": "file", "entry": "record.json",
+     "runner": "simple"},
 ]
 
 

@@ -75,8 +75,8 @@ A self-run on another machine is recorded as a cross-machine recheck, never as t
 | `outsider_return.py` | one-step judgement when the pack comes back: result run_by must match the declared runner, signature must bind the files, tampering is red |
 | `RECEIPT_22_20261202.md`, `RECEIPT_23_20261202.md` | batch receipts with byte counts and hashes |
 | `CROSSENV*` | cross-machine rechecks (same operator, different host — not outsiders) |
-| `SUITES_11_20261202.md`, `SEVEN_SUITES_20261202.md` | our verifiers run as the external verifier on a third party's published corpus: 11 suites, 351 cases, 0 disagreements (the seven-suite page is the earlier snapshot) |
-| `run_suites.py` / `SUITES_ALL_20261202.json` | all eleven suites in one pass, one printed line, and a `--selftest` that catches a verifier which always passes |
+| `SUITES_15_20261202.md`, `SUITES_11_20261202.md`, `SEVEN_SUITES_20261202.md` | our verifiers run as the external verifier on a third party's published corpus: 15 suites, 423 cases, 0 disagreements (the 11- and 7-suite pages are earlier snapshots) |
+| `run_suites.py` / `SUITES_ALL_20261202.json` | all fifteen suites in one pass, one printed line, and a `--selftest` that catches a verifier which always passes |
 | `anchoredchain_verify.py`, `jcs_verify.py`, `sigcov_verify.py`, `cardreceipt_verify.py`, `evidencestate_verify.py`, `traceanchor_verify.py`, `propagationstep_verify.py`, `dispatchfence_verify.py`, `connectorscope_verify.py`, `delegatorright_verify.py` | one verifier per external suite; none imports the suite's reference implementation |
 
 ## Being judged by someone else's corpus
@@ -97,9 +97,9 @@ A self-run on another machine is recorded as a cross-machine recheck, never as t
 | `connector-scope-record/v1` | 13 | 13/13, 0 |
 | `delegator-right/v1` | 26 | 26/26, 0 |
 
-351 of 2,963 cases, 11 of 62 suites. Each suite is paired with a naive verifier to show what it exists for: on `evidence-state/v1`, a verifier that trusts the declared status code and checks the first four steps loses 10 of 25; on `trace-registry-anchor/v1`, a verifier that replays the proof against the root the receipt itself supplies loses 4 of 27 — precisely the cases trace-spec PR #533 added; on `delegator-right/v1`, a verifier that checks the chain narrows but not whether the grantor held the operation loses 9 of 26.
+423 of 2,963 cases, 15 of 62 suites. Each suite is paired with a naive verifier to show what it exists for: on `evidence-state/v1`, a verifier that trusts the declared status code and checks the first four steps loses 10 of 25; on `trace-registry-anchor/v1`, a verifier that replays the proof against the root the receipt itself supplies loses 4 of 27 — precisely the cases trace-spec PR #533 added; on `delegator-right/v1`, a verifier that checks the chain narrows but not whether the grantor held the operation loses 9 of 26; on `authority-at-dispatch/v1`, one that trusts the approval and not the authority evidence loses 10 of 14, seven of them having dispatched exactly the approved bytes; on `chunked-export/v1`, one that takes the maximum of the per-step labels instead of composing them loses 10 of 12; on `completion-confirmation/v1`, one that accepts the agent's own report loses 22 of 28.
 
-Boundaries, stated in the same breath: **I ran these.** A self-run is recorded as a self-run. 11.9% of a corpus is not coverage of an ecosystem, and several suites (`vectors-agent-audit-record`, 217 cases; `vectors-done-receipt`, 227; `vectors-w3c-report`, 273) were deliberately not attempted rather than attempted badly. Details and reproduction: `SUITES_11_20261202.md`.
+Boundaries, stated in the same breath: **I ran these.** A self-run is recorded as a self-run. 14.3% of a corpus is not coverage of an ecosystem, and several suites (`vectors-agent-audit-record`, 217 cases; `vectors-done-receipt`, 227; `vectors-w3c-report`, 273) were deliberately not attempted rather than attempted badly, and the heaviest state-machine walkers (`containment-journal`, 61; `delegation-lifecycle`, 54) were left out by choice rather than rushed. Details and reproduction: `SUITES_15_20261202.md`.
 
 ## Tone discipline
 

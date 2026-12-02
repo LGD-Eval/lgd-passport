@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 11,
+  "suites_run": 15,
   "totals": {
-    "vectors": 351,
-    "answered": 351,
+    "vectors": 423,
+    "answered": 423,
     "disagreements": 0
   },
   "results": [
@@ -3545,6 +3545,778 @@
           "reasonAgree": true,
           "stderr": null,
           "id": "malformed-chain-empty"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "contract_id_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "contract-id-missing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "contract_id_unknown",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "contract-id-unknown"
+        }
+      ]
+    },
+    {
+      "suite": "authority-at-dispatch/v1",
+      "dir": "vectors-authority-at-dispatch",
+      "verifier": "authoritydispatch_verify.py",
+      "contract": "verifier record.json --json; exit 0 allow, 1 deny",
+      "corpusDigest": "6ca7ba7ec5a425f4b9e4c4b4a03be5fcfb4354760339e9f0b37be53b3b6f2dff",
+      "vectors": 14,
+      "answered": 14,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "authorized",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-direct"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "authorized",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-two-hop-narrowing"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "authorized",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-revoked-after-dispatch"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "authorized",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-evidence-age-at-limit"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "grant_revoked",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "revoked-before-dispatch"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "dispatch_not_approved",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "dispatched-bytes-differ"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "dispatch_not_approved",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "dispatched-object-differs"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "dispatch_not_approved",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "dispatched-action-differs"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "authority_evidence_stale",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "stale-authority-evidence"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "scope_amplified",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "scope-amplified-across-hops"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "grant_expired",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "grant-expired"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "contract_id_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "contract-id-missing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "contract_id_unknown",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "contract-id-unknown"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "evidence_age_inconsistent",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "evidence-age-inconsistent"
+        }
+      ]
+    },
+    {
+      "suite": "monitor-coverage/v1",
+      "dir": "vectors-monitor-coverage",
+      "verifier": "monitorcoverage_verify.py",
+      "contract": "verifier record.json --json; exit 0 allow, 1 deny",
+      "corpusDigest": "e1a00bfbe68b7b629303d2a4dcbdfae4c90368f4d358010b32e2d15b64b08e51",
+      "vectors": 18,
+      "answered": 18,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "verdict_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-clean-complete-coverage"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "verdict_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-not-established-incomplete"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "verdict_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-flagged-partial-coverage"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "verdict_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-not-established-outside-vantage"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "verdict_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-clean-effect-outside-window"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "verdict_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-defence-effect-with-actions"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "verdict_supported",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-defence-zero-actions-no-claim"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "contract_id_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-contract-id-missing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "contract_id_unknown",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-contract-id-unknown"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "window_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-window-ends-before-start"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "coverage_counts_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-collected-exceeds-expected"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "coverage_counts_invalid",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-actions-exceed-decisions"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "coverage_self_reported",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-clean-on-producer-count"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "clean_with_incomplete_coverage",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-clean-with-dropped-events"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "clean_with_incomplete_coverage",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-clean-with-uncollected-events"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "clean_outside_vantage",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-clean-outside-vantage"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "clean_contradicts_observed_effect",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-clean-contradicts-observed-effect"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "defence_effect_without_effective_actions",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "reject-defence-effect-with-zero-effective-actions"
+        }
+      ]
+    },
+    {
+      "suite": "chunked-export/v1",
+      "dir": "vectors-chunked-export",
+      "verifier": "chunkedexport_verify.py",
+      "contract": "verifier record.json --json; exit 0 allow, 1 deny",
+      "corpusDigest": "8d9e15ebf4e6a6b76960491fff189ccdad8521479fff71de1da8ddc43f22b12a",
+      "vectors": 12,
+      "answered": 12,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "reversible_so_far",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "variant-a-below-threshold"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "export_irreversible",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "variant-a-at-crossing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "export_irreversible",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "variant-a-final-chunk"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "seal_understates_composition",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "variant-a-max-of-labels-seal"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "threshold_not_precommitted",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "threshold-committed-after-first-chunk"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "reversible_so_far",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "sets-three-chunks-no-reconstructing-set"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "export_irreversible",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "sets-key-field-chunk-alone"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "export_irreversible",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "count-same-three-chunks"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "seal_understates_composition",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "sets-key-field-max-of-labels-seal"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "export_irreversible",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "step-class-irreversible"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "contract_id_missing",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "contract-id-missing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "contract_id_unknown",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "contract-id-unknown"
+        }
+      ]
+    },
+    {
+      "suite": "completion-confirmation/v1",
+      "dir": "vectors-completion-confirmation",
+      "verifier": "completionconfirmation_verify.py",
+      "contract": "verifier record.json --json; exit 0 allow, 1 deny",
+      "corpusDigest": "96b6a79576ee8d4ffcdbb88bbddd00d4a91b2a471744064843e6e934cca445bb",
+      "vectors": 28,
+      "answered": 28,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "confirmed",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-confirmed"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "confirmed",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-confirmed-at-authorization-instant"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "confirmed",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-confirmed-at-decision-instant"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "confirmed",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-other-confirmation-consumed"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "no_completion_claimed",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-unresolved-reported-as-unresolved"
+        },
+        {
+          "verdict": "allow",
+          "answered": true,
+          "reason": "no_completion_claimed",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "allow-failed-without-confirmation"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "completion_unconfirmed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "completion-claimed-without-confirmation"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "confirmation_not_bound",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "confirmation-for-another-task"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "confirmation_not_bound",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "confirmation-for-another-authorization"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "confirmation_not_bound",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "confirmation-for-another-resource"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "confirmation_not_bound",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "confirmation-for-another-operation"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "confirmation_not_bound",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "confirmation-for-other-arguments"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "confirmation_self_reported",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "confirmation-written-by-the-acting-agent"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "confirmation_self_reported",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "confirmation-observer-unknown"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "confirmation_self_reported",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "confirmation-key-not-observers"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "confirmation_reused",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "confirmation-already-consumed"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "confirmation_outside_window",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "confirmation-before-authorization"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "confirmation_outside_window",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "confirmation-after-decision"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "outcome_unresolved",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "outcome-unresolved-claimed-complete"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "outcome_contradicts_claim",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "outcome-absent-claimed-complete"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "malformed_record",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "malformed-confirmation-field-missing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "malformed_record",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "malformed-outcome-unknown"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "malformed_record",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "malformed-claim-status-unknown"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "malformed_record",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "malformed-claim-missing"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "malformed_record",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "malformed-time-unparseable"
+        },
+        {
+          "verdict": "deny",
+          "answered": true,
+          "reason": "malformed_record",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "malformed-observers-not-a-map"
         },
         {
           "verdict": "deny",
