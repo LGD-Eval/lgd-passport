@@ -320,6 +320,51 @@ def run_dlist(spec, root):
     }
 
 
+
+def run_aigen(spec, root):
+    """Suites whose answer is a verdict plus the readings the member pins: a
+    refusal code, the distinct signing keys, or the canonical form's length
+    and digest. Every key the manifest states is compared."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows, fields, hits = [], 0, 0
+    for vec in man["vectors"]:
+        expected = vec["expected"]
+        argv = [spec["verifier"], os.path.join(d, vec["file"]), "--json", "--artifacts", d]
+        if vec.get("trailer"):
+            argv += ["--trailer", os.path.join(d, vec["trailer"])]
+        body, code, err = call(argv)
+        answer = body if isinstance(body, dict) else {}
+        diffs = []
+        for key in expected:
+            if answer.get(key) != expected[key]:
+                diffs.append("%s: expected %r, derived %r" % (key, expected[key], answer.get(key)))
+        fields += len(expected)
+        hits += len(expected) - len(diffs)
+        rows.append({
+            "id": vec["id"],
+            "answered": "verdict" in answer or "canonicalSha256" in answer,
+            "agree": not diffs,
+            "fieldsAgree": len(expected) - len(diffs),
+            "diffs": diffs,
+            "stderr": err if not answer else None,
+        })
+    return {
+        "suite": man["suite"],
+        "dir": spec["dir"],
+        "profile": man.get("specRevision"),
+        "verifier": spec["verifier"],
+        "contract": spec.get("contract") or "verifier <member.json> --json --artifacts DIR",
+        "corpusDigest": man.get("corpusDigest"),
+        "vectors": len(rows),
+        "answered": sum(1 for r in rows if r["answered"]),
+        "disagreements": sum(1 for r in rows if not r["agree"]),
+        "fields": fields,
+        "fieldsAgree": hits,
+        "rows": rows,
+    }
+
+
 def run_w3c(spec, root):
     """Suites whose answer is a verdict plus the sorted rejection identifiers, and
     in some members the cause the digest refusal names."""
@@ -970,6 +1015,9 @@ SPECS = [
      "verifier": "observed_verify.py", "style": "observed", "runner": "observed"},
     {"dir": "vectors-w3c-report", "suite": "w3c-report-v01-conformance",
      "verifier": "w3c_verify.py", "style": "w3c", "runner": "w3c"},
+    {"dir": "vectors-ai-generation", "suite": "ai-generation-predicate-v0.1",
+     "verifier": "aigen_verify.py", "style": "aigen", "runner": "aigen",
+     "contract": "verifier <member.json> --json --artifacts DIR [--trailer FILE]"},
     {"dir": "vectors-w3c-intake", "suite": "w3c-intake-v2-conformance",
      "verifier": "w3cintake_verify.py", "style": "w3c", "runner": "w3c",
      "contract": "verifier <vector.json> [--root DIR] --json"},
@@ -1029,7 +1077,7 @@ def main():
         fn = {"a2a": run_a2a, "receipt": run_receipt, "firing": run_firing,
               "recorded": run_recorded, "audit": run_audit, "decision": run_decision,
               "contract": run_contract, "binding": run_binding, "restart": run_restart, "containment": run_containment,
-              "refund": run_refund, "dlist": run_dlist, "observed": run_observed, "w3c": run_w3c}.get(spec["runner"], run_simple)
+              "refund": run_refund, "dlist": run_dlist, "observed": run_observed, "w3c": run_w3c, "aigen": run_aigen}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six
