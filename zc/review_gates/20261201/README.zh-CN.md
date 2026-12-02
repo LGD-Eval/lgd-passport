@@ -25,7 +25,7 @@
 git clone --depth 1 https://github.com/zhaoxinghua09-cell/lgd-passport
 cd lgd-passport/zc/review_gates/20261201
 python run_all.py --dir .                  # 17 项，不联网  -> PASS 17/17
-python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 24/24
+python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 25/25
 ```
 
 覆盖：判器 58 例投毒自测、Merkle 日志算法 17 项、见证工具 7 项、看板自检 5 项、链接复核器 3 项、公开名册复算（`all_green=0`、`REFUSE`）、size=15 日志的包含证明 + 前缀根 + RFC 9162 一致性证明离线复验。

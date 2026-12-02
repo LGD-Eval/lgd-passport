@@ -1,0 +1,72 @@
+{
+  "A2A": {
+    "error": "HTTPError",
+    "status": 503,
+    "url": "https://a2a-protocol.org/"
+  },
+  "MCP": {
+    "bytes": 166550,
+    "status": 200,
+    "url": "https://modelcontextprotocol.io/specification"
+  },
+  "OpenTimestamps": {
+    "bytes": 28217,
+    "status": 200,
+    "url": "https://opentimestamps.org/"
+  },
+  "RFC 3161": {
+    "bytes": 114403,
+    "status": 200,
+    "url": "https://datatracker.ietf.org/doc/html/rfc3161"
+  },
+  "RFC 9162": {
+    "bytes": 293964,
+    "status": 200,
+    "url": "https://www.rfc-editor.org/rfc/rfc9162.html"
+  },
+  "SCITT SCRAPI": {
+    "bytes": 106880,
+    "status": 200,
+    "url": "https://datatracker.ietf.org/doc/draft-ietf-scitt-scrapi/"
+  },
+  "SCITT architecture": {
+    "bytes": 112808,
+    "status": 200,
+    "url": "https://datatracker.ietf.org/doc/draft-ietf-scitt-architecture/"
+  },
+  "SLSA v1.0": {
+    "bytes": 16585,
+    "status": 200,
+    "url": "https://slsa.dev/spec/v1.0/"
+  },
+  "SPIFFE": {
+    "bytes": 50897,
+    "status": 200,
+    "url": "https://spiffe.io/docs/latest/spiffe-about/overview/"
+  },
+  "Sigstore Rekor": {
+    "bytes": 43356,
+    "status": 200,
+    "url": "https://docs.sigstore.dev/logging/overview/"
+  },
+  "Trillian": {
+    "bytes": 407519,
+    "status": 200,
+    "url": "https://github.com/google/trillian"
+  },
+  "W3C DID Core": {
+    "bytes": 730300,
+    "status": 200,
+    "url": "https://www.w3.org/TR/did-core/"
+  },
+  "W3C VC 2.0": {
+    "bytes": 1023165,
+    "status": 200,
+    "url": "https://www.w3.org/TR/vc-data-model-2.0/"
+  },
+  "in-toto attestation": {
+    "bytes": 263388,
+    "status": 200,
+    "url": "https://github.com/in-toto/attestation"
+  }
+}

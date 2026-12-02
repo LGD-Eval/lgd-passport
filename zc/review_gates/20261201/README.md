@@ -25,7 +25,7 @@ Tiers: A 0 / B 1 / C 2 / D 21. Self-provable cells 83 of 204; 72 cells (G5/G10/G
 git clone --depth 1 https://github.com/zhaoxinghua09-cell/lgd-passport
 cd lgd-passport/zc/review_gates/20261201
 python run_all.py --dir .                    # 17 checks, offline  -> PASS 17/17
-python run_all.py --dir . --with-network     # + 88 citation links -> PASS 24/24
+python run_all.py --dir . --with-network     # + 88 citation links -> PASS 25/25
 ```
 
 What that run covers: the gate checker's own 58 poisoned cases, the Merkle log algorithm (17), the witness tool (7), the board self-check (5), the link checker (3), the public registry recomputation (`all_green=0`, `REFUSE`), and an offline verification of the size-15 log (inclusion + prefix roots + RFC 9162 consistency proof).

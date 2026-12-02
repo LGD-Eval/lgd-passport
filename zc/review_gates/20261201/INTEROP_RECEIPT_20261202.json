@@ -1,0 +1,466 @@
+{
+  "action_ref": "gate-evaluation/20261202",
+  "boundary": "Anchors a byte string, not a claim: 位串锚定，不证明任何一道门通过。",
+  "counterparty_runs": 0,
+  "counts": {
+    "items": 24,
+    "pass_items": 0
+  },
+  "gates": [
+    {
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": false,
+        "G12": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": true,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "id": "OUT-20261124-16",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": false,
+        "G12": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": false,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "id": "OUT-20261124-15",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": true,
+        "G10": true,
+        "G11": false,
+        "G12": true,
+        "G2": true,
+        "G3": false,
+        "G4": true,
+        "G5": false,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "id": "OUT-20261124-17",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": false,
+        "G6": true,
+        "G7": false,
+        "G8": true,
+        "G9": true
+      },
+      "id": "OUT-20261124-13",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": true,
+        "G3": true,
+        "G4": true,
+        "G5": false,
+        "G6": true,
+        "G7": false,
+        "G8": true,
+        "G9": true
+      },
+      "id": "OUT-20261124-14",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "id": "OUT-20261124-01",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "id": "OUT-20261124-04",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": true,
+        "G7": true,
+        "G8": true,
+        "G9": true
+      },
+      "id": "OUT-20261124-07",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": true,
+        "G7": false,
+        "G8": true,
+        "G9": true
+      },
+      "id": "OUT-20261124-02",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": true,
+        "G7": false,
+        "G8": true,
+        "G9": true
+      },
+      "id": "OUT-20261124-05",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": true,
+        "G7": false,
+        "G8": true,
+        "G9": true
+      },
+      "id": "OUT-20261124-06",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": true,
+        "G7": true,
+        "G8": false,
+        "G9": true
+      },
+      "id": "OUT-20261124-08",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": true,
+        "G7": true,
+        "G8": false,
+        "G9": true
+      },
+      "id": "OUT-20261124-09",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": true,
+        "G7": true,
+        "G8": false,
+        "G9": true
+      },
+      "id": "OUT-20261124-10",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": true,
+        "G7": true,
+        "G8": false,
+        "G9": true
+      },
+      "id": "OUT-20261124-11",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": false,
+        "G7": false,
+        "G8": false,
+        "G9": true
+      },
+      "id": "OUT-20261126-01",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": false,
+        "G7": false,
+        "G8": false,
+        "G9": true
+      },
+      "id": "OUT-20261126-02",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": false,
+        "G7": false,
+        "G8": false,
+        "G9": true
+      },
+      "id": "OUT-20261126-03",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": false,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": false,
+        "G7": false,
+        "G8": true,
+        "G9": false
+      },
+      "id": "OUT-20261124-03",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": false,
+        "G7": false,
+        "G8": false,
+        "G9": false
+      },
+      "id": "OUT-20261127-02",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": false,
+        "G7": false,
+        "G8": false,
+        "G9": false
+      },
+      "id": "OUT-20261127-04",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": false,
+        "G7": false,
+        "G8": false,
+        "G9": false
+      },
+      "id": "OUT-20261127-05",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": false,
+        "G7": false,
+        "G8": false,
+        "G9": false
+      },
+      "id": "OUT-20261127-06",
+      "pass": false
+    },
+    {
+      "gates": {
+        "G1": false,
+        "G10": false,
+        "G11": false,
+        "G12": true,
+        "G2": false,
+        "G3": false,
+        "G4": false,
+        "G5": false,
+        "G6": false,
+        "G7": false,
+        "G8": false,
+        "G9": false
+      },
+      "id": "OUT-20261127-07",
+      "pass": false
+    }
+  ],
+  "log_head": {
+    "root": "2e7eb7cb284aac3e5d4d320e739a671f09b464a06431f3565d9bf655f65f7ce1",
+    "size": 15
+  },
+  "payload_digest": "040fcd62c35481ec267e0023e85b16022c20528ae896bff991a8f36893f0235c",
+  "policy_digest": "1def82bc202fbf3828c23cafd99329c2855b11fb720f78ad74fd2d820f6f09ea",
+  "previousReceiptHash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "schema": "lgd-uibc-bridge/1",
+  "signature": null,
+  "subject": {
+    "id": "lgd-passport",
+    "type": "review-gate-ledger"
+  },
+  "time_anchor": {
+    "bitcoin_block": 978436,
+    "bitcoin_status": "ANCHORED",
+    "rfc3161": {
+      "tsa": "DigiCert",
+      "tsr_sha256": "1a2d1746491a5eaef22e8c0f20f425e464907ee0a2fb43c3cbb31cb3ece698e5"
+    }
+  },
+  "verdict": "REFUSE",
+  "verification_status": "UNSIGNED"
+}

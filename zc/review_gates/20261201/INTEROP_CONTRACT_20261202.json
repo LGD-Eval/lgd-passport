@@ -1,0 +1,60 @@
+{
+  "schema": "lgd-uibc-bridge-contract/1",
+  "generated_for": "2026-12-02",
+  "purpose": "把 lgd-passport 的门禁结论包成 UIBC 可消费的形状，并写清哪些字段来自哪份源文件；反过来，UIBC 的一致性结果可作为 G10 的 materials 域证据。",
+  "directions": [
+    {
+      "id": "L2U",
+      "name": "lgd gate receipt -> UIBC verifier",
+      "producer": "lgd-passport",
+      "consumer": "uibc_core.compliance.verify_receipt",
+      "required_fields": [
+        {"name": "schema", "source": "literal lgd-uibc-bridge/1"},
+        {"name": "subject.id", "source": "literal lgd-passport"},
+        {"name": "action_ref", "source": "derived: gate-evaluation/<date>"},
+        {"name": "verdict", "source": "registry_20261201.json verdict.result（只允许 PASS / REFUSE）"},
+        {"name": "gates[].id / gates[].pass", "source": "registry_20261201.json items[].gate_pass"},
+        {"name": "policy_digest", "source": "sha256(registry_20261201.json bytes)"},
+        {"name": "payload_digest", "source": "sha256(canonical JCS of gates array)"},
+        {"name": "previousReceiptHash", "source": "上一条 receipt 的 sha256；首条为 64 个 0"},
+        {"name": "log_head.root / log_head.size", "source": "mlog_head_20261202d.json"},
+        {"name": "time_anchor.bitcoin_block", "source": "ANCHOR_VERIFY_20261202.json summary.bitcoin_block（须 status=ANCHORED）"},
+        {"name": "time_anchor.rfc3161.tsr_sha256", "source": "sha256(mlog_head_20261202d.json.tsr)"},
+        {"name": "boundary", "source": "literal：锚字节串，不证明门通过"}
+      ],
+      "forbidden": [
+        "把 boundary 删掉",
+        "把 verdict 改写成 PASS 而不改 gates",
+        "把 time_anchor 填成未验证的日历承诺"
+      ]
+    },
+    {
+      "id": "U2L",
+      "name": "UIBC conformance result -> G10 materials evidence",
+      "producer": "uibc_core / uibc-bench",
+      "consumer": "lgd gate G10 (domain=materials)",
+      "required_fields": [
+        {"name": "domain", "source": "literal materials"},
+        {"name": "subject", "source": "uibc-core commit + bench version"},
+        {"name": "cases_total / cases_passed", "source": "conformance run output"},
+        {"name": "run_by", "source": "runner identity"},
+        {"name": "evidence_class", "source": "third-party-run 才可计入 G10；self-run 只记自跑"},
+        {"name": "artifact_sha256", "source": "结果文件哈希"}
+      ],
+      "forbidden": [
+        "以 self-run 充当 G10 的外部证据",
+        "不写 run_by / evidence_class 就计入分母"
+      ]
+    }
+  ],
+  "invariants": {
+    "verdict_domain": ["PASS", "REFUSE"],
+    "boundary_must_contain": ["byte string", "字节串"],
+    "anchor_requires": "ANCHOR_VERIFY_20261202.json 的 summary.status == ANCHORED",
+    "signature": "未签名 receipt 的 verification_status 必须是 UNSIGNED，且不得被任何门计为证据"
+  },
+  "counterparty_status": {
+    "uibc_core_run_against_this_receipt": 0,
+    "note": "截至 2026-12-02 没有任何一次对端实跑；本契约只做形状与来源校验，不构成互操作证据。"
+  }
+}

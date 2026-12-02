@@ -1,0 +1,34 @@
+{
+  "schema": "interop-check/1",
+  "date": "2026-12-02",
+  "checks": [
+    {
+      "line": "B2_contract_fields_present       OK   14 个字段齐"
+    },
+    {
+      "line": "B3_verdict_in_domain             OK   verdict=REFUSE"
+    },
+    {
+      "line": "B4_boundary_kept                 OK   边界句在"
+    },
+    {
+      "line": "B5_unsigned_not_evidence         OK   未签名如实标注"
+    },
+    {
+      "line": "B6_head_matches_repo             OK   root=2e7eb7cb284aac3e…"
+    },
+    {
+      "line": "B7_anchor_backed_by_verify       OK   锚=978436 / 结论=ANCHORED"
+    },
+    {
+      "line": "B8_gates_trace_to_ledger         OK   逐件一致"
+    },
+    {
+      "line": "B9_counterparty_zero             OK   对端实跑 = 0（写成 0 才诚实）"
+    },
+    {
+      "line": "STATUS SHAPE_OK"
+    }
+  ],
+  "status": "SHAPE_OK"
+}

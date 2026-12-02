@@ -1,0 +1,31 @@
+{
+  "schema": "uibc-lgd-comparison/1",
+  "date": "2026-12-02",
+  "baselines": {
+    "uibc_core": {"repo": "zhaoxinghua09-cell/uibc-core", "ref": "main (README/STATUS/EVIDENCE-INDEX 读取于 2026-12-02)", "version": "0.5.8"},
+    "lgd_passport": {"repo": "zhaoxinghua09-cell/lgd-passport", "ref": "main 88c0731", "items": 186}
+  },
+  "method_note": "每一行只据双方已公开的文档与结果文件；没有对端实跑的行一律标 not tested。领先=可复算的项数更多，不是观感。",
+  "rows": [
+    {"id": "D1", "dim": "外部节点/第三方实跑", "uibc": "2（Correctover 2026-11-19、EMILIA Protocol 2026-11-20，含回传文件 sha256）", "lgd": "0（同操作者跨机复核不算）", "leader": "uibc", "action": "把 EXTERNAL-NODES 登记表与 external_node_check.py 形态移植到 lgd（一份 15 分钟可跑的外部包）", "needs_outside": true},
+    {"id": "D2", "dim": "第二实现交叉校验", "uibc": "有（independent_verifier，70 checks，stdout 对账）", "lgd": "无（判器与实现同源）", "leader": "uibc", "action": "lgd 的 12 门判器做一份只读规格重建版，交叉比对", "needs_outside": false},
+    {"id": "D3", "dim": "外部语料合规", "uibc": "288/288（probityai/agent-evidence-vectors 0.37.0）", "lgd": "0（自造 58 例）", "leader": "uibc", "action": "lgd 门禁结论包接 UIBC 语料跑一次，作为 G10 materials 域证据", "needs_outside": false},
+    {"id": "D4", "dim": "时间锚的独立验证", "uibc": "FreeTSA token 已验；OTS 仍 pending；Rekor 包含证明未验", "lgd": "比特币区块 978436 七条 V0–V7 全过 + DigiCert RFC3161 openssl 验证 OK", "leader": "lgd", "action": "把 anchor_verify.py / anchor_check.py 回流 UIBC，解 OTS pending 与 Rekor 包含证明", "needs_outside": false},
+    {"id": "D5", "dim": "回执/证据格式完整度", "uibc": "DSSE PAE + JCS + Ed25519 + policy_digest + previousReceiptHash + result_scope 三值", "lgd": "门禁台账 + 日志头 + 时间锚，无签名、无链、无 scope", "leader": "uibc", "action": "lgd 出证改用 lgd-uibc-bridge/1（本仓已落），补 scope 与 previousReceiptHash", "needs_outside": false},
+    {"id": "D6", "dim": "门禁粒度与台账", "uibc": "六维缺口页，无逐件门禁台账", "lgd": "12 门 × 24 件 = 288 格，逐格有判定与缺口归属", "leader": "lgd", "action": "UIBC 侧引 lgd 台账形状做自己的六维逐项格（当前只有维度级）", "needs_outside": false},
+    {"id": "D7", "dim": "对端互操作", "uibc": "3 peer 仅合成样本；they-verify-ours 全 not tested", "lgd": "0（未做任何 peer 行）", "leader": "uibc", "action": "lgd 侧接 UIBC 的 interop 矩阵行，不重复造表", "needs_outside": true},
+    {"id": "D8", "dim": "上游标准适配（SCITT）", "uibc": "18 行 crosswalk：3 same / 8 partial / 6 absent / 1 ours-only", "lgd": "0 行", "leader": "uibc", "action": "lgd 的 receipt 声明 SCITT 映射沿用该 crosswalk 结论，不另开一套", "needs_outside": false},
+    {"id": "D9", "dim": "m-of-n 门限签名/见证人", "uibc": "absent（单签）", "lgd": "absent（无签名）", "leader": "none", "action": "两边都缺；NovaFabric 已有 witness cosigning，需要照其公开规范补", "needs_outside": true},
+    {"id": "D10", "dim": "哈希树包含证明", "uibc": "有 RFC9162 63 条语料 + pymerkle 49/49 第三方复核", "lgd": "自写日志，无第三方库复核", "leader": "uibc", "action": "lgd 日志用 pymerkle 复算一次根", "needs_outside": false},
+    {"id": "D11", "dim": "采纳度测量", "uibc": "有（四桶查询，全零；下载 598 仅作 context）", "lgd": "无", "leader": "uibc", "action": "lgd 引 adoption 表，避免把 star/下载当采纳", "needs_outside": true},
+    {"id": "D12", "dim": "主张登记", "uibc": "claims-register.md，每句钉一条命令", "lgd": "registry 44 行 + 能力矩阵，但未逐句钉命令", "leader": "uibc", "action": "lgd 每条对外句加「可复算命令」列", "needs_outside": false},
+    {"id": "D13", "dim": "外人可跑的最小包", "uibc": "external_node_check.py 一条命令、stdlib only", "lgd": "outsider_kit 16 件 + 回执校验脚本", "leader": "draw", "action": "两者对齐：外人包内嵌一条一句话自检", "needs_outside": false},
+    {"id": "D14", "dim": "身份层对接（DID/VC/SPIFFE）", "uibc": "中间层映射（CROSSWALK-STANDARDS-LAYER）", "lgd": "无", "leader": "uibc", "action": "lgd receipt 的 subject 加 did 字段，映射走 UIBC 现有中间层", "needs_outside": false},
+    {"id": "D15", "dim": "自动化解锁路径", "uibc": "六维缺口页 + 待办三条（M17/M20/malicious）", "lgd": "UNLOCK_PLAN + GAP_ACTIONS 189 格（自修 121/外人 68）", "leader": "lgd", "action": "UIBC 侧引同一格状结构，把 189 格按 owner 分", "needs_outside": false},
+    {"id": "D16", "dim": "CI 与发布闸", "uibc": "CI 全绿才合；无 publish 失败的公开记录", "lgd": "review-gates success，publish.yml 恒 failure（账号侧）", "leader": "uibc", "action": "lgd 修 trusted publisher 或明确标注 publish 未接", "needs_outside": false}
+  ],
+  "summary": {
+    "uibc_leads": 8, "lgd_leads": 3, "draw": 1, "both_absent": 1, "not_row": 3,
+    "verdict": "两边不在同一赛道上竞速：uibc 强在证据分级与外部节点，lgd 强在时间锚与门禁台账。任一方单独都不是'最好'；'最好'只能由互补后成立，且外部节点仍是硬缺口。"
+  }
+}
