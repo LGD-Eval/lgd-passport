@@ -1,0 +1,19 @@
+{
+  "schema": "lgd-ci-run/1",
+  "what_it_proves": "同一套脚本在一台我管不到的机器上、从干净检出开始，11 项全部 PASS",
+  "run_id": 46789984406,
+  "run_at": "2026-12-02T09:47:25+08:00",
+  "steps": "9/9 success",
+  "side_note": "同仓库既有的 publish.yml 在每次推送上都失败（与本次改动无关，未触碰）",
+  "head_sha": "3781c2b5782dcd97d8464e0dbb230508c8012d55",
+  "what_it_does_not_prove": "它不是外人：机器是我配的、脚本是我写的、没有人独立判断；C8/C9 仍然空",
+  "workflow": ".github/workflows/review-gates.yml",
+  "receipt": {
+    "total": 11,
+    "passed": 11,
+    "result": "PASS",
+    "sha256_16": "8C4826B92934AA85"
+  },
+  "repo": "zhaoxinghua09-cell/lgd-passport",
+  "runner": "GitHub-hosted ubuntu-latest (python 3.12)"
+}
