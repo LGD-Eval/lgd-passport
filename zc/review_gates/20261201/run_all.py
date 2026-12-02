@@ -33,7 +33,8 @@ ITEMS_LOCAL = [
     ("mlog_cross",         ["mlog_cross.py", "--all"],                            "第二实现验四代：根/包含/前缀"),
     ("outsider_verify_selftest", ["outsider_verify.py", "--selftest"],          "外人单文件核验器自测 4 例"),
     ("fuzz_verify",        ["fuzz_verify.py"],                                  "核验器 200 次随机破坏：判红且不崩"),
-    ("referenced_files",   ["referenced_files_check.py", "--dir", "."],         "文档点名的文件是否都在")
+    ("referenced_files",   ["referenced_files_check.py", "--dir", "."],         "文档点名的文件是否都在"),
+    ("status_page",        ["status_check.py", "--dir", "."],                  "状态页每个数与源回算一致")
 ]
 
 NET_ITEM = ("link_recheck", ["link_check.py", "--links", "COMPETITOR_LINKS_20261202.json",
@@ -104,6 +105,11 @@ def main():
     print("RESULT %s %d/%d" % (verdict["result"], verdict["passed"], verdict["total"]))
     if a.out:
         with open(a.out, "w", encoding="utf-8") as f:
+            json.dump(verdict, f, ensure_ascii=False, indent=2)
+    # 只有 PASS 才更新「最近一次通过」：状态页读它，避免「页里的数由这一跑自己判自己」
+    if verdict["result"] == "PASS":
+        name = "RUN_ALL_latest_NET.json" if a.with_network else "RUN_ALL_latest.json"
+        with open(os.path.join(a.dir, name), "w", encoding="utf-8") as f:
             json.dump(verdict, f, ensure_ascii=False, indent=2)
     sys.exit(0 if verdict["result"] == "PASS" else 1)
 

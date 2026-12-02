@@ -22,8 +22,8 @@
 ```bash
 git clone --depth 1 https://github.com/zhaoxinghua09-cell/lgd-passport
 cd lgd-passport/zc/review_gates/20261201
-python run_all.py --dir .                  # 15 项，不联网  -> PASS 15/15
-python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 16/16
+python run_all.py --dir .                  # 16 项，不联网  -> PASS 16/16
+python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 17/17
 ```
 
 覆盖：判器 58 例投毒自测、Merkle 日志算法 17 项、见证工具 7 项、看板自检 5 项、链接复核器 3 项、公开名册复算（`all_green=0`、`REFUSE`）、size=15 日志的包含证明 + 前缀根 + RFC 9162 一致性证明离线复验。
@@ -52,6 +52,7 @@ python run_all.py --dir . --with-network   # 加 88 条引用 -> PASS 16/16
 | 文件 | 是什么 |
 |---|---|
 | `run_all.py` | 一条命令跑完全部可复算项 |
+| `STATUS_20261202.md` / `.html` | 同一批数字的一页版，`build_status.py` 从源 JSON 生成，`status_check.py` 逐个回算，漂了就判红 |
 | `outsider_verify.py` | 单文件、只用标准库，陌生人可直接跑：重算根、证明与前缀根，并写出带机器与文件哈希的回执 |
 | `referenced_files_check.py` | 文档里点名的每个文件都必须真的存在 |
 | `fuzz_verify.py` | 对核验器做 200 次随机破坏：每次都要判红、且不许崩 |
