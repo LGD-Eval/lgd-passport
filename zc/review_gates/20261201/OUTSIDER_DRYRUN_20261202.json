@@ -1,0 +1,52 @@
+{
+  "date_utc": null,
+  "env": {
+    "cwd_files": [
+      "ANCHOR_VERIFY_20261202.json",
+      "INTEROP_CONTRACT_20261202.json",
+      "INTEROP_RECEIPT_20261202.json",
+      "REQ12_READING_20261201.json",
+      "interop_bridge.py",
+      "mlog_head_20261202d.json",
+      "mlog_head_20261202d.json.ots",
+      "mlog_head_20261202d.json.tsr",
+      "ots_verify_any.py",
+      "outsider_run.py",
+      "registry_20261201.json",
+      "registry_second_check.py",
+      "standards_check_v5.py"
+    ],
+    "machine": "x86_64",
+    "platform": "Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35",
+    "python": "3.12.11"
+  },
+  "note": "runner / platform / date_utc 三个字段留空，由跑的人自己填；我方不代填。",
+  "outputs_sha256": {
+    "interop_bridge.py": "c6931af0ee1a7fe9721e838e5079cf60de60f4b9c899e6b9bc5d1a2622f3aab2",
+    "ots_verify_any.py": "3a68f8e29ed73c727089bdc5dd829da44fc7593200f11bb32c3d32fba1744763",
+    "registry_second_check.py": "44cc0fa9bbeb93dc280ac2293fef3b03a5b6c8fff739e761e0b6bec2c9194a0d"
+  },
+  "platform": null,
+  "runner": null,
+  "schema": "external-node-result/1",
+  "steps": [
+    {
+      "last_line": "STATUS AGG_OK",
+      "status": "OK",
+      "step": "registry_aggregation"
+    },
+    {
+      "last_line": "STATUS SHAPE_OK",
+      "status": "OK",
+      "step": "interop_shape"
+    },
+    {
+      "last_line": "STATUS ANCHORED",
+      "status": "OK",
+      "step": "time_anchor"
+    }
+  ],
+  "verdict": "CONSISTENT",
+  "label": "同操作者干跑（不是外部节点）",
+  "run_by": "same operator"
+}
