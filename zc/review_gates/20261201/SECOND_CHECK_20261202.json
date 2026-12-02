@@ -1,0 +1,24 @@
+{
+  "schema": "registry-second-check/1",
+  "date": "2026-12-02",
+  "exit": 0,
+  "checks": [
+    "S1_score_is_gate_sum         OK   24 件分数=布尔和，scale=12",
+    "S2_all_green_matches_gates   OK   全绿位与布尔一致",
+    "S3_missing_split_by_reach    OK   缺失三分与 reach 一致",
+    "S4_tier_ordered_by_score     OK   序 {'B': (11, 11), 'C': (9, 10), 'D': (1, 7)}",
+    "S5_gate_pass_counts          OK   逐门计数一致",
+    "S6_totals                    OK   rows=44 sent=24（差 20 = 未外发行，不可从 items 重建）",
+    "S7_self_provable_cells       OK   自证格 一致",
+    "S8_verdict_rule              OK   判词 REFUSE / exit 3（重算 REFUSE/3）",
+    "S9_judge_and_reading_pinned  OK   判器与判读文件指纹一致",
+    "STATUS AGG_OK"
+  ],
+  "selftest": "SELFTEST 6/6",
+  "selftest_exit": 0,
+  "scope": "只重建聚合层；逐件 12 门布尔不可从产物重建，不参与比对",
+  "files": {
+    "registry_sha256_16": "1def82bc202fbf38",
+    "reading_sha256_16": "4381bd3e5f3f122c"
+  }
+}

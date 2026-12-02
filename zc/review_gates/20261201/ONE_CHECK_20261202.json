@@ -1,0 +1,16 @@
+{
+  "schema": "one-check/1",
+  "date": "2026-12-02",
+  "exit": 0,
+  "output": [
+    "registry  OK   STATUS AGG_OK",
+    "anchor    OK   STATUS ANCHORED",
+    "interop   OK   STATUS SHAPE_OK",
+    "matrix    OK   RESULT PASS 3/3",
+    "readme    OK   RESULT PASS 6/6",
+    "VERDICT SELF_CHECK_OK",
+    "SCOPE   本机自检通过；不等同第三方验证，不等同 12 门全绿。"
+  ],
+  "verdict": "VERDICT SELF_CHECK_OK",
+  "scope": "本机自检通过 ≠ 第三方验证 ≠ 12 门全绿"
+}

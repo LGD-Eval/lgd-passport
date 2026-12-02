@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "id": "V0_files",
+      "ok": true,
+      "note": "两件都在"
+    },
+    {
+      "id": "V1_proof_parses",
+      "ok": true,
+      "note": "证明可反序列化"
+    },
+    {
+      "id": "V2_root_is_file_digest",
+      "ok": true,
+      "note": "根消息  等于文件 sha256"
+    },
+    {
+      "id": "V3_has_bitcoin_attestation",
+      "ok": true,
+      "note": "比特币证明 1 条"
+    },
+    {
+      "id": "V4_attested_msg_is_root",
+      "ok": true,
+      "note": "被见证消息 32 字节"
+    },
+    {
+      "id": "V5_header_from_explorer",
+      "ok": true,
+      "note": "区块 978436 = 0000000000000000…"
+    },
+    {
+      "id": "V6_header_hash_matches",
+      "ok": true,
+      "note": "头部 dSHA256=0000000000000000…"
+    },
+    {
+      "id": "V7_root_matches_header",
+      "ok": true,
+      "note": "头内 root=33bd4f6bc3ed96c7…"
+    }
+  ],
+  "summary": {
+    "status": "ANCHORED",
+    "bitcoin_block": 978436,
+    "block_hash": "000000000000000000016a3ac36f08bebae6b8c9eb26eda3c6591c9456098abd",
+    "file_sha256": "61eb56f78829addb2b5073058498e3411e73747761bde140b7756f28e344f228",
+    "merkle_root_in_proof": "9b2f403e6b1dd80cc738c190a752fe7f79e7645d71df7972c796edc36b4fbd33",
+    "merkle_root_in_header": "33bd4f6bc3ed96c77279df715d64e7797ffe52a790c138c70cd81d6b3e402f9b"
+  }
+}
