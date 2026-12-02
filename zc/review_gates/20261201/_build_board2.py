@@ -2,7 +2,7 @@
 import json, html, collections, datetime
 
 reg = json.load(open('registry_20261201.json', encoding='utf-8'))
-cl = json.load(open('COMPETITOR_LINKS_20261201.json', encoding='utf-8'))
+cl = json.load(open('COMPETITOR_LINKS_20261202.json', encoding='utf-8'))
 
 GATES = ['G%d' % i for i in range(1, 13)]
 gp = reg['gate_pass']
@@ -162,7 +162,7 @@ __KPI__
 <div class="ok"><b>本页能证明什么</b>：门是机器可判的；日志是可复算的；见证机制是可用的。<br>
 <b>本页不能证明什么</b>：没有第三方见证、没有第三方时间戳、没有一件 12 门全绿——这三件今天都不成立。</div>
 
-<footer>来源：<code>registry_20261201.json</code>（lgd-registry/1 v1.0.0）、<code>REQ12_READING_20261202.json</code>、<code>COMPETITOR_LINKS_20261201.json</code>、<code>mlog_head_20261202*.json</code>、<code>OPERATOR_20261202.json</code>。判器 <code>standards_check_v5.py</code> sha256[:16]=7bba98e8554e564f。<br>
+<footer>来源：<code>registry_20261201.json</code>（lgd-registry/1 v1.0.0）、<code>REQ12_READING_20261202.json</code>、<code>COMPETITOR_LINKS_20261202.json</code>、<code>mlog_head_20261202*.json</code>、<code>OPERATOR_20261202.json</code>。判器 <code>standards_check_v5.py</code> sha256[:16]=7bba98e8554e564f。<br>
 零外链、零脚本、零远程字体；所有图形为内联 SVG，均带 aria-label 与逐元素 title。</footer>
 </div></body></html>
 """
@@ -188,3 +188,4 @@ page = (page.replace('__GEN__', datetime.datetime.now().strftime('%Y-%m-%d %H:%M
 
 open('看板_全量_20261202.html', 'w', encoding='utf-8', newline='\n').write(page)
 print('bytes', len(page.encode('utf-8')))
+

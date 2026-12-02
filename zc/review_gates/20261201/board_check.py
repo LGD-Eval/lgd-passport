@@ -4,7 +4,7 @@
 对 zc/review_gates/20261201/看板_全量_20261202.html 做四类检查：
   A 无外部资源（无 http(s) 引用、无 <script、无 @import、无 url(）
   B 可访问性（每张 SVG 有 aria-label；每个 rect/每张图有 title）
-  C 数字应与同目录 registry_20261201.json / COMPETITOR_LINKS_20261201.json 一致
+  C 数字应与同目录 registry_20261201.json / COMPETITOR_LINKS_20261202.json 一致
   D 结论显式：REFUSE、全绿 0、见证人 0、时间锚 0 都必须写在页面上
 
 自测：python board_check.py --selftest（含 4 条投毒）
@@ -14,7 +14,7 @@ import json, re, sys, os, argparse
 
 BOARD = "看板_全量_20261202.html"
 REG = "registry_20261201.json"
-CL = "COMPETITOR_LINKS_20261201.json"
+CL = "COMPETITOR_LINKS_20261202.json"
 
 
 def load(d, name):
@@ -151,3 +151,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
