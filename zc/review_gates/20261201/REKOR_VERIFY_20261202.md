@@ -54,3 +54,24 @@ Tag: `rekor-verify-20261202`. 件：`rekor_verify.py`、`REKOR_VERIFY_20261202.j
 ## 6. 这改变了什么
 
 对标表里那一行从「双方都缺」变成「**我们能验、UIBC 按自己文档仍不能验**」，且不是靠自说自话：被判的对象是他们公开文档里的条目号，任何人拿 `rekor_verify.py` 加那个 `logIndex` 都能复跑出同一个 root。
+
+## 7. 补记：我们自己进了同一个日志（2026-12-02 同日）
+
+上面第 5 节写「别人能验我们仍是空的」——当天就补上了这一半。
+
+用本地生成的 ECDSA P-256 密钥对 `mlog_head_20261202d.json` 的摘要签名，向 `rekor.sigstore.dev` 递交了一条 `hashedrekord`：
+
+| 项 | 值 |
+| --- | --- |
+| uuid | `108e9186e8c5677a93688463dedb74d1a333d244ada7f99dfe0f208459b20e6d19ea9d9c4489623a` |
+| log index | `4215689857` |
+| log id | `c0d23d6a…91801d`（与 UIBC 那条同一个日志） |
+| integrated time | `1796211824` |
+| 工件摘要 | `mlog_head_20261202d.json` 的 sha256 |
+| 公钥指纹 | 记录在 `REKOR_ENTRY_OURS_20261202.json`（私钥不入库） |
+
+用本仓的 `rekor_verify.py` 按 uuid 验它自己：**R2 PASS（32 层路径）、R3 PASS、R4 UNVERIFIED**；`openssl dgst -sha256 -verify` 对工件再过一遍：**Verified OK**。
+
+能复跑的人只需要一行：`python3 rekor_verify.py --uuid <上面那个 uuid>`。
+
+边界照旧：这条是**我们自己交的、自己验的**，外部节点仍 0；检查点签名仍没验通（这把钥匙对谁都验不通，包括这一条）；一条日志条目只证明「某个摘要在该时刻已存在」，不构成评审结论，全绿门仍 0/24。

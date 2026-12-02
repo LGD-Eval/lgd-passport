@@ -1,0 +1,42 @@
+{
+  "artifact": "rekor_entry_ours_20261202",
+  "what": "our own anchoring entry, submitted to the same public log uibc-core uses (rekor.sigstore.dev)",
+  "entry": {
+    "uuid": "108e9186e8c5677a93688463dedb74d1a333d244ada7f99dfe0f208459b20e6d19ea9d9c4489623a",
+    "log_index": 4215689857,
+    "log_id": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "integrated_time": 1796211824,
+    "kind": "hashedrekord",
+    "artifact": "mlog_head_20261202d.json",
+    "artifact_sha256": "61eb56f78829addb2b5073058498e3411e73747761bde140b7756f28e344f228",
+    "signing_key": "ECDSA P-256, generated locally for this submission; private key not committed",
+    "public_key_sha256_16": "f32113a2e37f0009"
+  },
+  "verification_same_operator_now": {
+    "r2_inclusion": "PASS",
+    "r2_proof_path_len": 20,
+    "r2_computed_root": "52071bd560421328e12c3d8856a792b1548799716010ea2d745ebaaf4f93f726",
+    "r2_claimed_root": "52071bd560421328e12c3d8856a792b1548799716010ea2d745ebaaf4f93f726",
+    "tree_size_at_verify": 4093787751,
+    "r3_set_signature": "PASS",
+    "r4_checkpoint": "UNVERIFIED",
+    "r4_note": "Error verifying data",
+    "artifact_signature_openssl": "Verified OK (openssl dgst -sha256 -verify against the same public key)"
+  },
+  "what_this_closes": [
+    "until today only 'we can verify someone else's proof' was true; we had no entry of our own in any transparency log",
+    "now our head digest sits in the same log, at a log index anyone can fetch, and the entry carries the same kind of proof we spent the day learning to check",
+    "therefore 'a third party can verify us' is finally possible in practice - the material exists; whether anyone runs it is still open"
+  ],
+  "what_this_does_not_close": [
+    "no outsider has fetched or verified it yet; this run is same operator and does not count as an external node",
+    "the log checkpoint signature is still NOT verified, on this entry as on every other (the key at /api/v1/log/publicKey does not verify it)",
+    "an entry in a public log is a timestamp commitment over one digest, it is not a review verdict; gates stay at 0/24 green"
+  ],
+  "reproduce": "python3 rekor_verify.py --uuid 108e9186e8c5677a93688463dedb74d1a333d244ada7f99dfe0f208459b20e6d19ea9d9c4489623a",
+  "counts_discipline": {
+    "external_nodes_lgd": 0,
+    "counterparty_runs": 0,
+    "run_by": "same operator"
+  }
+}
