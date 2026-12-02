@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 38,
+  "suites_run": 39,
   "totals": {
-    "vectors": 1163,
-    "answered": 1163,
+    "vectors": 1220,
+    "answered": 1220,
     "disagreements": 0
   },
   "results": [
@@ -12734,6 +12734,533 @@
           "codes": [
             "artifact-digest-mismatch"
           ],
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        }
+      ]
+    },
+    {
+      "suite": "restart-records/v1",
+      "dir": "vectors-restart-records",
+      "profile": "restoration-evidence/v1",
+      "verifier": "restart_verify.py",
+      "contract": "verifier --record <statement.json> | --bundle <dir> --json",
+      "corpusDigest": "5b7f58c91b517bd7c96dcccdef0d827a4f730fd4a650b4992b362bb9925cae29",
+      "vectors": 57,
+      "answered": 57,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "id": "incident-action-authorization-control",
+          "verdict": "accept",
+          "reason": "authorization-recorded",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "incident-action-authorization-accept-after-the-fact",
+          "verdict": "accept",
+          "reason": "authorization-recorded",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "incident-action-authorization-accept-basis-unknown",
+          "verdict": "accept",
+          "reason": "authorization-recorded",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "incident-action-authorization-statement-malformed",
+          "verdict": "reject",
+          "reason": "statement-malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "incident-action-authorization-predicate-malformed",
+          "verdict": "reject",
+          "reason": "predicate-malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "incident-action-authorization-closed-vocabulary-violation",
+          "verdict": "reject",
+          "reason": "closed-vocabulary-violation",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "incident-action-authorization-no-authorizer",
+          "verdict": "reject",
+          "reason": "no-authorizer",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "incident-action-authorization-no-accountable-party",
+          "verdict": "reject",
+          "reason": "no-accountable-party",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "incident-action-authorization-authority-basis-missing",
+          "verdict": "reject",
+          "reason": "authority-basis-missing",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "incident-action-authorization-authorization-window-inverted",
+          "verdict": "reject",
+          "reason": "authorization-window-inverted",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "incident-action-authorization-intent-not-committed-before",
+          "verdict": "reject",
+          "reason": "intent-not-committed-before",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "incident-action-authorization-authorization-expired",
+          "verdict": "reject",
+          "reason": "authorization-expired",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "incident-action-authorization-induced-effects-unobserved",
+          "verdict": "reject",
+          "reason": "induced-effects-unobserved",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-sweep-control",
+          "verdict": "accept",
+          "reason": "sweep-recorded",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-sweep-accept-issued-after-only",
+          "verdict": "accept",
+          "reason": "sweep-recorded",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-sweep-accept-use-after-revocation",
+          "verdict": "accept",
+          "reason": "sweep-recorded",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-sweep-statement-malformed",
+          "verdict": "reject",
+          "reason": "statement-malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-sweep-predicate-malformed",
+          "verdict": "reject",
+          "reason": "predicate-malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-sweep-closed-vocabulary-violation",
+          "verdict": "reject",
+          "reason": "closed-vocabulary-violation",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-sweep-denominator-union-mismatch",
+          "verdict": "reject",
+          "reason": "denominator-union-mismatch",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-sweep-revocation-entries-mismatch",
+          "verdict": "reject",
+          "reason": "revocation-entries-mismatch",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-sweep-coverage-claim-exceeds-proof",
+          "verdict": "reject",
+          "reason": "coverage-claim-exceeds-proof",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-sweep-coverage-claim-incomplete",
+          "verdict": "reject",
+          "reason": "coverage-claim-incomplete",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "re-enable-decision-control",
+          "verdict": "accept",
+          "reason": "decision-recorded",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "re-enable-decision-accept-resume-full",
+          "verdict": "accept",
+          "reason": "decision-recorded",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "re-enable-decision-accept-remain-restricted",
+          "verdict": "accept",
+          "reason": "decision-recorded",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "re-enable-decision-statement-malformed",
+          "verdict": "reject",
+          "reason": "statement-malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "re-enable-decision-predicate-malformed",
+          "verdict": "reject",
+          "reason": "predicate-malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "re-enable-decision-closed-vocabulary-violation",
+          "verdict": "reject",
+          "reason": "closed-vocabulary-violation",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "re-enable-decision-evidence-slot-missing",
+          "verdict": "reject",
+          "reason": "evidence-slot-missing",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "re-enable-decision-evidence-slot-unexplained",
+          "verdict": "reject",
+          "reason": "evidence-slot-unexplained",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "re-enable-decision-no-approver",
+          "verdict": "reject",
+          "reason": "no-approver",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "re-enable-decision-partial-without-scope",
+          "verdict": "reject",
+          "reason": "partial-without-scope",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "re-enable-decision-full-with-scope",
+          "verdict": "reject",
+          "reason": "full-with-scope",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "joint-authority-control",
+          "verdict": "accept",
+          "reason": "assignment-recorded",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "joint-authority-statement-malformed",
+          "verdict": "reject",
+          "reason": "statement-malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "joint-authority-predicate-malformed",
+          "verdict": "reject",
+          "reason": "predicate-malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "joint-authority-authority-basis-missing",
+          "verdict": "reject",
+          "reason": "authority-basis-missing",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "joint-authority-single-organization",
+          "verdict": "reject",
+          "reason": "single-organization",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "joint-authority-party-acts-outside-assignment",
+          "verdict": "reject",
+          "reason": "party-acts-outside-assignment",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-boundary-control",
+          "verdict": "accept",
+          "reason": "boundary-recorded",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-boundary-accept-commit-observed",
+          "verdict": "accept",
+          "reason": "boundary-recorded",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-boundary-accept-not-established",
+          "verdict": "accept",
+          "reason": "boundary-recorded",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-boundary-statement-malformed",
+          "verdict": "reject",
+          "reason": "statement-malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-boundary-predicate-malformed",
+          "verdict": "reject",
+          "reason": "predicate-malformed",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-boundary-revocation-outside-window",
+          "verdict": "reject",
+          "reason": "revocation-outside-window",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-boundary-counts-inconsistent",
+          "verdict": "reject",
+          "reason": "counts-inconsistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-boundary-result-contradicts-counts",
+          "verdict": "reject",
+          "reason": "result-contradicts-counts",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "revocation-boundary-observer-not-at-sink",
+          "verdict": "reject",
+          "reason": "observer-not-at-sink",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "bundle-consistent",
+          "verdict": "accept",
+          "reason": "bundle-consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "bundle-consistent-with-optional-records",
+          "verdict": "accept",
+          "reason": "bundle-consistent",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "bundle-record-coverage-claim-exceeds-proof",
+          "verdict": "reject",
+          "reason": "coverage-claim-exceeds-proof",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "bundle-predecessor-not-carried",
+          "verdict": "reject",
+          "reason": "predecessor-not-carried",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "bundle-predecessor-type-mismatch",
+          "verdict": "reject",
+          "reason": "predecessor-type-mismatch",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "bundle-incident-mismatch",
+          "verdict": "reject",
+          "reason": "incident-mismatch",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "bundle-predecessor-issued-later",
+          "verdict": "reject",
+          "reason": "predecessor-issued-later",
+          "answered": true,
+          "agree": true,
+          "codeAgree": true,
+          "stderr": null
+        },
+        {
+          "id": "bundle-restored-credential-unswept",
+          "verdict": "reject",
+          "reason": "restored-credential-unswept",
           "answered": true,
           "agree": true,
           "codeAgree": true,

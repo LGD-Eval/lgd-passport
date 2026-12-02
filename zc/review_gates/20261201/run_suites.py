@@ -158,6 +158,46 @@ def run_binding(spec, root):
     }
 
 
+def run_restart(spec, root):
+    """Suites whose member is either one statement or a bundle directory, and whose
+    answer is a verdict plus the single reason the first failed rule carries."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows = []
+    for vec in man["vectors"]:
+        expected = vec["expected"]
+        case = os.path.join(d, vec["path"])
+        if vec.get("shape") == "bundle":
+            cmd = [spec["verifier"], "--bundle", case, "--json"]
+        else:
+            cmd = [spec["verifier"], "--record", os.path.join(case, "statement.json"), "--json"]
+        body, code, err = call(cmd)
+        answer = body if isinstance(body, dict) else {}
+        verdict, reason = answer.get("verdict"), answer.get("reason")
+        rows.append({
+            "id": vec["id"],
+            "verdict": verdict,
+            "reason": reason,
+            "answered": verdict is not None,
+            "agree": verdict == expected["verdict"],
+            "codeAgree": reason == expected["reason"],
+            "stderr": err if verdict is None else None,
+        })
+    return {
+        "suite": man["suite"],
+        "dir": spec["dir"],
+        "profile": man.get("profile"),
+        "verifier": spec["verifier"],
+        "contract": spec.get("contract") or "verifier --record <statement.json> | --bundle <dir> --json",
+        "corpusDigest": man.get("corpusDigest"),
+        "vectors": len(rows),
+        "answered": sum(1 for r in rows if r["answered"]),
+        "disagreements": sum(1 for r in rows if not r["agree"]),
+        "reasonParityMismatch": sum(1 for r in rows if r["agree"] and not r["codeAgree"]),
+        "vectors_report": rows,
+    }
+
+
 def run_contract(spec, root):
     """Suites whose answer is several fields at once. Every declared field is
     compared; a right headline with a wrong independence is not agreement."""
@@ -692,6 +732,8 @@ SPECS = [
      "verifier": "binding_verify.py", "style": "binding", "runner": "binding"},
     {"dir": "vectors-dependency-selection", "suite": "artifact-binding-conformance",
      "verifier": "binding_verify.py", "style": "binding", "runner": "binding"},
+    {"dir": "vectors-restart-records", "suite": "restart-records/v1",
+     "verifier": "restart_verify.py", "style": "restart", "runner": "restart"},
 ]
 
 
@@ -747,7 +789,7 @@ def main():
     for spec in SPECS:
         fn = {"a2a": run_a2a, "receipt": run_receipt, "firing": run_firing,
               "recorded": run_recorded, "audit": run_audit, "decision": run_decision,
-              "contract": run_contract, "binding": run_binding}.get(spec["runner"], run_simple)
+              "contract": run_contract, "binding": run_binding, "restart": run_restart}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six
