@@ -1,0 +1,49 @@
+{
+  "artifact": "rekor_verify_uibc_entry_20261202",
+  "subject": "uibc-core's own Rekor anchoring entry (logIndex 3944456508)",
+  "why": "uibc-core docs/EXTERNAL-ANCHOR.md records this entry's inclusion proof as not verifiable and keeps it asserted-false in their tests; we ran our own walker on the same entry.",
+  "uibc_recorded_2026_11_17": {
+    "source": "raw.githubusercontent.com/zhaoxinghua09-cell/uibc-core/main/docs/EXTERNAL-ANCHOR.md, section 'Rekor (public transparency log)'",
+    "fields": {
+      "log_index": 3944456508,
+      "log_id_prefix": "c0d23d6a...91801d",
+      "integrated_time": 1794903738,
+      "tree_size": 3822552250,
+      "siblings": 20
+    },
+    "their_verdict": {
+      "set_signature": "verified",
+      "checkpoint_signature": "not verified - key is not the one published at /api/v1/log/publicKey",
+      "inclusion_proof": "not verified - RootMismatchError from rekor_log_verifier, own walker root 4576ba40...2c5d != published root"
+    },
+    "their_test_policy": "suite asserts inclusion.verified stays false"
+  },
+  "read_today_by_our_walker": {
+    "fetched_from": "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=3944456508",
+    "tree_size": 4093061782,
+    "integrated_time": 1794903738,
+    "proof_path_len": 32,
+    "leaf_hash": "aa1a5779f028caf1f126f30a115f2540e8b5f8b9051268f91d00ce0d938d636f",
+    "computed_root": "093d3b64a5cf49596aca6a3240c8270b57ebf7f4a625c8a13594a31a8d9b9fc7",
+    "claimed_root": "093d3b64a5cf49596aca6a3240c8270b57ebf7f4a625c8a13594a31a8d9b9fc7",
+    "R2_inclusion": "PASS",
+    "R3_set_signature": "PASS",
+    "R4_checkpoint": "UNVERIFIED",
+    "checkpoint_note": "Error verifying data"
+  },
+  "analysis": [
+    "the entry the log serves today carries 32 siblings, not 20; a 3.8e9-leaf tree needs a 32-level path, so 20 siblings cannot reach any root under RFC 6962 - that recorded pair is internally inconsistent and no correct implementation could have matched it",
+    "the tree head moves between requests (root and treeSize differ across our fetches), so their 2026-11-17 numbers describe that day's response and cannot be re-tested literally; what can be tested is the entry, and today it reconstructs exactly",
+    "the practical trap is the walk itself: folding only the bits of logIndex fails whenever the leaf sits in the rightmost incomplete subtree of a non-power-of-two tree; the CT fn/sn formulation is required (we hit this on logIndex 4163000 and 4163430 and it looked exactly like a server-side root mismatch)"
+  ],
+  "what_we_do_not_claim": [
+    "we do not claim their 2026-11-17 run was wrong; we claim their recorded (20 siblings, tree size 3,822,552,250) cannot have verified, and the same entry verifies today with our walker",
+    "we do not claim the log's checkpoint signature is verified - it is not, on our side either; the key at /api/v1/log/publicKey does not verify it under four note-encoding variants and three digests",
+    "no third party has re-run our verifier yet; this run is same-operator"
+  ],
+  "counts_discipline": {
+    "external_nodes_lgd": 0,
+    "counterparty_runs": 0,
+    "run_by": "same operator (not an outsider test)"
+  }
+}

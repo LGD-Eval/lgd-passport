@@ -1,0 +1,425 @@
+{
+  "tool": "rekor_verify.py",
+  "log_public_key_sha256_16": "dce5ef715502ec9f",
+  "log_public_key_source": "https://rekor.sigstore.dev/api/v1/log/publicKey",
+  "what_counts": {
+    "R2": "inclusion proof recomputed here, not trusted from the server",
+    "R3": "ECDSA-SHA256 over canonical {body,integratedTime,logID,logIndex}",
+    "R4": "checkpoint body vs proof (self-consistency only); signature reported separately"
+  },
+  "entries": [
+    {
+      "uuid_logIndex": 2,
+      "logID": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+      "integratedTime": 1611083618,
+      "body_bytes": 567,
+      "treeSize": 4163431,
+      "checks": {
+        "R2_inclusion": {
+          "verdict": "PASS",
+          "computed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "claimed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "proof_path_len": 22,
+          "leaf_hash": "06f7fa32b3d39520282e4de551c3424ad50eac7308863e775fe7d801099ddab5",
+          "note": null
+        },
+        "R3_set_signature": {
+          "verdict": "PASS",
+          "openssl": "Verified OK",
+          "log_pubkey_sha256_16": "dce5ef715502ec9f",
+          "signed_payload": "canonical JSON of {body(base64), integratedTime, logID, logIndex}, keys sorted, compact"
+        },
+        "R4_checkpoint": {
+          "verdict": "UNVERIFIED",
+          "body_selfconsistent": true,
+          "note": "checkpoint body root/size match the inclusion proof",
+          "signature_verified_with_set_pubkey": false,
+          "signature_note": "Error verifying data"
+        }
+      },
+      "uuid": "362f8ecba72f432606f7fa32b3d39520282e4de551c3424ad50eac7308863e775fe7d801099ddab5"
+    },
+    {
+      "uuid_logIndex": 1000,
+      "logID": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+      "integratedTime": 1615022236,
+      "body_bytes": 471,
+      "treeSize": 4163431,
+      "checks": {
+        "R2_inclusion": {
+          "verdict": "PASS",
+          "computed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "claimed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "proof_path_len": 22,
+          "leaf_hash": "b8d930235d42850d098b12114f8a2a7e3139fc18e6097531ed7c4652d792005f",
+          "note": null
+        },
+        "R3_set_signature": {
+          "verdict": "PASS",
+          "openssl": "Verified OK",
+          "log_pubkey_sha256_16": "dce5ef715502ec9f",
+          "signed_payload": "canonical JSON of {body(base64), integratedTime, logID, logIndex}, keys sorted, compact"
+        },
+        "R4_checkpoint": {
+          "verdict": "UNVERIFIED",
+          "body_selfconsistent": true,
+          "note": "checkpoint body root/size match the inclusion proof",
+          "signature_verified_with_set_pubkey": false,
+          "signature_note": "Error verifying data"
+        }
+      },
+      "uuid": "362f8ecba72f4326b8d930235d42850d098b12114f8a2a7e3139fc18e6097531ed7c4652d792005f"
+    },
+    {
+      "uuid_logIndex": 100000,
+      "logID": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+      "integratedTime": 1629243919,
+      "body_bytes": 567,
+      "treeSize": 4163431,
+      "checks": {
+        "R2_inclusion": {
+          "verdict": "PASS",
+          "computed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "claimed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "proof_path_len": 22,
+          "leaf_hash": "f9e110bcfc2bbb6a3606a27ec682f66113ec38f963a7ada2b4aa9f2016c5df35",
+          "note": null
+        },
+        "R3_set_signature": {
+          "verdict": "PASS",
+          "openssl": "Verified OK",
+          "log_pubkey_sha256_16": "dce5ef715502ec9f",
+          "signed_payload": "canonical JSON of {body(base64), integratedTime, logID, logIndex}, keys sorted, compact"
+        },
+        "R4_checkpoint": {
+          "verdict": "UNVERIFIED",
+          "body_selfconsistent": true,
+          "note": "checkpoint body root/size match the inclusion proof",
+          "signature_verified_with_set_pubkey": false,
+          "signature_note": "Error verifying data"
+        }
+      },
+      "uuid": "362f8ecba72f4326f9e110bcfc2bbb6a3606a27ec682f66113ec38f963a7ada2b4aa9f2016c5df35"
+    },
+    {
+      "uuid_logIndex": 1000000,
+      "logID": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+      "integratedTime": 1640640867,
+      "body_bytes": 471,
+      "treeSize": 4163431,
+      "checks": {
+        "R2_inclusion": {
+          "verdict": "PASS",
+          "computed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "claimed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "proof_path_len": 22,
+          "leaf_hash": "abb93264122dc2eb6da3ac77957978dda3ceb3521ab52cdff8490b23eaf791c1",
+          "note": null
+        },
+        "R3_set_signature": {
+          "verdict": "PASS",
+          "openssl": "Verified OK",
+          "log_pubkey_sha256_16": "dce5ef715502ec9f",
+          "signed_payload": "canonical JSON of {body(base64), integratedTime, logID, logIndex}, keys sorted, compact"
+        },
+        "R4_checkpoint": {
+          "verdict": "UNVERIFIED",
+          "body_selfconsistent": true,
+          "note": "checkpoint body root/size match the inclusion proof",
+          "signature_verified_with_set_pubkey": false,
+          "signature_note": "Error verifying data"
+        }
+      },
+      "uuid": "362f8ecba72f4326abb93264122dc2eb6da3ac77957978dda3ceb3521ab52cdff8490b23eaf791c1"
+    },
+    {
+      "uuid_logIndex": 4000000,
+      "logID": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+      "integratedTime": 1664187256,
+      "body_bytes": 557,
+      "treeSize": 4163431,
+      "checks": {
+        "R2_inclusion": {
+          "verdict": "PASS",
+          "computed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "claimed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "proof_path_len": 22,
+          "leaf_hash": "f089c8ba6e462fefe5c96e56aa49f0caa0d73443ecea4b5418e707bce297e50c",
+          "note": null
+        },
+        "R3_set_signature": {
+          "verdict": "PASS",
+          "openssl": "Verified OK",
+          "log_pubkey_sha256_16": "dce5ef715502ec9f",
+          "signed_payload": "canonical JSON of {body(base64), integratedTime, logID, logIndex}, keys sorted, compact"
+        },
+        "R4_checkpoint": {
+          "verdict": "UNVERIFIED",
+          "body_selfconsistent": true,
+          "note": "checkpoint body root/size match the inclusion proof",
+          "signature_verified_with_set_pubkey": false,
+          "signature_note": "Error verifying data"
+        }
+      },
+      "uuid": "362f8ecba72f4326f089c8ba6e462fefe5c96e56aa49f0caa0d73443ecea4b5418e707bce297e50c"
+    },
+    {
+      "uuid_logIndex": 4163000,
+      "logID": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+      "integratedTime": 1664381529,
+      "body_bytes": 2122,
+      "treeSize": 4163431,
+      "checks": {
+        "R2_inclusion": {
+          "verdict": "PASS",
+          "computed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "claimed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "proof_path_len": 18,
+          "leaf_hash": "71c2eff6577d86083f7ced52af4261cd4b36bc659c48626a417634dd123eff9a",
+          "note": null
+        },
+        "R3_set_signature": {
+          "verdict": "PASS",
+          "openssl": "Verified OK",
+          "log_pubkey_sha256_16": "dce5ef715502ec9f",
+          "signed_payload": "canonical JSON of {body(base64), integratedTime, logID, logIndex}, keys sorted, compact"
+        },
+        "R4_checkpoint": {
+          "verdict": "UNVERIFIED",
+          "body_selfconsistent": true,
+          "note": "checkpoint body root/size match the inclusion proof",
+          "signature_verified_with_set_pubkey": false,
+          "signature_note": "Error verifying data"
+        }
+      },
+      "uuid": "362f8ecba72f432671c2eff6577d86083f7ced52af4261cd4b36bc659c48626a417634dd123eff9a"
+    },
+    {
+      "uuid_logIndex": 4163430,
+      "logID": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+      "integratedTime": 1664381948,
+      "body_bytes": 557,
+      "treeSize": 4163431,
+      "checks": {
+        "R2_inclusion": {
+          "verdict": "PASS",
+          "computed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "claimed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "proof_path_len": 14,
+          "leaf_hash": "a3ccc124f533487655bff9265bf09c1aeaa5dc8e56ed313bd757a077cb618a55",
+          "note": null
+        },
+        "R3_set_signature": {
+          "verdict": "PASS",
+          "openssl": "Verified OK",
+          "log_pubkey_sha256_16": "dce5ef715502ec9f",
+          "signed_payload": "canonical JSON of {body(base64), integratedTime, logID, logIndex}, keys sorted, compact"
+        },
+        "R4_checkpoint": {
+          "verdict": "UNVERIFIED",
+          "body_selfconsistent": true,
+          "note": "checkpoint body root/size match the inclusion proof",
+          "signature_verified_with_set_pubkey": false,
+          "signature_note": "Error verifying data"
+        }
+      },
+      "uuid": "362f8ecba72f4326a3ccc124f533487655bff9265bf09c1aeaa5dc8e56ed313bd757a077cb618a55"
+    },
+    {
+      "uuid_logIndex": 3944456508,
+      "logID": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+      "integratedTime": 1794903738,
+      "body_bytes": 557,
+      "treeSize": 4093057130,
+      "checks": {
+        "R2_inclusion": {
+          "verdict": "PASS",
+          "computed_root": "2e25bba7cdde23057a7f41bfca718d88287bd22d8a706dbb94b0c449c68cced5",
+          "claimed_root": "2e25bba7cdde23057a7f41bfca718d88287bd22d8a706dbb94b0c449c68cced5",
+          "proof_path_len": 32,
+          "leaf_hash": "aa1a5779f028caf1f126f30a115f2540e8b5f8b9051268f91d00ce0d938d636f",
+          "note": null
+        },
+        "R3_set_signature": {
+          "verdict": "PASS",
+          "openssl": "Verified OK",
+          "log_pubkey_sha256_16": "dce5ef715502ec9f",
+          "signed_payload": "canonical JSON of {body(base64), integratedTime, logID, logIndex}, keys sorted, compact"
+        },
+        "R4_checkpoint": {
+          "verdict": "UNVERIFIED",
+          "body_selfconsistent": true,
+          "note": "checkpoint body root/size match the inclusion proof",
+          "signature_verified_with_set_pubkey": false,
+          "signature_note": "Error verifying data"
+        }
+      },
+      "uuid": "108e9186e8c5677aaa1a5779f028caf1f126f30a115f2540e8b5f8b9051268f91d00ce0d938d636f"
+    },
+    {
+      "uuid_logIndex": 12345,
+      "logID": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+      "integratedTime": 1627348340,
+      "body_bytes": 419,
+      "treeSize": 4163431,
+      "checks": {
+        "R2_inclusion": {
+          "verdict": "PASS",
+          "computed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "claimed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "proof_path_len": 22,
+          "leaf_hash": "e94434e7b792c035a5faecc577460284e1df9a51af89da91e457d6ac14053856",
+          "note": null
+        },
+        "R3_set_signature": {
+          "verdict": "PASS",
+          "openssl": "Verified OK",
+          "log_pubkey_sha256_16": "dce5ef715502ec9f",
+          "signed_payload": "canonical JSON of {body(base64), integratedTime, logID, logIndex}, keys sorted, compact"
+        },
+        "R4_checkpoint": {
+          "verdict": "UNVERIFIED",
+          "body_selfconsistent": true,
+          "note": "checkpoint body root/size match the inclusion proof",
+          "signature_verified_with_set_pubkey": false,
+          "signature_note": "Error verifying data"
+        }
+      },
+      "uuid": "362f8ecba72f4326e94434e7b792c035a5faecc577460284e1df9a51af89da91e457d6ac14053856"
+    },
+    {
+      "uuid_logIndex": 777777,
+      "logID": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+      "integratedTime": 1634518058,
+      "body_bytes": 567,
+      "treeSize": 4163431,
+      "checks": {
+        "R2_inclusion": {
+          "verdict": "PASS",
+          "computed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "claimed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "proof_path_len": 22,
+          "leaf_hash": "523ce5b5e8fd05d652e49a62643b9c06102f707c76c455ce8906b89b12927b16",
+          "note": null
+        },
+        "R3_set_signature": {
+          "verdict": "PASS",
+          "openssl": "Verified OK",
+          "log_pubkey_sha256_16": "dce5ef715502ec9f",
+          "signed_payload": "canonical JSON of {body(base64), integratedTime, logID, logIndex}, keys sorted, compact"
+        },
+        "R4_checkpoint": {
+          "verdict": "UNVERIFIED",
+          "body_selfconsistent": true,
+          "note": "checkpoint body root/size match the inclusion proof",
+          "signature_verified_with_set_pubkey": false,
+          "signature_note": "Error verifying data"
+        }
+      },
+      "uuid": "362f8ecba72f4326523ce5b5e8fd05d652e49a62643b9c06102f707c76c455ce8906b89b12927b16"
+    },
+    {
+      "uuid_logIndex": 3333333,
+      "logID": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+      "integratedTime": 1661932634,
+      "body_bytes": 1169,
+      "treeSize": 4163431,
+      "checks": {
+        "R2_inclusion": {
+          "verdict": "PASS",
+          "computed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "claimed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "proof_path_len": 22,
+          "leaf_hash": "54a23079429df0293bf9ca81117a9913d9b86e12ec846d42ab0cd9471b4ddd6c",
+          "note": null
+        },
+        "R3_set_signature": {
+          "verdict": "PASS",
+          "openssl": "Verified OK",
+          "log_pubkey_sha256_16": "dce5ef715502ec9f",
+          "signed_payload": "canonical JSON of {body(base64), integratedTime, logID, logIndex}, keys sorted, compact"
+        },
+        "R4_checkpoint": {
+          "verdict": "UNVERIFIED",
+          "body_selfconsistent": true,
+          "note": "checkpoint body root/size match the inclusion proof",
+          "signature_verified_with_set_pubkey": false,
+          "signature_note": "Error verifying data"
+        }
+      },
+      "uuid": "362f8ecba72f432654a23079429df0293bf9ca81117a9913d9b86e12ec846d42ab0cd9471b4ddd6c"
+    },
+    {
+      "uuid_logIndex": 4100000,
+      "logID": "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+      "integratedTime": 1664302966,
+      "body_bytes": 557,
+      "treeSize": 4163431,
+      "checks": {
+        "R2_inclusion": {
+          "verdict": "PASS",
+          "computed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "claimed_root": "4d006aa46efcb607dd51d900b1213754c50cc9251c3405c6c2561d9d6a2f3239",
+          "proof_path_len": 22,
+          "leaf_hash": "09926d434fd611483aa7a9839b51c44972be5afb2bf7aab1c73c1d26b36daffe",
+          "note": null
+        },
+        "R3_set_signature": {
+          "verdict": "PASS",
+          "openssl": "Verified OK",
+          "log_pubkey_sha256_16": "dce5ef715502ec9f",
+          "signed_payload": "canonical JSON of {body(base64), integratedTime, logID, logIndex}, keys sorted, compact"
+        },
+        "R4_checkpoint": {
+          "verdict": "UNVERIFIED",
+          "body_selfconsistent": true,
+          "note": "checkpoint body root/size match the inclusion proof",
+          "signature_verified_with_set_pubkey": false,
+          "signature_note": "Error verifying data"
+        }
+      },
+      "uuid": "362f8ecba72f432609926d434fd611483aa7a9839b51c44972be5afb2bf7aab1c73c1d26b36daffe"
+    }
+  ],
+  "selftest": {
+    "cases": [
+      {
+        "case": "clean",
+        "got": "PASS",
+        "expected": "PASS",
+        "ok": true
+      },
+      {
+        "case": "tamper_proof_hash",
+        "got": "FAIL",
+        "expected": "FAIL",
+        "ok": true
+      },
+      {
+        "case": "tamper_body",
+        "got": "FAIL",
+        "expected": "FAIL",
+        "ok": true
+      },
+      {
+        "case": "tamper_body_set",
+        "got": "FAIL",
+        "expected": "FAIL",
+        "ok": true
+      },
+      {
+        "case": "tamper_index",
+        "got": "FAIL",
+        "expected": "FAIL",
+        "ok": true
+      }
+    ],
+    "all_caught": true
+  },
+  "summary": {
+    "entries_total": 12,
+    "entries_all_R2_R3_pass": true,
+    "checkpoint_signature": "UNVERIFIED with the published SET key (see R4 signature_note); body self-consistency checked only",
+    "exit_hint": "UNVERIFIED present"
+  }
+}
