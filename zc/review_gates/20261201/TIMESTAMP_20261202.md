@@ -25,6 +25,28 @@ exact byte string existed before block 978436" no longer rests on any calendar b
 The earlier submission-only proof (669 B, sha256 `085ec37d…`) is superseded; `ots upgrade`
 rewrote it in place from the calendar promise to the full chain ending at block 978436.
 
+## Second source, different trust root: RFC 3161 (DigiCert)
+
+The same head hash was also submitted to DigiCert's public RFC 3161 timestamping service
+(`http://timestamp.digicert.com`). The response is `mlog_head_20261202d.json.tsr`
+(6,007 B, sha256 `1a2d1746…`), granted at **2026-12-02 10:12:44 UTC** with messageImprint
+`61eb56f7…`, and it verifies with `openssl ts -verify` against the **pinned** root
+`DigiCertTrustedRootG4.pem` (sha256 fingerprint `552F7BDC…99 88`, written into the script).
+
+`python rfc3161_stamp.py --check --dir .` runs seven checks: files present, reply parses,
+status granted, imprint equals the current head hash, genTime recorded, root fingerprint
+matches the pinned value, signature verifies. `STATUS ANCHORED` only if all pass; selftest 5/5
+(cut response, swapped root, touched head — all must turn red).
+
+Bitcoin's root is hash-power; this one is a commercial CA's signing chain. Two unrelated roots
+pointing at the same digest is stronger than either alone — and still only anchors the bytes.
+`openssl ts -verify` needs the CA root and the original `.tsq` (69 B, kept beside the response);
+both are in the repo, so this check needs no network.
+
+A second TSA (Sectigo) also granted a timestamp (`mlog_head_20261202d.json.sectigo.tsr`,
+6,635 B), but its signature certificate is **not** included in the response, so `openssl ts -verify`
+fails with `ess cert id not found`. It is kept as a granted-but-unverified record, not counted.
+
 ## How to check it without a Bitcoin node
 
 `python anchor_verify.py --dir .` — seven checks, prints `STATUS ANCHORED` only if all pass:
@@ -63,6 +85,25 @@ reads **0 fully-green rows**, G11 **0/24**, independent witnesses **0**.
 **不需要比特币节点也能验**：`python anchor_verify.py --dir .` 七条全过才打印 `STATUS ANCHORED`；
 其中 V5–V7 用 blockstream.info 取 80 字节区块头，本地双 SHA256 核头部哈希，再把头里解出的默克尔根
 与证明里被见证的消息逐字节比对。`ots verify` 要连 Bitcoin Core，所以没有走那条路。
+
+## 第二条源，另一条信任根：RFC 3161（DigiCert）
+
+同一个头哈希也提交给了 DigiCert 的公开 RFC 3161 服务（`http://timestamp.digicert.com`）。应答
+`mlog_head_20261202d.json.tsr`（6,007 B，sha256 `1a2d1746…`），授予时间 **2026-12-02 10:12:44 UTC**，
+messageImprint `61eb56f7…`，用 `openssl ts -verify` 对**钉住的**根 `DigiCertTrustedRootG4.pem`
+（sha256 指纹 `552F7BDC…`，写死在脚本里）校验通过。
+
+`python rfc3161_stamp.py --check --dir .` 七条：文件齐、应答可解、状态授予、摘要等于当前头哈希、
+有 genTime、根指纹与钉住值一致、签名验过；全过才打印 `STATUS ANCHORED`。自测 5/5（截断应答、
+换根证书、动头文件，都必须判红）。
+
+比特币那条的信任根是算力，这条是商用 CA 的签名链。两条互不相干的根指向同一摘要，比单条硬——
+但**仍然只锚字节串**。`openssl ts -verify` 要 CA 根和原始 `.tsq`（69 B，与应答放在一起），
+两者都在仓库里，所以这条校验不需要联网。
+
+另一家 TSA（Sectigo）也给了时间戳（`mlog_head_20261202d.json.sectigo.tsr`，6,635 B），但应答里
+**没带**签名证书链，`openssl ts -verify` 报 `ess cert id not found`。只记为「已授予、链未验」，
+不计入。
 
 **证明的是**：树头字节在 978436 出块前已进链，任何人（包括操作者）不能倒填、不能换头。
 

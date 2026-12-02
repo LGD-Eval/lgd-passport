@@ -40,7 +40,8 @@ ITEMS_LOCAL = [
     ("unlock_plan_selftest", ["unlock_plan.py", "--selftest"],                  "解锁路径 U1–U6 判据自测"),
     ("outsider_kit_selftest", ["outsider_kit.py", "--selftest"],                "第三方最小包：包内自验、空签字件必判红"),
     ("outsider_return_selftest", ["outsider_return.py", "--selftest"],          "交回件判器：错位/篡改/未签 六例必判红"),
-    ("anchor_check",       ["anchor_check.py", "--dir", "."],                   "时间戳记录五条：头/证明哈希、链上证明、文档写区块号、边界句")
+    ("anchor_check",       ["anchor_check.py", "--dir", "."],                   "时间戳记录五条：头/证明哈希、链上证明、文档写区块号、边界句"),
+    ("rfc3161_check",      ["rfc3161_stamp.py", "--check", "--dir", "."],       "第二条时间源七条：应答/摘要/genTime/钉根验签")
 ]
 
 NET_ITEMS = [

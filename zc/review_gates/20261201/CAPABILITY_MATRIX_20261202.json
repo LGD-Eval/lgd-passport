@@ -110,15 +110,18 @@
     {
       "capability": "External time anchoring of the head",
       "id": "C5",
-      "note": "锚的是树头字节串，不是「门通过了」这个主张；只有一条比特币时间源，没有第二个独立时间源（无 RFC 3161）。",
+      "note": "锚的是树头字节串，不是「门通过了」这个主张；Sectigo 也给了应答但其链未随应答下发，只记「已授予、未验」。",
       "ours": {
         "artifacts": [
           "mlog_head_20261202d.json.ots",
           "TIMESTAMP_20261202.md",
           "anchor_verify.py",
-          "anchor_check.py"
+          "anchor_check.py",
+          "mlog_head_20261202d.json.tsr",
+          "DigiCertTrustedRootG4.pem",
+          "rfc3161_stamp.py"
         ],
-        "measured": "树头打进比特币区块 978436（2026-12-02 05:25:36 UTC，merkle root 33bd4f6b…）；anchor_verify.py 七条：证明可解、根=文件 sha256、被见证消息 32 B、区块头取自 blockstream、头部 dSHA256=区块哈希、头内根=被见证消息；不依赖本地比特币节点；anchor_check.py 五条防记录被改口径（自测 5/5，含两处投毒）"
+        "measured": "树头打进比特币区块 978436（2026-12-02 05:25:36 UTC，merkle root 33bd4f6b…）；anchor_verify.py 七条：证明可解、根=文件 sha256、被见证消息 32 B、区块头取自 blockstream、头部 dSHA256=区块哈希、头内根=被见证消息；不依赖本地比特币节点；anchor_check.py 五条防记录被改口径（自测 5/5，含两处投毒）；另加 RFC 3161：DigiCert 应答 6,007 B（2026-12-02 10:12:44 UTC），摘要与头部一致，用钉住的 DigiCert Trusted Root G4 验签 OK；rfc3161_stamp.py 七条 + 自测 5/5。两条互不相干的信任根（算力 / 商用 CA）指向同一摘要。"
       },
       "reference": [
         {
