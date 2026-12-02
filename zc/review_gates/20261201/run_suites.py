@@ -122,6 +122,40 @@ def run_simple(spec, root):
     }
 
 
+def run_contract(spec, root):
+    """Suites whose answer is several fields at once. Every declared field is
+    compared; a right headline with a wrong independence is not agreement."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows = []
+    for vec in man["vectors"]:
+        expected = vec["expected"]
+        body, code, err = call([spec["verifier"], os.path.join(d, vec["record"]), "--json"])
+        answer = body if isinstance(body, dict) else {}
+        fields = {key: answer.get(key) for key in expected}
+        agree = all(fields[key] == expected[key] for key in expected)
+        rows.append({
+            "id": vec["id"],
+            "answer": fields,
+            "answered": bool(answer),
+            "agree": agree,
+            "fieldsAgree": {key: fields[key] == expected[key] for key in expected},
+            "stderr": err if not answer else None,
+        })
+    return {
+        "suite": man["suite"],
+        "dir": spec["dir"],
+        "verifier": spec["verifier"],
+        "contract": man.get("checker") or spec.get("contract") or "record --json",
+        "corpusDigest": man.get("corpusDigest"),
+        "vectors": len(rows),
+        "answered": sum(1 for r in rows if r["answered"]),
+        "disagreements": sum(1 for r in rows if not r["agree"]),
+        "reasonParityMismatch": 0,
+        "vectors_report": rows,
+    }
+
+
 def run_decision(spec, root):
     """Suites whose member is a signed envelope and whose answer is a verdict plus
     the first refusal code. Both are compared; a verdict right for the wrong reason
@@ -613,6 +647,11 @@ SPECS = [
      "entry": "case.json", "policy": "policy.json", "runner": "simple"},
     {"dir": "vectors-agent-decision", "suite": "agent-decision-conformance",
      "verifier": "agentdecision_verify.py", "style": "decision", "runner": "decision"},
+    {"dir": "vectors-open-weight-art53", "suite": "open-weight-art53/v1",
+     "verifier": "art53_verify.py", "style": "file", "entry": "case.json",
+     "runner": "simple"},
+    {"dir": "vectors-mcp-record-contract", "suite": "cross-run-record-contract",
+     "verifier": "recordcontract_verify.py", "style": "contract", "runner": "contract"},
 ]
 
 
@@ -667,7 +706,8 @@ def main():
     results = []
     for spec in SPECS:
         fn = {"a2a": run_a2a, "receipt": run_receipt, "firing": run_firing,
-              "recorded": run_recorded, "audit": run_audit, "decision": run_decision}.get(spec["runner"], run_simple)
+              "recorded": run_recorded, "audit": run_audit, "decision": run_decision,
+              "contract": run_contract}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six

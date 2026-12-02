@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 34,
+  "suites_run": 36,
   "totals": {
-    "vectors": 1118,
-    "answered": 1118,
+    "vectors": 1149,
+    "answered": 1149,
     "disagreements": 0
   },
   "results": [
@@ -12134,6 +12134,432 @@
           "answered": true,
           "agree": true,
           "codeAgree": true,
+          "stderr": null
+        }
+      ]
+    },
+    {
+      "suite": "open-weight-art53/v1",
+      "dir": "vectors-open-weight-art53",
+      "verifier": "art53_verify.py",
+      "contract": "verifier case.json --json",
+      "corpusDigest": "ed7da273f2629a6a3ae08bd0227ab3201c1d481e37f66c63998bca766982eb5d",
+      "vectors": 16,
+      "answered": 16,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "verdict": "exempt",
+          "answered": true,
+          "reason": "all_conditions_evidenced",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "exempt-open-release"
+        },
+        {
+          "verdict": "exempt",
+          "answered": true,
+          "reason": "all_conditions_evidenced",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "exempt-attribution-licence"
+        },
+        {
+          "verdict": "exempt",
+          "answered": true,
+          "reason": "all_conditions_evidenced",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "exempt-without-copyright-policy"
+        },
+        {
+          "verdict": "exempt",
+          "answered": true,
+          "reason": "all_conditions_evidenced",
+          "exit": 0,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "exempt-systemic-presumption-rebutted"
+        },
+        {
+          "verdict": "not-exempt",
+          "answered": true,
+          "reason": "licence_restricts_use",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "noncommercial-licence"
+        },
+        {
+          "verdict": "not-established",
+          "answered": true,
+          "reason": "licence_not_recognised",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "licence-not-recognised"
+        },
+        {
+          "verdict": "not-exempt",
+          "answered": true,
+          "reason": "weights_not_public",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "weights-private"
+        },
+        {
+          "verdict": "not-established",
+          "answered": true,
+          "reason": "weights_access_gated",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "weights-gated"
+        },
+        {
+          "verdict": "not-established",
+          "answered": true,
+          "reason": "weights_not_digest_bound",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "weights-without-digest"
+        },
+        {
+          "verdict": "not-established",
+          "answered": true,
+          "reason": "architecture_not_evidenced",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "architecture-missing"
+        },
+        {
+          "verdict": "not-established",
+          "answered": true,
+          "reason": "usage_information_not_evidenced",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "usage-information-missing"
+        },
+        {
+          "verdict": "not-exempt",
+          "answered": true,
+          "reason": "monetised_release",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "monetised-by-personal-data"
+        },
+        {
+          "verdict": "not-established",
+          "answered": true,
+          "reason": "monetisation_not_stated",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "monetisation-not-stated"
+        },
+        {
+          "verdict": "not-exempt",
+          "answered": true,
+          "reason": "systemic_risk_presumed",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "systemic-risk-presumed"
+        },
+        {
+          "verdict": "not-exempt",
+          "answered": true,
+          "reason": "systemic_risk_designated",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "systemic-risk-designated"
+        },
+        {
+          "verdict": "not-established",
+          "answered": true,
+          "reason": "training_compute_not_stated",
+          "exit": 1,
+          "agree": true,
+          "reasonAgree": true,
+          "stderr": null,
+          "id": "training-compute-not-stated"
+        }
+      ]
+    },
+    {
+      "suite": "cross-run-record-contract",
+      "dir": "vectors-mcp-record-contract",
+      "verifier": "recordcontract_verify.py",
+      "contract": "check_run_record.py",
+      "corpusDigest": "90ba5e8cc42aca0383fe76608b1648406a5824ed303c178dd40a22f1d8e36f26",
+      "vectors": 15,
+      "answered": 15,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "vectors_report": [
+        {
+          "id": "v14d745599996345e",
+          "answer": {
+            "recheckable": true,
+            "figureMeansWhatItSays": false,
+            "independence": "independent"
+          },
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": true
+          },
+          "stderr": null
+        },
+        {
+          "id": "v1a24e046d96b0499",
+          "answer": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": "undeclared"
+          },
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": true
+          },
+          "stderr": null
+        },
+        {
+          "id": "v2dc4d0dbfd880265",
+          "answer": {
+            "recheckable": false,
+            "figureMeansWhatItSays": true,
+            "independence": "independent"
+          },
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": true
+          },
+          "stderr": null
+        },
+        {
+          "id": "v4ec0532db09c7a54",
+          "answer": {
+            "recheckable": false,
+            "figureMeansWhatItSays": true,
+            "independence": "independent"
+          },
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": true
+          },
+          "stderr": null
+        },
+        {
+          "id": "v50e907fcb9b806f8",
+          "answer": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": "independent"
+          },
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": true
+          },
+          "stderr": null
+        },
+        {
+          "id": "v58de6293c9625b14",
+          "answer": {
+            "recheckable": false,
+            "figureMeansWhatItSays": true,
+            "independence": "independent"
+          },
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": true
+          },
+          "stderr": null
+        },
+        {
+          "id": "v711b6687a6425d47",
+          "answer": {
+            "recheckable": false,
+            "figureMeansWhatItSays": true,
+            "independence": "independent"
+          },
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": true
+          },
+          "stderr": null
+        },
+        {
+          "id": "v714a7eb9aca0469c",
+          "answer": {
+            "recheckable": true,
+            "figureMeansWhatItSays": false,
+            "independence": "independent"
+          },
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": true
+          },
+          "stderr": null
+        },
+        {
+          "id": "v740658c91965f801",
+          "answer": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": "independent"
+          },
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": true
+          },
+          "stderr": null
+        },
+        {
+          "id": "v744318c472f31dab",
+          "answer": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": "independent"
+          },
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": true
+          },
+          "stderr": null
+        },
+        {
+          "id": "v74b9938f39ca94e2",
+          "answer": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": "independent"
+          },
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": true
+          },
+          "stderr": null
+        },
+        {
+          "id": "v8ddcb96b3a0892c3",
+          "answer": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": "self-report"
+          },
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": true
+          },
+          "stderr": null
+        },
+        {
+          "id": "v95396ec402906fb0",
+          "answer": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": "independent"
+          },
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": true
+          },
+          "stderr": null
+        },
+        {
+          "id": "va45cc5fefb1fe725",
+          "answer": {
+            "recheckable": false,
+            "figureMeansWhatItSays": true,
+            "independence": "independent"
+          },
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": true
+          },
+          "stderr": null
+        },
+        {
+          "id": "ve5eb95730b9c0acc",
+          "answer": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": "independent"
+          },
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": {
+            "recheckable": true,
+            "figureMeansWhatItSays": true,
+            "independence": true
+          },
           "stderr": null
         }
       ]
