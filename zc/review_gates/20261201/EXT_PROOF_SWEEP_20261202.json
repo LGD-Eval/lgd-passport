@@ -1,0 +1,107 @@
+{
+  "schema": "ext-proof-sweep/1",
+  "date": "2026-12-02",
+  "source": "opentimestamps-client master examples/",
+  "rows": [
+    {
+      "proof": "bad-stamp.txt.ots",
+      "source_exists": true,
+      "status": "REFUSED",
+      "block": 358391,
+      "failed": [
+        "V7_root_matches_header"
+      ],
+      "root_matches_file": true
+    },
+    {
+      "proof": "bitcoin.pdf.ots",
+      "source_exists": false
+    },
+    {
+      "proof": "different-blockchains.txt.ots",
+      "source_exists": true,
+      "status": "ANCHORED",
+      "block": 455605,
+      "failed": [],
+      "root_matches_file": true
+    },
+    {
+      "proof": "empty.ots",
+      "source_exists": true,
+      "status": "ANCHORED",
+      "block": 129405,
+      "failed": [],
+      "root_matches_file": true
+    },
+    {
+      "proof": "gdp2q25-2nd.pdf.ots",
+      "source_exists": false
+    },
+    {
+      "proof": "hello-world.txt.ots",
+      "source_exists": true,
+      "status": "ANCHORED",
+      "block": 358391,
+      "failed": [],
+      "root_matches_file": true
+    },
+    {
+      "proof": "incomplete.txt.ots",
+      "source_exists": true,
+      "status": "ANCHORED",
+      "block": 428648,
+      "failed": [],
+      "root_matches_file": true
+    },
+    {
+      "proof": "known-and-unknown-notary.txt.ots",
+      "source_exists": true,
+      "status": "ANCHORED",
+      "block": 431564,
+      "failed": [],
+      "root_matches_file": true
+    },
+    {
+      "proof": "merkle1.txt.ots",
+      "source_exists": true,
+      "status": "ANCHORED",
+      "block": 429808,
+      "failed": [],
+      "root_matches_file": true
+    },
+    {
+      "proof": "merkle2.txt.ots",
+      "source_exists": true,
+      "status": "ANCHORED",
+      "block": 429808,
+      "failed": [],
+      "root_matches_file": true
+    },
+    {
+      "proof": "merkle3.txt.ots",
+      "source_exists": true,
+      "status": "ANCHORED",
+      "block": 429808,
+      "failed": [],
+      "root_matches_file": true
+    },
+    {
+      "proof": "two-calendars.txt.ots",
+      "source_exists": true,
+      "status": "ANCHORED",
+      "block": 429172,
+      "failed": [],
+      "root_matches_file": true
+    },
+    {
+      "proof": "unknown-notary.txt.ots",
+      "source_exists": true,
+      "status": "PENDING",
+      "block": null,
+      "failed": [
+        "V3_has_bitcoin_attestation"
+      ],
+      "root_matches_file": true
+    }
+  ]
+}

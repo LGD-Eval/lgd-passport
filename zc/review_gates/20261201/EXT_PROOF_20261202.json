@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "id": "V0_files",
+      "ok": true,
+      "note": "两件都在"
+    },
+    {
+      "id": "V1_proof_parses",
+      "ok": true,
+      "note": "证明可反序列化"
+    },
+    {
+      "id": "V2_root_is_file_digest",
+      "ok": true,
+      "note": "根消息  等于文件 sha256"
+    },
+    {
+      "id": "V3_has_bitcoin_attestation",
+      "ok": true,
+      "note": "比特币证明 1 条"
+    },
+    {
+      "id": "V4_attested_msg_is_root",
+      "ok": true,
+      "note": "被见证消息 32 字节"
+    },
+    {
+      "id": "V5_header_from_explorer",
+      "ok": true,
+      "note": "区块 358391 = 0000000000000000…"
+    },
+    {
+      "id": "V6_header_hash_matches",
+      "ok": true,
+      "note": "头部 dSHA256=0000000000000000…"
+    },
+    {
+      "id": "V7_root_matches_header",
+      "ok": true,
+      "note": "头内 root=8a1b66ecb7cbd07d…"
+    }
+  ],
+  "summary": {
+    "status": "ANCHORED",
+    "bitcoin_block": 358391,
+    "block_hash": "000000000000000003e892881a8cdcdc117c06d444057c98b6f04a9ee75a2319",
+    "file_sha256": "03ba204e50d126e4674c005e04d82e84c21366780af1f43bd54a37816b6ab340",
+    "merkle_root_attested_hex": "007ee445d23ad061af4a36b809501fab1ac4f2d7e7a739817dd0cbb7ec661b8a",
+    "merkle_root_header_le_hex": "007ee445d23ad061af4a36b809501fab1ac4f2d7e7a739817dd0cbb7ec661b8a",
+    "merkle_root_header_display_hex": "8a1b66ecb7cbd07d8139a7e7d7f2c41aab1f5009b8364aaf61d03ad245e47e00",
+    "note": "attested/le 为头内字节序；display 为常见显示序，两者互为字节反转"
+  }
+}

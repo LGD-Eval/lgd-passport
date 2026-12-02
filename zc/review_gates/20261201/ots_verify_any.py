@@ -102,8 +102,10 @@ def verify(file_p, proof_p, network=True, upgrade=True):
         ok = all(r["ok"] for r in res)
         return res, {"status": "ANCHORED" if ok else "REFUSED", "bitcoin_block": height,
                      "block_hash": block_hash, "file_sha256": digest,
-                     "merkle_root_in_proof": msg.hex(),
-                     "merkle_root_in_header": raw[36:68][::-1].hex()}
+                     "merkle_root_attested_hex": msg.hex(),
+                     "merkle_root_header_le_hex": raw[36:68].hex(),
+                     "merkle_root_header_display_hex": raw[36:68][::-1].hex(),
+                     "note": "attested/le 为头内字节序；display 为常见显示序，两者互为字节反转"}
 
 
 def main():
