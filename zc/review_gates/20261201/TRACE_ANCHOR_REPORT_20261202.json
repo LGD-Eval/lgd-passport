@@ -1,0 +1,20 @@
+{
+  "corpusDigest": "bda9952cc553d78d4315e6119e745bb15bb0078fe70c2de29d196679d0582144",
+  "failures": [],
+  "rail": "external",
+  "suite": "trace-registry-anchor/v1",
+  "totals": {
+    "conform": 27,
+    "fail": 0,
+    "suiteRefusals": 0,
+    "vectors": 27
+  },
+  "verifier": {
+    "command": [
+      "python3",
+      "/home/user/Doubao/chats/38455861795205890/traceanchor_verify.py"
+    ],
+    "note": "external verifier: python3 /home/user/Doubao/chats/38455861795205890/traceanchor_verify.py",
+    "vectorsExecuted": 27
+  }
+}
