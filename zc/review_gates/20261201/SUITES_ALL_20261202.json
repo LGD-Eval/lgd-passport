@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 30,
+  "suites_run": 31,
   "totals": {
-    "vectors": 833,
-    "answered": 833,
+    "vectors": 852,
+    "answered": 852,
     "disagreements": 0
   },
   "results": [
@@ -8681,6 +8681,241 @@
           "answered": true,
           "agree": true,
           "reason": "turn-unsigned-by-attesting-key",
+          "reasons": [],
+          "stderr": null
+        }
+      ]
+    },
+    {
+      "suite": "recorded-set-conformance/v1",
+      "dir": "vectors-recorded",
+      "verifier": "recorded_verify.py",
+      "contract": "<setDir> --spec <json> --json; verdict + every code",
+      "corpusDigest": "a2429f0dabb3e25bc019ccf9eb6eb7d98bd01942900ddfa3baafdeb9cd36f681",
+      "vectors": 19,
+      "answered": 19,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "statusCounts": {
+        "PASS": 19,
+        "FAIL": 0
+      },
+      "vectors_report": [
+        {
+          "id": "vffe71a23d73cb508",
+          "verdict": "verified",
+          "codes": [],
+          "answered": true,
+          "agree": true,
+          "reason": "",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "vf2da54b4b4840bb9",
+          "verdict": "verified",
+          "codes": [],
+          "answered": true,
+          "agree": true,
+          "reason": "",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "va39e75242339c787",
+          "verdict": "verified",
+          "codes": [],
+          "answered": true,
+          "agree": true,
+          "reason": "",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "v9dd74945e2f9f24a",
+          "verdict": "verified",
+          "codes": [],
+          "answered": true,
+          "agree": true,
+          "reason": "",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "v62fa5f3c27299bf0",
+          "verdict": "failed",
+          "codes": [
+            "digest-mismatch"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "digest-mismatch",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "vfa8b96c40cf6ca58",
+          "verdict": "failed",
+          "codes": [
+            "file-missing"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "file-missing",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "v96b23d1c449a087f",
+          "verdict": "failed",
+          "codes": [
+            "file-unlisted"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "file-unlisted",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "vea68e9e10d73e270",
+          "verdict": "failed",
+          "codes": [
+            "sums-unpinned"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "sums-unpinned",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "v9439fd4d5f831d98",
+          "verdict": "failed",
+          "codes": [
+            "sums-missing"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "sums-missing",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "vbc9b27e313de84c4",
+          "verdict": "failed",
+          "codes": [
+            "sums-malformed"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "sums-malformed",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "v18bbf6f20f1bc72b",
+          "verdict": "failed",
+          "codes": [
+            "sums-malformed"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "sums-malformed",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "v95a5721ca95ea724",
+          "verdict": "failed",
+          "codes": [
+            "path-unsafe"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "path-unsafe",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "v9587a7ace6988f18",
+          "verdict": "failed",
+          "codes": [
+            "binding-mismatch"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "binding-mismatch",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "vc545828080a9aa95",
+          "verdict": "failed",
+          "codes": [
+            "binding-malformed"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "binding-malformed",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "vcefcbe8172cd6ec4",
+          "verdict": "verified",
+          "codes": [],
+          "answered": true,
+          "agree": true,
+          "reason": "",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "v6469c6e70e0297f1",
+          "verdict": "failed",
+          "codes": [
+            "stated-after-anchor"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "stated-after-anchor",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "vb3081dcb9e3c2a7e",
+          "verdict": "failed",
+          "codes": [
+            "anchor-not-after-seen"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "anchor-not-after-seen",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "vc38bdf501557905b",
+          "verdict": "failed",
+          "codes": [
+            "anchor-mismatch"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "anchor-mismatch",
+          "reasons": [],
+          "stderr": null
+        },
+        {
+          "id": "v71d56db94fd4657c",
+          "verdict": "failed",
+          "codes": [
+            "anchor-mismatch"
+          ],
+          "answered": true,
+          "agree": true,
+          "reason": "anchor-mismatch",
           "reasons": [],
           "stderr": null
         }

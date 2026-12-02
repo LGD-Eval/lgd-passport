@@ -271,6 +271,42 @@ def run_firing(spec, root):
     }
 
 
+def run_recorded(spec, root):
+    """Suites whose subject is a directory and whose pins live in the manifest.
+
+    The pin and the bindings are handed to the verifier in a spec file written from
+    the manifest row; the trust inputs of an anchor are in that file too, not read
+    out of the set under test.
+    """
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    work = tempfile.mkdtemp(prefix="recorded-spec-")
+    rows = []
+    for vec in man["vectors"]:
+        sp = os.path.join(work, vec["id"] + ".json")
+        with open(sp, "w", encoding="utf-8") as f:
+            json.dump({"pin": vec.get("sumsSha256"), "bindings": vec.get("bindings") or []}, f)
+        expected = vec.get("expected") or {}
+        body, code, err = call([spec["verifier"], os.path.join(d, vec["dir"]),
+                                "--spec", sp, "--json"])
+        codes = body.get("reasons") if isinstance(body, dict) else None
+        decision = body.get("decision") if isinstance(body, dict) else None
+        rows.append({"id": vec["id"], "verdict": decision, "codes": codes,
+                     "answered": decision is not None,
+                     "agree": decision == expected.get("verdict") and codes == expected.get("codes"),
+                     "reason": ",".join(codes) if isinstance(codes, list) else None,
+                     "reasons": [], "stderr": err if decision is None else None})
+    return {"suite": man["suite"], "dir": spec["dir"], "verifier": spec["verifier"],
+            "contract": "<setDir> --spec <json> --json; verdict + every code",
+            "corpusDigest": man.get("corpusDigest"), "vectors": len(rows),
+            "answered": sum(1 for r in rows if r["answered"]),
+            "disagreements": sum(1 for r in rows if not r["agree"]),
+            "reasonParityMismatch": 0,
+            "statusCounts": {"PASS": sum(1 for r in rows if r["agree"]),
+                             "FAIL": sum(1 for r in rows if not r["agree"])},
+            "vectors_report": rows}
+
+
 def run_a2a(spec, root):
     """Two rails over the same 57 cards; the signatures-exclusion group is card-only."""
     d = os.path.join(root, spec["dir"])
@@ -434,6 +470,8 @@ SPECS = [
      "runner": "receipt"},
     {"dir": "vectors-self-reported-record", "suite": "self-reported-record-conformance",
      "verifier": "selfrecord_verify.py", "style": "firing", "runner": "firing"},
+    {"dir": "vectors-recorded", "suite": "recorded-set-conformance/v1",
+     "verifier": "recorded_verify.py", "style": "recorded", "runner": "recorded"},
 ]
 
 
@@ -487,8 +525,8 @@ def main():
     root = corpus_root()
     results = []
     for spec in SPECS:
-        fn = {"a2a": run_a2a, "receipt": run_receipt,
-              "firing": run_firing}.get(spec["runner"], run_simple)
+        fn = {"a2a": run_a2a, "receipt": run_receipt, "firing": run_firing,
+              "recorded": run_recorded}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six
