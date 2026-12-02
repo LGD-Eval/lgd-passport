@@ -47,11 +47,11 @@ README = """# 请先读我（给无关系第三方）
 ```
 cd <你解压出来的目录>
 python run_me.py
-python verify_log.py --gen d --run-by "<你的名字或账号>"
+python verify_log.py --dir files --gen d --run-by "<你的名字或账号>"
 ```
 
 第一条会重算日志、证明、前缀根、一致性证明，把结果写进 `result.json`（含你的机器与 Python 版本）。
-第二条再核一遍并打印逐项结果。两条都不联网。
+第二条再核一遍并打印逐项结果。两条都不联网。第二条不加 `--dir files` 也会自动切到 `files/` 并打印一行提示，不会因此判红。
 
 ## 然后填两个文件（六个空 + 六步说明）
 
