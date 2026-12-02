@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 42,
+  "suites_run": 43,
   "totals": {
-    "vectors": 1347,
-    "answered": 1347,
+    "vectors": 1427,
+    "answered": 1427,
     "disagreements": 0
   },
   "results": [
@@ -14449,6 +14449,660 @@
           "answered": true,
           "agree": true,
           "codeAgree": true,
+          "stderr": null
+        }
+      ]
+    },
+    {
+      "suite": "observed-effect-conformance",
+      "dir": "vectors-observed-effect",
+      "profile": "https://probityai.github.io/agent-evidence-vectors/predicate/v1/observed-effect",
+      "verifier": "observed_verify.py",
+      "contract": "verifier <statement> --manifest <MANIFEST> --json",
+      "corpusDigest": "06f0b24339bc33826f2ad88eeaab8f2ed203d79bca429c2a68c6393169fa2b1d",
+      "vectors": 80,
+      "answered": 80,
+      "disagreements": 0,
+      "fieldParity": "177/177",
+      "vectors_report": [
+        {
+          "id": "v1c6fdd82db5229e4",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v162352770f2f6c1c",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "veb623011cbf1b744",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v68921dec001a6df3",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v620e7755ba36aa0a",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v7e4d940d69f97e29",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v1d76b9cd283a415a",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v2ac338b4f730dd1e",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vaaaac1d178f31156",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vcdec1eae37009e6d",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vcd3492b6b01ac2d1",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v52c98ad858f5a5e0",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vabd9aa604a7e379f",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v72fce89d104668b1",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v78a0bd5c8ec00a85",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v198d833e5e421c6b",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v7b035bf7ff5fc755",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "va2be29185b8aa39b",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v9b138b3f67ffb314",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "va7712f602d394556",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v072a5d43bda0f573",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v567b290b71a20bfd",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v6e71bd22b5d75d1c",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "ve43b9ec3533e5ade",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v28e22244b87001ae",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v394126d5a8818106",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vffe1c186018034c1",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v721049b4e1bc6708",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v1393248410a343af",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vd3291ebb0e6cd9ef",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vba26029515229883",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v701feb37d4134d5b",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v34256c23f64d1996",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vfadad657edabdd3a",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v3259056a84220c5e",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v82a3ba29e9f316d2",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v6239dcf033566d17",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v6ce98959d7ea4ae4",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v9f015d3b8d563328",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v1cccb4774a282210",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v5b9ea5001ad5ce1a",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v895c39cafad19175",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vd5e05b0f5d3cde4e",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vaf2adbfde5df9b4c",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v6f954ce325447242",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v615b689288f486a5",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v9393e2a000b4d3bb",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v0a1f02c862db03ac",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v856e6ba1445290e7",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v30bdfdd5ec728258",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v30974c4290f26fa5",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vdb06c5a5e29d4874",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v9242647c5e1a4a00",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v82141caa65ab327e",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vb4b4378d5944b9c7",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vac4a21a6f40f11d6",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v92e57e17fd299f73",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v320444e094a32bed",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v34df849ce2d82067",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vd51ac871a00e7e92",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v43b41ecd91b7d34f",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v46fecb94beb7228f",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "va5fc6e9ad1cdfe9e",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v3513d5ff4fe13690",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v2c0d86ed85140136",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v9e50798ce9232c13",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v90141a91a4a8486a",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v0cff3afffe48e741",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vf95eb18620e0f71e",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vb93cfbfa5c5ee255",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vd9adf23e325d45da",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "va298a5a5e92123a0",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v1f7fea8bbfa38a57",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vc8557daf9b76edc8",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v040bc3906a01fc16",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v6a253129f4e98f05",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v3497fc0f2b555764",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v10a3d08be60ead2b",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 3,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vc7460368853137cd",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v92a64c2222f342eb",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 2,
+          "diffs": [],
           "stderr": null
         }
       ]

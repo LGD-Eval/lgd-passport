@@ -320,6 +320,58 @@ def run_dlist(spec, root):
     }
 
 
+def run_observed(spec, root):
+    """Suites whose member is a DSSE envelope and whose answer is a verdict, the
+    first code, the RECOMPUTED tier and the two readings derived from it."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    readings = ("derivedTier", "effectsIndependentlyObserved", "absenceEstablished")
+    rows, fields, hits = [], 0, 0
+    for vec in man["vectors"]:
+        expected = vec["expected"]
+        body, code, err = call([spec["verifier"], os.path.join(d, vec["file"]),
+                                "--manifest", os.path.join(d, "MANIFEST.json"), "--json"])
+        answer = body if isinstance(body, dict) else {}
+        diffs = []
+        wanted = expected.get("verdict") or [
+            str(r.get("verdict")) for r in vec.get("readings") or []]
+        if answer.get("verdict") not in (wanted if isinstance(wanted, list) else [wanted]):
+            diffs.append("verdict: expected %s, derived %s" % (
+                wanted, answer.get("verdict")))
+        elif expected.get("codes") and answer.get("codes") != expected["codes"]:
+            diffs.append("codes: expected %s, derived %s" % (
+                expected["codes"], answer.get("codes")))
+        elif answer.get("verdict") == "valid":
+            for key in readings:
+                if key in expected and answer.get(key) != expected[key]:
+                    diffs.append("%s: expected %r, derived %r" % (
+                        key, expected[key], answer.get(key)))
+        readings_declared = 3 if answer.get("verdict") == "valid" else 2
+        fields += readings_declared
+        hits += readings_declared - len(diffs)
+        rows.append({
+            "id": vec["id"],
+            "answered": "verdict" in answer,
+            "agree": not diffs,
+            "fieldsAgree": readings_declared - len(diffs),
+            "diffs": diffs,
+            "stderr": err if not answer else None,
+        })
+    return {
+        "suite": man["suite"],
+        "dir": spec["dir"],
+        "profile": man.get("predicateType"),
+        "verifier": spec["verifier"],
+        "contract": spec.get("contract") or "verifier <statement> --manifest <MANIFEST> --json",
+        "corpusDigest": man.get("corpusDigest"),
+        "vectors": len(rows),
+        "answered": sum(1 for r in rows if r["answered"]),
+        "disagreements": sum(1 for r in rows if not r["agree"]),
+        "fieldParity": "%d/%d" % (hits, fields),
+        "vectors_report": rows,
+    }
+
+
 def run_contract(spec, root):
     """Suites whose answer is several fields at once. Every declared field is
     compared; a right headline with a wrong independence is not agreement."""
@@ -862,6 +914,8 @@ SPECS = [
      "verifier": "refund_verify.py", "style": "refund", "runner": "refund"},
     {"dir": "vectors-delegation-lifecycle", "suite": "delegation-lifecycle/v1",
      "verifier": "delegation_verify.py", "style": "dlist", "runner": "dlist"},
+    {"dir": "vectors-observed-effect", "suite": "observed-effect-conformance",
+     "verifier": "observed_verify.py", "style": "observed", "runner": "observed"},
 ]
 
 
@@ -918,7 +972,7 @@ def main():
         fn = {"a2a": run_a2a, "receipt": run_receipt, "firing": run_firing,
               "recorded": run_recorded, "audit": run_audit, "decision": run_decision,
               "contract": run_contract, "binding": run_binding, "restart": run_restart, "containment": run_containment,
-              "refund": run_refund, "dlist": run_dlist}.get(spec["runner"], run_simple)
+              "refund": run_refund, "dlist": run_dlist, "observed": run_observed}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six
