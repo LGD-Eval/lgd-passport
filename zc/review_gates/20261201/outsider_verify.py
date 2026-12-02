@@ -106,6 +106,16 @@ def sha16(path):
 
 
 def verify(dirpath, gen):
+    """对外入口：任何异常都必须变成「判红 + 说明」，不能把崩掉当成通过。"""
+    try:
+        return _verify_inner(dirpath, gen)
+    except Exception as e:  # 输入残缺 / JSON 截断 / 字段缺失
+        return {"ok": False, "checks": [{"check": "输入可解析", "expected": "四个文件都能解析",
+                                        "got": "%s: %s" % (type(e).__name__, str(e)[:80]), "ok": False}],
+                "reason": "unparseable input"}
+
+
+def _verify_inner(dirpath, gen):
     suf = "" if gen == "v1" else gen
     paths = {
         "log": os.path.join(dirpath, NAME_PREFIX + suf + ".jsonl"),
@@ -133,8 +143,15 @@ def verify(dirpath, gen):
 
     chain_bad, rebuild_bad = [], []
     for item in plist:
-        idx, size = item["index"], item["size"]
-        given = [bytes.fromhex(x) if isinstance(x, str) else bytes(x) for x in item["path"]]
+        idx, size = item.get("index"), item.get("size")
+        if not isinstance(idx, int) or not isinstance(size, int) or not isinstance(item.get("path"), list):
+            chain_bad.append(idx)
+            continue
+        try:
+            given = [bytes.fromhex(x) if isinstance(x, str) else bytes(x) for x in item["path"]]
+        except Exception:
+            chain_bad.append(idx)
+            continue
         if size != head["size"] or idx >= len(leaves):
             chain_bad.append(idx)
             continue

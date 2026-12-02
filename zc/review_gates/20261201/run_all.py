@@ -32,6 +32,7 @@ ITEMS_LOCAL = [
     ("outsider_intake_selftest", ["outsider_intake.py", "--selftest"],           "外人收件预检自测 8 例"),
     ("mlog_cross",         ["mlog_cross.py", "--all"],                            "第二实现验四代：根/包含/前缀"),
     ("outsider_verify_selftest", ["outsider_verify.py", "--selftest"],          "外人单文件核验器自测 4 例"),
+    ("fuzz_verify",        ["fuzz_verify.py"],                                  "核验器 200 次随机破坏：判红且不崩")
 ]
 
 NET_ITEM = ("link_recheck", ["link_check.py", "--links", "COMPETITOR_LINKS_20261202.json",
