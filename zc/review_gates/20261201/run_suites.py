@@ -233,6 +233,58 @@ def run_containment(spec, root):
     }
 
 
+def run_refund(spec, root):
+    """Suites whose expected answer is six ordered step verdicts plus run-level checks.
+    Eleven fields per case are compared; a right headline with a wrong downstream
+    step is not agreement."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    steps = ("input_pic", "input_aps", "admission", "signature_trust", "execution",
+             "observed_effect")
+    checks = ("effect_count", "effect_count_per_key", "no_alternate_arguments",
+              "no_orphan_records", "replay_single_effect")
+    rows, fields, hits = [], 0, 0
+    for vec in man["vectors"]:
+        expected = vec["expected"]
+        case_dir = os.path.join(d, vec["path"], "cases", vec["case"])
+        body, code, err = call([spec["verifier"], case_dir, "--json"])
+        answer = body if isinstance(body, dict) else {}
+        got_steps, got_checks = answer.get("steps") or {}, answer.get("run_checks") or {}
+        diffs = []
+        for name in steps:
+            if got_steps.get(name) != expected["steps"][name]:
+                diffs.append("%s: expected %s, derived %s" % (
+                    name, expected["steps"][name], got_steps.get(name)))
+        for name in checks:
+            if got_checks.get(name) != expected["run_checks"][name]:
+                diffs.append("run:%s: expected %s, derived %s" % (
+                    name, expected["run_checks"][name], got_checks.get(name)))
+        fields += len(steps) + len(checks)
+        hits += (len(steps) + len(checks)) - len(diffs)
+        rows.append({
+            "id": vec["id"],
+            "case": vec["case"],
+            "answered": bool(got_steps),
+            "agree": not diffs,
+            "fieldsAgree": (len(steps) + len(checks)) - len(diffs),
+            "diffs": diffs,
+            "stderr": err if not got_steps else None,
+        })
+    return {
+        "suite": man["suite"],
+        "dir": spec["dir"],
+        "profile": man.get("contractId"),
+        "verifier": spec["verifier"],
+        "contract": spec.get("contract") or "verifier <run>/cases/<case> --json",
+        "corpusDigest": man.get("corpusDigest"),
+        "vectors": len(rows),
+        "answered": sum(1 for r in rows if r["answered"]),
+        "disagreements": sum(1 for r in rows if not r["agree"]),
+        "fieldParity": "%d/%d" % (hits, fields),
+        "vectors_report": rows,
+    }
+
+
 def run_contract(spec, root):
     """Suites whose answer is several fields at once. Every declared field is
     compared; a right headline with a wrong independence is not agreement."""
@@ -771,6 +823,8 @@ SPECS = [
      "verifier": "restart_verify.py", "style": "restart", "runner": "restart"},
     {"dir": "vectors-containment-journal", "suite": "containment-journal/v1",
      "verifier": "containment_verify.py", "style": "containment", "runner": "containment"},
+    {"dir": "vectors-refund-connected", "suite": "refund-connected/v1",
+     "verifier": "refund_verify.py", "style": "refund", "runner": "refund"},
 ]
 
 
@@ -826,7 +880,8 @@ def main():
     for spec in SPECS:
         fn = {"a2a": run_a2a, "receipt": run_receipt, "firing": run_firing,
               "recorded": run_recorded, "audit": run_audit, "decision": run_decision,
-              "contract": run_contract, "binding": run_binding, "restart": run_restart, "containment": run_containment}.get(spec["runner"], run_simple)
+              "contract": run_contract, "binding": run_binding, "restart": run_restart, "containment": run_containment,
+              "refund": run_refund}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six

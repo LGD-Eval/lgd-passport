@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 40,
+  "suites_run": 41,
   "totals": {
-    "vectors": 1281,
-    "answered": 1281,
+    "vectors": 1293,
+    "answered": 1293,
     "disagreements": 0
   },
   "results": [
@@ -13827,6 +13827,128 @@
           "answered": true,
           "agree": true,
           "codeAgree": true,
+          "stderr": null
+        }
+      ]
+    },
+    {
+      "suite": "refund-connected/v1",
+      "dir": "vectors-refund-connected",
+      "profile": "https://probityai.github.io/agent-evidence-vectors/contract/refund-connected/v1",
+      "verifier": "refund_verify.py",
+      "contract": "verifier <run>/cases/<case> --json",
+      "corpusDigest": "1588224056bb6f7f5971386164b4a737c422ec6b16bcdea3ca8dc559adb5f9a5",
+      "vectors": 12,
+      "answered": 12,
+      "disagreements": 0,
+      "fieldParity": "132/132",
+      "vectors_report": [
+        {
+          "id": "r1-j01",
+          "case": "j01",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 11,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "r1-n1a-pic-args",
+          "case": "n1a-pic-args",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 11,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "r1-n1b-aps-payload",
+          "case": "n1b-aps-payload",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 11,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "r1-n3-reissue",
+          "case": "n3-reissue",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 11,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "r1-n3b-old-pic",
+          "case": "n3b-old-pic",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 11,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "r1-n4-lost-ack",
+          "case": "n4-lost-ack",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 11,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "r2-j01",
+          "case": "j01",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 11,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "r2-n1a-pic-args",
+          "case": "n1a-pic-args",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 11,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "r2-n1b-aps-payload",
+          "case": "n1b-aps-payload",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 11,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "r2-n3-reissue",
+          "case": "n3-reissue",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 11,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "r2-n3b-old-pic",
+          "case": "n3b-old-pic",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 11,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "r2-n4-lost-ack",
+          "case": "n4-lost-ack",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 11,
+          "diffs": [],
           "stderr": null
         }
       ]
