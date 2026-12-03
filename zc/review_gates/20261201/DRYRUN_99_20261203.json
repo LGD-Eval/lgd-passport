@@ -1,0 +1,20 @@
+{
+ "doc": "DRYRUN_99_20261203",
+ "kit": "outsider99-kit-20261203.zip",
+ "kit_sha256": "96a7743a728a07d05ea0d6c86f239be7e9aae50385120c3fc493f27414f454f8",
+ "kit_bytes": 440851,
+ "run": "2026-12-03, cloud host, fresh extraction to /tmp/k99, no file from the repository working tree used",
+ "checked": {
+  "verifier_files": 93,
+  "all_compile": true,
+  "missing": [],
+  "ocsf-decision/v1": {
+   "cases": 33,
+   "verdict_and_code_match": 33
+  }
+ },
+ "label": "same operator dry run \u2014 kit integrity only",
+ "not_claimed": "this is not an external replication; external_replications remains 0",
+ "why": "a reader who is not us has to be able to open the zip and answer a suite with nothing else from this repository; that the extract runs is the minimum, not the claim",
+ "corpus": "agent-evidence-vectors==0.39.0, corpora/vectors-ocsf-decision"
+}
