@@ -19,9 +19,14 @@
   "responsibility-escalation/v1": "responsibilityescalation_verify.py",
   "htx-cases/v1": "htxcases_verify.py",
   "ave-id-resolution/v1": "aveidres_verify.py",
-  "decision-record/v1": "decisionrecord_verify.py"
+  "decision-record/v1": "decisionrecord_verify.py",
+  "mcp-authz-observation/v1": "mcpaz_verify.py",
+  "web-bot-auth-key-directory-observation/v1": "kdobs_verify.py",
+  "empty-interval-statement/v1": "eis_verify.py",
+  "x402-evidence-join/v1": "x402join_verify.py",
+  "control-decision-conformance": "acsdr_verify.py"
  },
- "covered_cases": 638,
+ "covered_cases": 714,
  "details": [
   {
    "dir": "vectors-acs-decision-record",
