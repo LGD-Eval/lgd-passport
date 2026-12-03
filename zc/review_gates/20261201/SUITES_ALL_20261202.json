@@ -5,13 +5,786 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 54,
+  "suites_run": 55,
   "totals": {
-    "vectors": 2391,
-    "answered": 2391,
+    "vectors": 2467,
+    "answered": 2467,
     "disagreements": 0
   },
   "results": [
+    {
+      "suite": "done-contract/v2",
+      "dir": "vectors-done-contract",
+      "verifier": "donecontract_verify.py",
+      "contract": "verifier <case-directory> -> 0 valid / 1 invalid, {verdict, code?}; the verdict is scored, the code is a reading",
+      "corpusDigest": "d0ada63ea7cccc91033ffe50d3bb49dfd132c239985acace2bd5d22c27e182f8",
+      "vectors": 76,
+      "answered": 76,
+      "disagreements": 0,
+      "reasonParityMismatch": 0,
+      "rows": [
+        {
+          "id": "valid-directory-protected",
+          "kind": "valid",
+          "answered": true,
+          "verdict": "valid",
+          "code": null,
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "valid-file-protected",
+          "kind": "valid",
+          "answered": true,
+          "verdict": "valid",
+          "code": null,
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "valid-no-protected-paths",
+          "kind": "valid",
+          "answered": true,
+          "verdict": "valid",
+          "code": null,
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "valid-two-acceptance-commands",
+          "kind": "valid",
+          "answered": true,
+          "verdict": "valid",
+          "code": null,
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "valid-bound-digests",
+          "kind": "valid",
+          "answered": true,
+          "verdict": "valid",
+          "code": null,
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "valid-adequacy-zero",
+          "kind": "valid",
+          "answered": true,
+          "verdict": "valid",
+          "code": null,
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "schema-unsupported",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_schema_unsupported",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "member-unexpected",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_fields",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "member-missing",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_fields",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "contract-id-empty",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_id",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "task-empty",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_task",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "bound-digest-uppercase",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_digest_malformed",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "protected-digest-short",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_digest_malformed",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "protected-paths-not-a-list",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_protected_paths_type",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "protected-path-dotdot",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_protected_path_not_normalized",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "protected-path-absolute",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_protected_path_not_normalized",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "protected-path-trailing-slash",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_protected_path_not_normalized",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "protected-kind-unknown",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_protected_kind",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "exclude-on-file",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_exclude_invalid",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "valid-exclude-path",
+          "kind": "valid",
+          "answered": true,
+          "verdict": "valid",
+          "code": null,
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "exclude-path-outside-the-entry",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_exclude_invalid",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "exclude-empty-list",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_exclude_invalid",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "exclude-duplicate-name",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_exclude_invalid",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "protected-path-duplicate",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_protected_duplicate",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "acceptance-empty",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_empty",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "acceptance-id-empty",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_id",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "acceptance-argv-empty",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_argv",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "acceptance-argv-not-text",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_argv",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "acceptance-id-duplicate",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_duplicate_id",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "adequacy-killed-exceeds-mutants",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_adequacy_overcount",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "adequacy-negative",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_adequacy_count",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "adequacy-boolean",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_adequacy_count",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "adequacy-member-unexpected",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_adequacy_fields",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "valid-sealed-run",
+          "kind": "valid",
+          "answered": true,
+          "verdict": "valid",
+          "code": null,
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "valid-execution-surface",
+          "kind": "valid",
+          "answered": true,
+          "verdict": "valid",
+          "code": null,
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "valid-probes-and-twin",
+          "kind": "valid",
+          "answered": true,
+          "verdict": "valid",
+          "code": null,
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "valid-measured-adequacy",
+          "kind": "valid",
+          "answered": true,
+          "verdict": "valid",
+          "code": null,
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "valid-file-equivalence",
+          "kind": "valid",
+          "answered": true,
+          "verdict": "valid",
+          "code": null,
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "equivalence-on-a-directory",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_equivalence",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "equivalence-unknown",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_equivalence",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "strength-unknown",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_strength",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "native-loaded-path-absolute",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_native_loaded",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "acceptance-member-unexpected",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_fields",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "acceptance-tier-unknown",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_tier",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "acceptance-probe-unknown",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_probe",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "acceptance-cwd-without-exe",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_seal",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "acceptance-exe-unsorted",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_seal",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "acceptance-cwd-relative",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_seal",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "acceptance-interpreter-without-exe",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_interpreter",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "acceptance-ids-duplicate",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_ids",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "acceptance-run-writes-climb",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_run_writes",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "twin-of-itself",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_twin",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "twin-of-unknown",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_twin",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "twin-of-a-probe",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_acceptance_twin",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "surface-unsorted",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_execution_surface",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "surface-shared-root",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_execution_surface_shared_root",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "surface-aliases-without-surface",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_surface_aliases",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "surface-alias-relative",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_surface_aliases",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "module-under-test-empty",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_module_under_test",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "adequacy-gate-not-boolean",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_adequacy_gates",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "adequacy-classes-do-not-sum",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_adequacy_by_class",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "kill-vector-digest-short",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_digest_malformed",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "record-duplicate-member",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_json_duplicate_key",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "record-not-a-number",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_json_number",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "record-truncated",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "contract_json_invalid",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "statement-type-wrong",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "statement_type_wrong",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "statement-predicate-type-wrong",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "statement_predicate_type_wrong",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "statement-predicate-type-moved",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "statement_predicate_type_wrong",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "statement-two-subjects",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "statement_subject_malformed",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "statement-subject-other-algorithm",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "statement_subject_malformed",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "statement-subject-unbound",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "statement_subject_unbound",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "statement-predicate-differs",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "statement_predicate_differs",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "statement-duplicate-member",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "statement_json_duplicate_key",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "statement-not-a-number",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "statement_json_number",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "statement-truncated",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "statement_json_invalid",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "statement-member-unexpected",
+          "kind": "invalid",
+          "answered": true,
+          "verdict": "invalid",
+          "code": "statement_fields",
+          "agree": true,
+          "findings": [],
+          "stderr": null
+        }
+      ]
+    },
     {
       "suite": "anchored-record-chain/v1",
       "dir": "vectors-anchored-chain",

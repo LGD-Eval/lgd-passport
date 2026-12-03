@@ -1232,7 +1232,37 @@ def run_scitt(spec, root):
 
 
 
+def run_donecontract(spec, root):
+    """Sealed done-contract: one member is a directory of records, and the one
+    question is whether a verifier would seal it. Our reader answers valid or
+    invalid with the first rule the record breaks; the verdict is compared, the
+    code is kept as a reading and not scored."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows = []
+    for vec in man["vectors"]:
+        body, code, err = call([spec["verifier"], os.path.join(d, vec["path"])])
+        got = body if isinstance(body, dict) else {}
+        want = vec["expected"]["contract"]["verdict"]
+        agree = got.get("verdict") == want
+        rows.append({"id": vec["id"], "kind": vec.get("kind"),
+                     "answered": got.get("verdict") in ("valid", "invalid"),
+                     "verdict": got.get("verdict"), "code": got.get("code"),
+                     "agree": agree,
+                     "findings": [] if agree else ["verdict %r want %r" % (
+                         got.get("verdict"), want)],
+                     "stderr": err if not got else None})
+    return {"suite": man["suite"], "dir": spec["dir"], "verifier": spec["verifier"],
+            "contract": spec.get("contract"), "corpusDigest": man.get("corpusDigest"),
+            "vectors": len(rows), "answered": sum(1 for r in rows if r["answered"]),
+            "disagreements": sum(1 for r in rows if not r["agree"]),
+            "reasonParityMismatch": 0, "rows": rows}
+
+
 SPECS = [
+    {"dir": "vectors-done-contract", "suite": "done-contract/v2",
+     "verifier": "donecontract_verify.py", "style": "dir", "runner": "donecontract",
+     "contract": "verifier <case-directory> -> 0 valid / 1 invalid, {verdict, code?}; the verdict is scored, the code is a reading"},
     {"dir": "vectors-anchored-chain", "suite": "anchored-record-chain/v1",
      "verifier": "anchoredchain_verify.py", "style": "file", "entry": "case.json",
      "runner": "simple"},
@@ -1440,7 +1470,7 @@ def main():
               "recorded": run_recorded, "audit": run_audit, "decision": run_decision,
               "contract": run_contract, "binding": run_binding, "restart": run_restart, "containment": run_containment,
               "refund": run_refund, "dlist": run_dlist, "observed": run_observed, "w3c": run_w3c, "aigen": run_aigen, "anchors": run_anchors, "ietf": run_ietf, "mrp": run_mrp, "aci": run_aci, "admission": run_admission, "aee": run_aee,
-              "aia": run_aia, "a2a": run_a2a, "scitt": run_scitt}.get(spec["runner"], run_simple)
+              "aia": run_aia, "a2a": run_a2a, "scitt": run_scitt, "donecontract": run_donecontract}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six
