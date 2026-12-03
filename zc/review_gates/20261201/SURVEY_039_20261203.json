@@ -5,33 +5,15 @@
  "new_suites": 37,
  "new_cases": 1298,
  "covered": {
-  "dns-aid-rrset/v1": [
-   "dnsaid_rrset_verify.py",
-   11,
-   11
-  ],
-  "rsa-digestinfo/v1": [
-   "rsa_digestinfo_verify.py",
-   8,
-   8
-  ],
-  "agent-principal-binding/v1": [
-   "principalbinding_verify.py",
-   18,
-   18
-  ],
-  "status-receipt-binding/v1": [
-   "statusreceipt_verify.py",
-   24,
-   24
-  ],
-  "print-witness/v1": [
-   "printwitness_verify.py",
-   12,
-   12
-  ]
+  "dns-aid-rrset/v1": "dnsaid_rrset_verify.py",
+  "rsa-digestinfo/v1": "rsa_digestinfo_verify.py",
+  "agent-principal-binding/v1": "principalbinding_verify.py",
+  "status-receipt-binding/v1": "statusreceipt_verify.py",
+  "print-witness/v1": "printwitness_verify.py",
+  "delegation-chain/v1": "delegationchain_verify.py",
+  "key-revocation-list/v1": "keyrevocation_verify.py"
  },
- "covered_cases": 73,
+ "covered_cases": 106,
  "details": [
   {
    "dir": "vectors-acs-decision-record",
