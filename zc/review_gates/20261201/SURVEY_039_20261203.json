@@ -16,9 +16,11 @@
   "capability-requirement/v1": "capabilityrequirement_verify.py",
   "catalog-trust-manifest/v1": "catalogtrust_verify.py",
   "lifecycle-binding/v1": "lifecyclebinding_verify.py",
-  "responsibility-escalation/v1": "responsibilityescalation_verify.py"
+  "responsibility-escalation/v1": "responsibilityescalation_verify.py",
+  "htx-cases/v1": "htxcases_verify.py",
+  "ave-id-resolution/v1": "aveidres_verify.py"
  },
- "covered_cases": 451,
+ "covered_cases": 476,
  "details": [
   {
    "dir": "vectors-acs-decision-record",
