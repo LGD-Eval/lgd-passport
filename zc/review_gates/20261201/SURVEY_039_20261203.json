@@ -14,9 +14,10 @@
   "key-revocation-list/v1": "keyrevocation_verify.py",
   "revocation-list/v1": "revocationlist_verify.py",
   "capability-requirement/v1": "capabilityrequirement_verify.py",
-  "catalog-trust-manifest/v1": "catalogtrust_verify.py"
+  "catalog-trust-manifest/v1": "catalogtrust_verify.py",
+  "lifecycle-binding/v1": "lifecyclebinding_verify.py"
  },
- "covered_cases": 400,
+ "covered_cases": 442,
  "details": [
   {
    "dir": "vectors-acs-decision-record",
