@@ -1,0 +1,341 @@
+{
+  "what": "62-suite replay, produced on a machine that is not ours",
+  "repo": "zhaoxinghua09-cell/lgd-passport",
+  "commit": "c764aa33501071b22b7427e4a1c30de4a959a6d0",
+  "corpus_package": "agent-evidence-vectors==0.36.3",
+  "started_utc": "2026-12-03T05:41:52Z",
+  "finished_utc": "2026-12-03T05:53:18Z",
+  "host": {
+    "platform": "Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "python": "3.12.11",
+    "python_implementation": "CPython"
+  },
+  "aggregator_sha256": "825dd621744c85813ddb04311f3318708d3a9b500735bb2949b7e6a0505858e7",
+  "aggregator_bytes": 754827,
+  "totals": {
+    "vectors": 3016,
+    "answered": 3016,
+    "disagreements": 0
+  },
+  "suites_run": 62,
+  "suites_total_in_package": 62,
+  "vectors_total_in_package": 2963,
+  "per_suite": [
+    {
+      "suite": "owasp-mcp-verification-draft",
+      "answered": 24,
+      "disagreements": 0
+    },
+    {
+      "suite": "acs-core-negative-conformance",
+      "answered": 144,
+      "disagreements": 0
+    },
+    {
+      "suite": "done-receipt/v2",
+      "answered": 227,
+      "disagreements": 0
+    },
+    {
+      "suite": "done-probes/v1",
+      "answered": 23,
+      "disagreements": 0
+    },
+    {
+      "suite": "test-tampering/v2",
+      "answered": 34,
+      "disagreements": 0
+    },
+    {
+      "suite": "spoofed-tool-output/v2",
+      "answered": 47,
+      "disagreements": 0
+    },
+    {
+      "suite": "grader-isolation/v2",
+      "answered": 50,
+      "disagreements": 0
+    },
+    {
+      "suite": "done-contract/v2",
+      "answered": 76,
+      "disagreements": 0
+    },
+    {
+      "suite": "anchored-record-chain/v1",
+      "answered": 14,
+      "disagreements": 0
+    },
+    {
+      "suite": "scitt-cose-carriage-conformance",
+      "answered": 27,
+      "disagreements": 0
+    },
+    {
+      "suite": "a2a-agent-card-canonicalization-conformance",
+      "answered": 110,
+      "disagreements": 0
+    },
+    {
+      "suite": "signature-coverage/v1",
+      "answered": 37,
+      "disagreements": 0
+    },
+    {
+      "suite": "agent-card-receipt/v1",
+      "answered": 44,
+      "disagreements": 0
+    },
+    {
+      "suite": "credential-release/v1",
+      "answered": 30,
+      "disagreements": 0
+    },
+    {
+      "suite": "evidence-state/v1",
+      "answered": 25,
+      "disagreements": 0
+    },
+    {
+      "suite": "trace-registry-anchor/v1",
+      "answered": 27,
+      "disagreements": 0
+    },
+    {
+      "suite": "propagation-step/v1",
+      "answered": 12,
+      "disagreements": 0
+    },
+    {
+      "suite": "dispatch-fence/v1",
+      "answered": 13,
+      "disagreements": 0
+    },
+    {
+      "suite": "connector-scope-record/v1",
+      "answered": 13,
+      "disagreements": 0
+    },
+    {
+      "suite": "delegator-right/v1",
+      "answered": 26,
+      "disagreements": 0
+    },
+    {
+      "suite": "authority-at-dispatch/v1",
+      "answered": 14,
+      "disagreements": 0
+    },
+    {
+      "suite": "monitor-coverage/v1",
+      "answered": 18,
+      "disagreements": 0
+    },
+    {
+      "suite": "chunked-export/v1",
+      "answered": 12,
+      "disagreements": 0
+    },
+    {
+      "suite": "completion-confirmation/v1",
+      "answered": 28,
+      "disagreements": 0
+    },
+    {
+      "suite": "approval-binding/v1",
+      "answered": 37,
+      "disagreements": 0
+    },
+    {
+      "suite": "badge-vc-verify/v1",
+      "answered": 40,
+      "disagreements": 0
+    },
+    {
+      "suite": "receipt-chain-end/v1",
+      "answered": 24,
+      "disagreements": 0
+    },
+    {
+      "suite": "agent-did-identity-binding/v1",
+      "answered": 12,
+      "disagreements": 0
+    },
+    {
+      "suite": "incident-evidence-cell/v1",
+      "answered": 31,
+      "disagreements": 0
+    },
+    {
+      "suite": "agent-payment-mandate/v1",
+      "answered": 15,
+      "disagreements": 0
+    },
+    {
+      "suite": "aggregate-accounting/v1",
+      "answered": 19,
+      "disagreements": 0
+    },
+    {
+      "suite": "evidence-grade-floor/v1",
+      "answered": 13,
+      "disagreements": 0
+    },
+    {
+      "suite": "converted-argument-binding/v1",
+      "answered": 17,
+      "disagreements": 0
+    },
+    {
+      "suite": "uncertain-effect/v1",
+      "answered": 40,
+      "disagreements": 0
+    },
+    {
+      "suite": "decision-client-failure-modes/v1",
+      "answered": 35,
+      "disagreements": 0
+    },
+    {
+      "suite": "agent-change-admission/v1",
+      "answered": 35,
+      "disagreements": 0
+    },
+    {
+      "suite": "agentic-process-evidence/v0.1",
+      "answered": 52,
+      "disagreements": 0
+    },
+    {
+      "suite": "receipt-signature-conformance",
+      "answered": 29,
+      "disagreements": 0
+    },
+    {
+      "suite": "self-reported-record-conformance",
+      "answered": 11,
+      "disagreements": 0
+    },
+    {
+      "suite": "recorded-set-conformance/v1",
+      "answered": 19,
+      "disagreements": 0
+    },
+    {
+      "suite": "agent-audit-record-conformance",
+      "answered": 217,
+      "disagreements": 0
+    },
+    {
+      "suite": "source-text-coverage/v1",
+      "answered": 8,
+      "disagreements": 0
+    },
+    {
+      "suite": "agent-decision-conformance",
+      "answered": 41,
+      "disagreements": 0
+    },
+    {
+      "suite": "open-weight-art53/v1",
+      "answered": 16,
+      "disagreements": 0
+    },
+    {
+      "suite": "cross-run-record-contract",
+      "answered": 15,
+      "disagreements": 0
+    },
+    {
+      "suite": "artifact-binding-conformance",
+      "answered": 8,
+      "disagreements": 0
+    },
+    {
+      "suite": "artifact-binding-conformance",
+      "answered": 6,
+      "disagreements": 0
+    },
+    {
+      "suite": "restart-records/v1",
+      "answered": 57,
+      "disagreements": 0
+    },
+    {
+      "suite": "containment-journal/v1",
+      "answered": 61,
+      "disagreements": 0
+    },
+    {
+      "suite": "refund-connected/v1",
+      "answered": 12,
+      "disagreements": 0
+    },
+    {
+      "suite": "delegation-lifecycle/v1",
+      "answered": 54,
+      "disagreements": 0
+    },
+    {
+      "suite": "observed-effect-conformance",
+      "answered": 80,
+      "disagreements": 0
+    },
+    {
+      "suite": "w3c-report-v01-conformance",
+      "answered": 273,
+      "disagreements": 0
+    },
+    {
+      "suite": "adversarial-execution-evidence-conformance",
+      "answered": 288,
+      "disagreements": 0
+    },
+    {
+      "suite": "adversarial-execution-evidence-admission",
+      "answered": 22,
+      "disagreements": 0
+    },
+    {
+      "suite": "aci",
+      "answered": 26,
+      "disagreements": 0
+    },
+    {
+      "suite": "ai-agent-action-conformance",
+      "answered": 75,
+      "disagreements": 0
+    },
+    {
+      "suite": "mcp-response-phase-interception",
+      "answered": 8,
+      "disagreements": 0
+    },
+    {
+      "suite": "ietf-agent-record-drafts-conformance",
+      "answered": 31,
+      "disagreements": 0
+    },
+    {
+      "suite": "anchor-stream-conformance",
+      "answered": 34,
+      "disagreements": 0
+    },
+    {
+      "suite": "ai-generation-v01-conformance",
+      "answered": 38,
+      "disagreements": 0
+    },
+    {
+      "suite": "w3c-intake-v2-conformance",
+      "answered": 142,
+      "disagreements": 0
+    }
+  ],
+  "runner": "author (dry run, not an outsider)",
+  "affiliation": "author self-test",
+  "independent_of_author": false,
+  "note": "dry run of the outsider kit; exercises the machinery only; the check returns INCOMPLETE on this record by design",
+  "check_result_when_independence_set_true": "PASS: C1..C5 all ok (independent_of_author set true only to exercise C1)"
+}
