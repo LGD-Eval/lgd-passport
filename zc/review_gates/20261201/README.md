@@ -155,7 +155,7 @@ Boundaries, stated in the same breath: **I ran these.** A self-run is recorded a
 
 On 2026-12-03 the upstream corpus `agent-evidence-vectors` moved from the `0.36.3` this page is pinned to, to `0.39.0`: **99 suites**, of which the 62 above are the old ones, with **37 new suites / 1,298 cases**. Not one `corpusDigest` of the 62 changed.
 
-So `62 of 62` is 62 of a set that is now 99. It stays true of `0.36.3` and says nothing about what `pip install agent-evidence-vectors` gives you today. We have answered **37 of the 37** new suites, **1,298 cases**, each at exact parity with the corpus' own `expected` — verdict, code and every reported dimension, member by member. The per-suite case counts and digests are listed in [`SURVEY_039_20261203.md`](SURVEY_039_20261203.md); no suite is left unanswered. External replications are still **0**: every one of those answers is ours.
+So `62 of 62` is 62 of a set that is now 99. It stays true of `0.36.3` and says nothing about what `pip install agent-evidence-vectors` gives you today. We have answered **37 of the 37** new suites, **1,298 cases**, each at exact parity with the corpus' own `expected` — verdict, code and every reported dimension, member by member. The per-suite case counts and digests are listed in [`SURVEY_039_20261203.md`](SURVEY_039_20261203.md); no suite is left unanswered. Together with the 62 carried over, that is **99 of 99 suites and 4,261 cases** in one table — [`SUITES_99_20261203.md`](SUITES_99_20261203.md), 4,314 members answered, 0 disagreements. External replications are still **0**: every one of those answers is ours, and the offline kit for the full corpus is attached to release `v2026.12.03-outsider99`.
 
 
 ## Tone discipline
