@@ -1,9 +1,38 @@
 {
- "doc": "survey of agent-evidence-vectors 0.39.0 at 2026-12-03",
  "package": "agent-evidence-vectors==0.39.0",
+ "surveyed": "2026-12-03",
  "suites_in_package": 99,
- "suites_covered_0363": 61,
- "new_suites": [
+ "new_suites": 37,
+ "new_cases": 1298,
+ "covered": {
+  "dns-aid-rrset/v1": [
+   "dnsaid_rrset_verify.py",
+   11,
+   11
+  ],
+  "rsa-digestinfo/v1": [
+   "rsa_digestinfo_verify.py",
+   8,
+   8
+  ],
+  "agent-principal-binding/v1": [
+   "principalbinding_verify.py",
+   18,
+   18
+  ],
+  "status-receipt-binding/v1": [
+   "statusreceipt_verify.py",
+   24,
+   24
+  ],
+  "print-witness/v1": [
+   "printwitness_verify.py",
+   12,
+   12
+  ]
+ },
+ "covered_cases": 73,
+ "details": [
   {
    "dir": "vectors-acs-decision-record",
    "suite": "control-decision-conformance",
@@ -226,10 +255,5 @@
    "digest": "787d9edabc2f19a78a53fb7ca7368df78a8494524c1ae6462611309768c83de8",
    "cases": 21
   }
- ],
- "new_cases": 1298,
- "covered_of_new": [
-  "dns-aid-rrset/v1",
-  "rsa-digestinfo/v1"
  ]
 }
