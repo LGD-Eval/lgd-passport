@@ -13,9 +13,10 @@
   "delegation-chain/v1": "delegationchain_verify.py",
   "key-revocation-list/v1": "keyrevocation_verify.py",
   "revocation-list/v1": "revocationlist_verify.py",
-  "capability-requirement/v1": "capabilityrequirement_verify.py"
+  "capability-requirement/v1": "capabilityrequirement_verify.py",
+  "catalog-trust-manifest/v1": "catalogtrust_verify.py"
  },
- "covered_cases": 285,
+ "covered_cases": 400,
  "details": [
   {
    "dir": "vectors-acs-decision-record",
