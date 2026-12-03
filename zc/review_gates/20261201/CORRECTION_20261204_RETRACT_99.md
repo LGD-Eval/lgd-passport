@@ -107,3 +107,23 @@ Explicitly not counted: `agent-identity-statement` (46, suite-level contract), `
 复现：`v2026.12.04-outsider94`，`outsider94-kit-20261204.zip`，sha256 `b3eefb7226e085abc62e0250cbd3b7b6c7c05fec3b42a46231df49b965866c11`；在作者目录之外解包后运行 `run_suites_all4.py`。同一份字节在该目录重跑，回执逐字节一致。
 
 明确不计：`agent-identity-statement`（46，套件级契约）、`catalog-trust-manifest`（115，无读法）、`revocation-list`（87，无读法）、`dns-aid-sig`（33，读法不对）、`ave-id-resolution`（13，验器无输出，记为未答）。唯一分歧仍是 CS54/CS55。外部复现仍为 **0**。
+---
+
+## Coverage update 3 — 97 suites (2026-12-04, later)
+
+97 suites / 4,501 cases, 96 fully clean, 1 corpus contradiction (CS54/55), 13 cases in
+`ave-id-resolution` unanswered and excluded from the headline. Release
+`v2026.12.04-outsider97`, asset sha256 `9aac64a14a220db242e27023f8481103f280a9812d0fbaa52eb196c1dde61cd7`.
+Re-run outside the author directory produced a byte-identical receipt.
+
+Newly read this round, all clean: `agent-identity-statement` 46/46 (suite-level contract),
+`catalog-trust-manifest` 115/115, `revocation-list` 87/87. The earlier "no reader exists"
+note applied to our driver, not to the suites: the readers were in the kit all along, we had
+dropped them from the mapping.
+
+`dns-aid-sig` remains deliberately unscored: the RRset reader is the wrong tool for a
+signature suite.
+
+覆盖更新 3：97 套 / 4,501 例，96 套零分歧，1 例语料互斥，`ave-id-resolution` 13 例验器
+静默不计入。新增读通三套（身份声明 46、目录信任清单 115、吊销列表 87）全部零分歧；
+此前"没有读器"是我方驱动漏映射，读器一直在包里。`dns-aid-sig` 仍明确不计分。
