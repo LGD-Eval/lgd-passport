@@ -1,0 +1,67 @@
+# Correction: the "99 suites / 4,261 vectors / 0 disagreements" headline is withdrawn
+
+Date: 2026-12-04 · Scope: every file and release asset that cites 99 suites / 4,261 vectors
+
+## What was wrong
+
+The headline came from a snapshot taken in a different environment (`SUITES_ALL_20261202.json`, corpus digest prefix `825dd621744c8581`). It was never reproduced here, and this round establishes why it cannot be reproduced as stated:
+
+1. The installed package (`agent-evidence-vectors 0.39.0`) ships **98** `corpora/vectors-*` suite directories — not 99.
+2. The published runner `run_suites.py` carries a **hand-written `SPECS` list of 62** entries, one of which points at a directory that does not exist. So 37 shipped suites were never covered by that runner.
+3. There is **no generic way to run the corpus**: each suite's verifier contract is authored per suite (entry file `case.json` vs `record.json`, whole-directory cases, `--policy` arguments, suite-level invocation). A mechanically derived driver over all 99 specs produced **36 hard errors**, and the 37 newly covered suites gave 1,243 vectors, 1,187 answered, **640 disagreements** (16 suites wrong on every case). That is a contract-mapping failure, not a corpus of impossibly hard suites.
+
+## What replaces it
+
+- **62 suites / 3,249 vectors / all answered / 1 disagreement**, 61 suites clean.
+- The single disagreement is a corpus contradiction: vectors **CS54** and **CS55** present identical judged facts (same `reportedAt` pair, same `stateRevision` 42/43, same held key with deadline `11:34:02`) and demand opposite set verdicts ("valid" vs "malformed `consumption-set-release-unshown`"). The vendor's own reference reader `agent_evidence_vectors.auditrecord.verify_set` returns `valid` for both, so CS55 cannot be satisfied without breaking CS54.
+- Receipt: `RUN_62SPECS_20261204_v7.json`. Contradiction proof: `prove_cs54_cs55_contradiction.py`.
+- Reproduction kit: `outsider62-kit-20261204.zip`, sha256 `58affd70c00e806eb6fe2865ae302244a8899837a82dec3bc07e5cd27dc5ef5f`. It was unpacked outside the authoring directory and re-run to the same reading (3,249 answered / 1 disagreement).
+
+## How to reproduce
+
+```
+pip install "agent-evidence-vectors==0.39.0" cryptography pycryptodome
+python run_suites.py --json-out my_receipt.json --quiet
+python prove_cs54_cs55_contradiction.py
+```
+
+`pycryptodome` is mandatory: without it the six x402 vectors are all judged `agent_proof_invalid`. The kit must be taken whole — five suites' verifiers import vendored modules (`cbor.py`, `jcs_strict.py`) that are not in the pip package.
+
+## What has NOT changed
+
+External reproduction is still **0**. This is a same-operator self-run; S9/G5 require an unrelated third party. The handoff stays `PAUSED` until someone outside runs the kit and files a receipt.
+
+---
+
+# 更正：撤回「99 套 / 4,261 例 / 0 分歧」头条
+
+日期：2026-12-04 · 范围：所有引用「99 套 / 4,261 例」的文件与发布资产
+
+## 错在哪
+
+这个数来自另一个环境的快照（`SUITES_ALL_20261202.json`，语料摘要前缀 `825dd621744c8581`），在本机从未复现。本轮把原因查清了：
+
+1. 安装的 `agent-evidence-vectors 0.39.0` 里只有 **98** 个 `corpora/vectors-*` 套件目录，不是 99 个。
+2. 公开的 `run_suites.py` 里 `SPECS` 是**手写的 62 条**，其中还有一条指向不存在的目录。也就是说有 37 个随包发布的套件从未被那份跑法覆盖。
+3. 这套语料**没有通用跑法**：每套的验器契约都是逐套手写的（入口是 `case.json` 还是 `record.json`、要整目录、要 `--policy`、套件级调用各不相同）。按目录名机械派生 99 条 spec 实跑，**36 个直接报错**；新覆盖的 37 个套件得到 1,243 例 / 1,187 例有回答 / **640 例分歧**，其中 16 套每例都分歧——这是契约错配，不是「这套语料难到读不出来」。
+
+## 用什么替代
+
+- **62 套 / 3,249 例 / 全部有回答 / 1 例分歧**，61 套零分歧。
+- 那 1 例是语料自相矛盾：向量 **CS54** 与 **CS55** 的判定事实完全相同（同一对 `reportedAt`、同一 `stateRevision` 42/43、同一 held 键且到期时刻 `11:34:02`），却分别要求集合「valid」与「malformed `consumption-set-release-unshown`」。厂商自己的参考读法 `agent_evidence_vectors.auditrecord.verify_set` 对两条都返回 `valid`，所以不打破 CS54 就满足不了 CS55。
+- 回执：`RUN_62SPECS_20261204_v7.json`；互斥取证：`prove_cs54_cs55_contradiction.py`。
+- 交接包：`outsider62-kit-20261204.zip`，sha256 `58affd70c00e806eb6fe2865ae302244a8899837a82dec3bc07e5cd27dc5ef5f`；已解到作者目录之外复跑，读数与原地一致。
+
+## 怎么复现
+
+```
+pip install "agent-evidence-vectors==0.39.0" cryptography pycryptodome
+python run_suites.py --json-out my_receipt.json --quiet
+python prove_cs54_cs55_contradiction.py
+```
+
+`pycryptodome` 是硬依赖：缺它，六个 x402 用例会全判 `agent_proof_invalid`。包必须整体拿走——有五个套件的验器 import 了 pip 包里没有的本地模块（`cbor.py`、`jcs_strict.py`）。
+
+## 没变的部分
+
+外部复现仍然是 **0**。这是同操作者自跑，S9/G5 必须由无关系第三方出具。在有人拿这个包在外跑出回执之前，交接包保持 `PAUSED`。
