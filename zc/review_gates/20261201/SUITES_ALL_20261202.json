@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 53,
+  "suites_run": 54,
   "totals": {
-    "vectors": 2364,
-    "answered": 2364,
+    "vectors": 2391,
+    "answered": 2391,
     "disagreements": 0
   },
   "results": [
@@ -162,6 +162,325 @@
           "reasonAgree": true,
           "stderr": null,
           "id": "tail-removal-reanchored"
+        }
+      ]
+    },
+    {
+      "suite": "scitt-cose-carriage-conformance",
+      "dir": "vectors-scitt-cose",
+      "profile": "aee-scitt-cose/v0.1",
+      "verifier": "scitt_verify.py",
+      "contract": "verifier <vector.json> -> 0 valid / 1 invalid, {verdict, observerPosition?, codes}; codes compared as a set, indeterminate members scored against their declared readings",
+      "corpusDigest": "79d651d3e127ce9bb68d4bf782f86b4e79391962ddda37f131fba641ca0c20da",
+      "vectors": 27,
+      "answered": 27,
+      "disagreements": 0,
+      "reasonParity": 17,
+      "reasonParityDenominator": 17,
+      "rows": [
+        {
+          "id": "v0636cd5206c6a98c",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "inclusion-proof-absent"
+          ],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "v0fa72e24c8012749",
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "verdict": "valid",
+          "codes": [],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "v11816a7dc863a687",
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "verdict": "valid",
+          "codes": [],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "v13df07bd26f63dae",
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "verdict": "valid",
+          "codes": [],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "v1c44afeeeec6013c",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "algorithm-deprecated"
+          ],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "v2c7975eac1701b6c",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "inclusion-proof-unapplicable"
+          ],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "v2cade3228c1da11a",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "cwt-claims-absent"
+          ],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "v3283077e1d1b5d8c",
+          "kind": "indeterminate",
+          "answered": true,
+          "agree": true,
+          "verdict": "valid",
+          "codes": [],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "v38bad1bbcbdbdf3d",
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "verdict": "valid",
+          "codes": [],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "v41d9bfda6adac0af",
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "verdict": "valid",
+          "codes": [],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "v4b65541710f581c3",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "receipt-vds-absent"
+          ],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "v5d470e62bc419824",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "observer-position-not-critical"
+          ],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "v71d601cc7c6464a1",
+          "kind": "indeterminate",
+          "answered": true,
+          "agree": true,
+          "verdict": "valid",
+          "codes": [],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "v7ee2786688bfdb79",
+          "kind": "indeterminate",
+          "answered": true,
+          "agree": true,
+          "verdict": "valid",
+          "codes": [],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "v8819ae608ecb37ff",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "receipt-algorithm-mismatch"
+          ],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "v8de7afebda214319",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "cwt-claims-duplicated"
+          ],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "va145ee9bd51df5f8",
+          "kind": "indeterminate",
+          "answered": true,
+          "agree": true,
+          "verdict": "valid",
+          "codes": [],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "va6a19109d269c858",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "receipt-subject-mismatch"
+          ],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "vacced92411f5ac61",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "algorithm-mismatch"
+          ],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "vad7cde281e84a54b",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "subject-digest-mismatch"
+          ],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "vb93d431e43fe61e2",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "issuer-identity-mismatch"
+          ],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "vc1d2e16ca13eaeb3",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "statement-expired"
+          ],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "vc73a5ea351b6a6af",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "receipt-vds-unregistered"
+          ],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "vc8520277aa73cf0a",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "statement-not-yet-valid"
+          ],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "vecb11244fd522443",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "critical-parameter-unprotected"
+          ],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "vf9463fb9663b49d5",
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "verdict": "valid",
+          "codes": [],
+          "findings": [],
+          "stderr": null
+        },
+        {
+          "id": "vfd2e3344cb6eefa6",
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "verdict": "invalid",
+          "codes": [
+            "critical-parameter-unprocessable"
+          ],
+          "findings": [],
+          "stderr": null
         }
       ]
     },

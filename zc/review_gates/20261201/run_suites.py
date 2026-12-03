@@ -1185,10 +1185,61 @@ def run_audit(spec, root):
             "vectors_report": rows}
 
 
+def run_scitt(spec, root):
+    """SCITT/COSE carriage: a verdict and, where one holds, the observer
+    position. Reject members name their fault, so codes are compared as a set;
+    an indeterminate member declares the readings a conforming verifier may
+    take, and either a valid answer or one of the declared readings is an
+    answer."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows, parity, parity_n = [], 0, 0
+    for vec in man["vectors"]:
+        body, code, err = call([spec["verifier"], os.path.join(d, vec["file"])])
+        got = body if isinstance(body, dict) else {}
+        exp = vec["expected"]
+        kind = vec.get("kind")
+        if kind == "indeterminate":
+            allowed = {str(r) for r in (exp.get("readings") or {}).values()}
+            agree = (got.get("verdict") == "valid" and "valid" in allowed) or (
+                got.get("verdict") == "invalid" and bool(set(got.get("codes") or []) & allowed))
+            findings = [] if agree else ["reading %r outside %s" % (got, sorted(allowed))]
+        else:
+            agree = got.get("verdict") == exp.get("verdict")
+            findings = [] if agree else ["verdict %r want %r" % (got.get("verdict"), exp.get("verdict"))]
+            if agree and exp.get("codes"):
+                parity_n += 1
+                parity += set(got.get("codes") or []) == set(exp["codes"])
+                if set(got.get("codes") or []) != set(exp["codes"]):
+                    agree = False
+                    findings.append("codes %s want %s" % (got.get("codes"), exp["codes"]))
+            if agree and exp.get("observerPosition") is not None:
+                agree = got.get("observerPosition") == exp["observerPosition"]
+                if not agree:
+                    findings.append("observerPosition %r want %r" % (
+                        got.get("observerPosition"), exp["observerPosition"]))
+        rows.append({"id": vec["id"], "kind": kind, "answered": bool(got),
+                     "agree": agree, "verdict": got.get("verdict"),
+                     "codes": got.get("codes") or [], "findings": findings,
+                     "stderr": err if not got else None})
+    return {"suite": man["suite"], "dir": spec["dir"], "profile": man.get("profile"),
+            "verifier": spec["verifier"], "contract": spec.get("contract"),
+            "corpusDigest": man.get("corpusDigest"),
+            "vectors": len(rows), "answered": sum(1 for r in rows if r["answered"]),
+            "disagreements": sum(1 for r in rows if not r["agree"]),
+            "reasonParity": parity, "reasonParityDenominator": parity_n,
+            "rows": rows}
+
+
+
 SPECS = [
     {"dir": "vectors-anchored-chain", "suite": "anchored-record-chain/v1",
      "verifier": "anchoredchain_verify.py", "style": "file", "entry": "case.json",
      "runner": "simple"},
+    {"dir": "vectors-scitt-cose", "suite": "scitt-cose-carriage-conformance",
+     "verifier": "scitt_verify.py", "style": "file", "entry": "statement.json",
+     "runner": "scitt",
+     "contract": "verifier <vector.json> -> 0 valid / 1 invalid, {verdict, observerPosition?, codes}; codes compared as a set, indeterminate members scored against their declared readings"},
     {"dir": "vectors-a2a-jcs-v01", "suite": "a2a-agent-card-canonicalization",
      "verifier": "jcs_verify.py", "style": "a2a", "runner": "a2a"},
     {"dir": "vectors-signature-coverage", "suite": "signature-coverage/v1",
@@ -1389,7 +1440,7 @@ def main():
               "recorded": run_recorded, "audit": run_audit, "decision": run_decision,
               "contract": run_contract, "binding": run_binding, "restart": run_restart, "containment": run_containment,
               "refund": run_refund, "dlist": run_dlist, "observed": run_observed, "w3c": run_w3c, "aigen": run_aigen, "anchors": run_anchors, "ietf": run_ietf, "mrp": run_mrp, "aci": run_aci, "admission": run_admission, "aee": run_aee,
-              "aia": run_aia, "a2a": run_a2a}.get(spec["runner"], run_simple)
+              "aia": run_aia, "a2a": run_a2a, "scitt": run_scitt}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six
