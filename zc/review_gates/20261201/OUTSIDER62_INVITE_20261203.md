@@ -11,13 +11,13 @@ At commit `c764aa33501071b22b7427e4a1c30de4a959a6d0`, our verifiers answer the 6
 ```bash
 mkdir outsider62 && cd outsider62
 curl -sSL -o outsider62_run.sh \
-  https://raw.githubusercontent.com/zhaoxinghua09-cell/lgd-passport/c764aa33501071b22b7427e4a1c30de4a959a6d0/zc/review_gates/20261201/outsider62_run.sh
+  https://raw.githubusercontent.com/zhaoxinghua09-cell/lgd-passport/62c385348d2e359265785b3e65b7d169143cc20d/zc/review_gates/20261201/outsider62_run.sh
 bash outsider62_run.sh
 ```
 
 On Windows: `Invoke-WebRequest` the same path with `outsider62_run.ps1`, then `pwsh outsider62_run.ps1`.
 
-The script does four things and nothing else: installs the pinned corpus package, downloads this repository at the pinned commit, runs `run_suites.py --quiet`, and writes `external62_result.json` containing your host, your Python, the totals, and the SHA-256 of the aggregator you produced. **It sends nothing anywhere.** It contains no telemetry, no callback, and does not read any file of ours outside the public repository.
+Download the script from commit `62c38534` (it was published after the run it checks); inside, it pins the commit under test, `c764aa33`. The script does four things and nothing else: installs the pinned corpus package, downloads this repository at that pinned commit, runs `run_suites.py --quiet`, and writes `external62_result.json` containing your host, your Python, the totals, and the SHA-256 of the aggregator you produced. **It sends nothing anywhere.** It contains no telemetry, no callback, and does not read any file of ours outside the public repository.
 
 ## What you send back
 
@@ -65,13 +65,13 @@ On 2026-12-03 the author ran the kit end to end on a Linux cloud host, Python 3.
 ```bash
 mkdir outsider62 && cd outsider62
 curl -sSL -o outsider62_run.sh \
-  https://raw.githubusercontent.com/zhaoxinghua09-cell/lgd-passport/c764aa33501071b22b7427e4a1c30de4a959a6d0/zc/review_gates/20261201/outsider62_run.sh
+  https://raw.githubusercontent.com/zhaoxinghua09-cell/lgd-passport/62c385348d2e359265785b3e65b7d169143cc20d/zc/review_gates/20261201/outsider62_run.sh
 bash outsider62_run.sh
 ```
 
 Windows 上把同一路径换成 `outsider62_run.ps1` 下载，再执行 `pwsh outsider62_run.ps1`。
 
-脚本只做四件事：装钉版语料包、下载本仓钉版提交、跑 `run_suites.py --quiet`、写出 `external62_result.json`（含你的主机、你的 Python、总计、你产出的聚合件 SHA-256）。**它不向任何地方发送数据**：没有遥测、没有回调，除公开仓库外不读我们任何文件。
+脚本从提交 `62c38534` 取（它发布在它要检验的那次运行之后）；脚本内部钉的是被检验的提交 `c764aa33`。它只做四件事：装钉版语料包、下载本仓钉版提交、跑 `run_suites.py --quiet`、写出 `external62_result.json`（含你的主机、你的 Python、总计、你产出的聚合件 SHA-256）。**它不向任何地方发送数据**：没有遥测、没有回调，除公开仓库外不读我们任何文件。
 
 ## 你交回什么
 
