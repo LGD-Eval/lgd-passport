@@ -127,3 +127,29 @@ signature suite.
 覆盖更新 3：97 套 / 4,501 例，96 套零分歧，1 例语料互斥，`ave-id-resolution` 13 例验器
 静默不计入。新增读通三套（身份声明 46、目录信任清单 115、吊销列表 87）全部零分歧；
 此前"没有读器"是我方驱动漏映射，读器一直在包里。`dns-aid-sig` 仍明确不计分。
+---
+
+## Coverage update 4 — 99 suites, everything in the package (2026-12-04, final)
+
+99 suites / 4,547 cases / all answered / 1 disagreement / 98 suites fully clean / 0 skipped.
+Every `vectors-*` directory shipped in `agent-evidence-vectors==0.39.0` is now judged
+end-to-end. This replaces the earlier "97 suites / 4,501" headline; it does **not** revive the
+withdrawn 2026.12.03 "99 suites / 4,261 vectors / 0 disagreements" claim, which remains
+retracted — different corpus, different (wrong) arithmetic.
+
+Two suites closed this round, both with zero disagreements:
+- `ave-id-resolution` 13/13 — the verifier needs the snapshot **file** plus its pinned
+  sha256, not the snapshot directory. We had been passing the directory, so every case
+  returned `unjudgeable`.
+- `dns-aid-sig` 33/33 — a signature-specific verifier (`dnsverify.py`) was in the kit; we had
+  been calling it with the RRset reader and scored nothing.
+
+Release `v2026.12.04-outsider99-final` (id 468459713), asset 657,686 B, sha256
+`866511b34c939ecac4d7c60ec2ab4d6021a6a8fa602342a9eb0c5b78ce10c2b5`; re-run outside the
+author directory gives a byte-identical receipt (`1f63a4ab…c17f`).
+
+覆盖更新 4：99 套 / 4,547 例 / 全部有判定 / 1 分歧 / 98 套零分歧 / 0 跳过。包里所有
+`vectors-*` 目录已全部读完，这是"全量"，不是"抽样"。本轮补掉的两套：`ave-id-resolution`
+13/13（验器要的是快照**文件**加钉住的 sha256，之前传目录所以全判 unjudgeable）、
+`dns-aid-sig` 33/33（签名专用验器本来就在包里，我们错用了 RRset 读器）。此前的
+2026.12.03 "99 套 / 4,261 例 / 0 分歧" 仍然撤回，不要混为一谈。
