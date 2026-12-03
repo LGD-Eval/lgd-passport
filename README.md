@@ -8,7 +8,9 @@ The whole point is not that it passes. The point is that **every rejection happe
 
 We also answer **other people's** published conformance corpora as an external verifier, and publish every member's expected judgment next to our answer. At `agent-evidence-vectors==0.36.3`: 62 of 62 suites, 2,963 distinct cases answered 3,016 times (one case set is answered on two targets; in five `done-*` families a member yields five or six answers), **0 disagreements**. Replayed on a second machine, block for block — `zc/review_gates/20261201/CROSSHOST_62_20261203.md`.
 
-Every answer so far is ours. External replications: **0**. That is why the kit exists: one command installs the pinned corpus, fetches this repository at a pinned commit, runs all 62 suites and writes a result file with your host fingerprint; our checker then answers PASS / FAIL / INCOMPLETE, and a record without your name on it returns INCOMPLETE rather than passing. Start here: [`zc/review_gates/20261201/OUTSIDER62_INVITE_20261203.md`](zc/review_gates/20261201/OUTSIDER62_INVITE_20261203.md).
+Every answer so far is ours. External replications: **0**.
+
+On 2026-12-03 the package moved on: `0.39.0` carries **99** suites, of which the set above (pinned `0.36.3`) is 62. We have answered 2 of the 37 new ones so far, and the other 35 are listed with the case count each one puts at stake — [`zc/review_gates/20261201/SURVEY_039_20261203.md`](zc/review_gates/20261201/SURVEY_039_20261203.md). The published number stays 62/62 until the gap is closed, and the gap is published, not estimated. That is why the kit exists: one command installs the pinned corpus, fetches this repository at a pinned commit, runs all 62 suites and writes a result file with your host fingerprint; our checker then answers PASS / FAIL / INCOMPLETE, and a record without your name on it returns INCOMPLETE rather than passing. Start here: [`zc/review_gates/20261201/OUTSIDER62_INVITE_20261203.md`](zc/review_gates/20261201/OUTSIDER62_INVITE_20261203.md).
 
 ## Run it in 30 seconds
 

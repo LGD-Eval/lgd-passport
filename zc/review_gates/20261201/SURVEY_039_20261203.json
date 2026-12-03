@@ -1,0 +1,235 @@
+{
+ "doc": "survey of agent-evidence-vectors 0.39.0 at 2026-12-03",
+ "package": "agent-evidence-vectors==0.39.0",
+ "suites_in_package": 99,
+ "suites_covered_0363": 61,
+ "new_suites": [
+  {
+   "dir": "vectors-acs-decision-record",
+   "suite": "control-decision-conformance",
+   "digest": "3f4bf1ae704a35b247e2292a98d861cdc082ec8fac50d275efc43436bbbe419f",
+   "cases": 15
+  },
+  {
+   "dir": "vectors-actor-marker-survival",
+   "suite": "actor-marker-survival/v1",
+   "digest": "3652a5f9d522dd944f2b225fac13c086704b2af1e7d6ce1e94d0795469d3d334",
+   "cases": 30
+  },
+  {
+   "dir": "vectors-agent-identity-statement",
+   "suite": "agent-identity-statement/v1",
+   "digest": "1bc7805288cff8b9a27a671cc8d425c54278e5b57aa2e146a756499cc9ad118b",
+   "cases": 46
+  },
+  {
+   "dir": "vectors-agent-registration-classification",
+   "suite": "synthetic-agent-registration-classification/v1",
+   "digest": "81e499ef59b0ad8b82679b59045ad5bc819696630ac53b419303f1f69dbb28af",
+   "cases": 24
+  },
+  {
+   "dir": "vectors-agent-request-proof",
+   "suite": "agent-request-proof/v1",
+   "digest": "0e7b5cf14e78a86af6ee68b38cdc788cd38aca135f1345e47f55d976d78738cd",
+   "cases": 22
+  },
+  {
+   "dir": "vectors-assertion-grade",
+   "suite": "assertion-grade/v1",
+   "digest": "57905bda97e20196bb66a6c5486fe7e372c5854be3829cae15298e8422449514",
+   "cases": 53
+  },
+  {
+   "dir": "vectors-ave-id-resolution",
+   "suite": "ave-id-resolution/v1",
+   "digest": "5e3741be300ea425c4180ade6636531bd3b73361a7f4d3a99e9faef546c0c8fe",
+   "cases": 13
+  },
+  {
+   "dir": "vectors-budget-lineage",
+   "suite": "budget-lineage/v1",
+   "digest": "e9f39729e43f3200958350bd3bf2151ead073dabfccc03db37c72292887ac12e",
+   "cases": 21
+  },
+  {
+   "dir": "vectors-capability-requirement",
+   "suite": "capability-requirement/v1",
+   "digest": "163a4ab64017ad571967aa70734e0c7d1328a54ade16831f2e901a42ec232679",
+   "cases": 92
+  },
+  {
+   "dir": "vectors-catalog-trust-manifest",
+   "suite": "catalog-trust-manifest/v1",
+   "digest": "04f647bf141ae53e48b35e78f6411a5c1134055aec7e6abfa40b6a3eb5c68848",
+   "cases": 115
+  },
+  {
+   "dir": "vectors-cbor-receipt-chain",
+   "suite": "cbor-receipt-chain/v1",
+   "digest": "a2e52b0c14afab41ef76dd50d6417d5e3006859eb8d7fbbd484a473cb7d956de",
+   "cases": 18
+  },
+  {
+   "dir": "vectors-credential-reachability",
+   "suite": "credential-reachability/v1",
+   "digest": "c965700e60eeed555cee2bec753af9020e93e7db065ba303494ddacd51e5d00b",
+   "cases": 58
+  },
+  {
+   "dir": "vectors-decision-record",
+   "suite": "decision-record/v1",
+   "digest": "f00cd10dd87032162271bc91aa4393d546dbaec344a309ee91942c70352bf1b5",
+   "cases": 162
+  },
+  {
+   "dir": "vectors-delegation-chain",
+   "suite": "delegation-chain/v1",
+   "digest": "25218b83bb9118b118ba505c5d251c09175cbabefa640caa9b4d9edace2c27f0",
+   "cases": 20
+  },
+  {
+   "dir": "vectors-dns-aid-rrset-v01",
+   "suite": "dns-aid-rrset/v1",
+   "digest": "e4b706b02bec52dd9b6059d707686658ea7a2c5a45ec1b0b82cd5f136c07b2f2",
+   "cases": 11
+  },
+  {
+   "dir": "vectors-dns-aid-sig-v01",
+   "suite": "dns-aid-sig-binding/v1",
+   "digest": "b85cffefc7f2aa9e37cf47b9422f3337198298558510c6425e23d1d4bb8ffd6b",
+   "cases": 33
+  },
+  {
+   "dir": "vectors-empty-interval-statement",
+   "suite": "empty-interval-statement/v1",
+   "digest": "1fe67f2406e75a05a2df2bdf340521a306b90eaa865a8c8e7f17fb911b70e3cf",
+   "cases": 16
+  },
+  {
+   "dir": "vectors-execution-billing-finality",
+   "suite": "execution-billing-finality/v1",
+   "digest": "2d17ec29a8a81736b780aebd4a11e4cb1e306927078a9050d380fe1572360b4c",
+   "cases": 32
+  },
+  {
+   "dir": "vectors-htx-cases",
+   "suite": "htx-cases/v1",
+   "digest": "95179ad520809e3d6a6288f3d9b4894c3d11b5cb19f416c36ebf9784f35539ee",
+   "cases": 12
+  },
+  {
+   "dir": "vectors-key-directory-observation",
+   "suite": "web-bot-auth-key-directory-observation/v1",
+   "digest": "5be11db5f049b597510a0bb9a00536937293e1664ceb0582b6b03c387cb9b398",
+   "cases": 17
+  },
+  {
+   "dir": "vectors-key-revocation-list",
+   "suite": "key-revocation-list/v1",
+   "digest": "f790ade490e286f1bb61af246d49a25caf58bbb90a0c56f5bbcb03b6ab46fe77",
+   "cases": 13
+  },
+  {
+   "dir": "vectors-lifecycle-binding",
+   "suite": "lifecycle-binding/v1",
+   "digest": "066433e09f4fb757bdca7387bb8f5248bdbc80f2165bf790776c8fbc7974efdb",
+   "cases": 42
+  },
+  {
+   "dir": "vectors-mcp-authz",
+   "suite": "mcp-authz-observation/v1",
+   "digest": "102cc531fa1b870d4004ada53ec35dc4bff5ce741b5cb7806358637094eac594",
+   "cases": 11
+  },
+  {
+   "dir": "vectors-oasf-record",
+   "suite": "oasf-record/v1",
+   "digest": "1ec7eec314a2d98df13be892af77514a0854c4d633c073f9b02f6a39d57dd5e8",
+   "cases": 43
+  },
+  {
+   "dir": "vectors-ocsf-decision",
+   "suite": "ocsf-decision/v1",
+   "digest": "f0ceef28cc6129acdc0028e3a02139d1604f89d0a2a1b13f1d198ae654b0bfcb",
+   "cases": 33
+  },
+  {
+   "dir": "vectors-physical-completion",
+   "suite": "physical-completion/v1",
+   "digest": "09939a5bf7c2752538c0452769c2135972dc3ab658e018f2b4fb1f2bc82876c2",
+   "cases": 48
+  },
+  {
+   "dir": "vectors-principal-action",
+   "suite": "principal-action/v1",
+   "digest": "db30b58a7ca32c8b8c31135b4b09ed75d16c9c5c757562ba553b9eefbacf7225",
+   "cases": 33
+  },
+  {
+   "dir": "vectors-principal-binding",
+   "suite": "agent-principal-binding/v1",
+   "digest": "1f703765f8f45fb634bd38530fad063c939e1223bb0e4d3fec7c9d8bcd8686d5",
+   "cases": 18
+  },
+  {
+   "dir": "vectors-print-witness",
+   "suite": "print-witness/v1",
+   "digest": "c4a4e7e9486da01099af900dedda951dcabffdde05c42ef0dd95c997bb073fd9",
+   "cases": 12
+  },
+  {
+   "dir": "vectors-refusal-reason-priority",
+   "suite": "refusal-reason-priority/v1",
+   "digest": "372fe137c3ce46096ffa0f8d1348d907219189900669a5badee4578e0040ad65",
+   "cases": 33
+  },
+  {
+   "dir": "vectors-responsibility-escalation",
+   "suite": "responsibility-escalation/v1",
+   "digest": "d8372db7e2425d6d86a33a175e894afb4c63f344ab70828c89bdcf9826f90686",
+   "cases": 9
+  },
+  {
+   "dir": "vectors-revocation-list",
+   "suite": "revocation-list/v1",
+   "digest": "87dfad7dbf20b990cad89a83c05a0d76cd1c8d31cfa613b71c739e436d89be95",
+   "cases": 87
+  },
+  {
+   "dir": "vectors-rsa-digestinfo",
+   "suite": "rsa-digestinfo/v1",
+   "digest": "74ece9efabfaee28f046dc0cdc615195548df3eaaffc4e2e0fa2d1462c482bee",
+   "cases": 8
+  },
+  {
+   "dir": "vectors-status-receipt-binding",
+   "suite": "status-receipt-binding/v1",
+   "digest": "94fa1607e2c3044a1d4c5c984a6ac2be6c8beef7ec3f09a33767e736539263d8",
+   "cases": 24
+  },
+  {
+   "dir": "vectors-telemetry-evidence",
+   "suite": "telemetry-evidence/v1",
+   "digest": "345b94589c79fa21f2a01c055c7e5da2f7d37137666cf345aa1661a4152eb50c",
+   "cases": 36
+  },
+  {
+   "dir": "vectors-x402-evidence-join",
+   "suite": "x402-evidence-join/v1",
+   "digest": "3a60948d4fe366c1919bc63f66d6f75b6a0a9a0da60878fd66ab163575a6ced4",
+   "cases": 17
+  },
+  {
+   "dir": "vectors-x402-payment-binding",
+   "suite": "x402-payment-binding/v1",
+   "digest": "787d9edabc2f19a78a53fb7ca7368df78a8494524c1ae6462611309768c83de8",
+   "cases": 21
+  }
+ ],
+ "new_cases": 1298,
+ "covered_of_new": [
+  "dns-aid-rrset/v1",
+  "rsa-digestinfo/v1"
+ ]
+}
