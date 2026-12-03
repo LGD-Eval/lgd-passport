@@ -20,9 +20,11 @@
         [--out verdict.json]
   python outsider62_check.py --selftest
 """
-import argparse, json, hashlib, sys, os
+import argparse, json, hashlib, sys, os, tempfile
 
 PIN_COMMIT = "c764aa33501071b22b7427e4a1c30de4a959a6d0"
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEF_EXPECTED = os.path.join(HERE, "SUITES_ALL_20261202.json")
 
 
 def sha256_file(p):
@@ -120,36 +122,38 @@ def check(result_path, expected_path, agg_path=None):
 
 
 def selftest():
-    exp = json.load(open("SUITES_ALL_20261202.json", encoding="utf-8"))
+    exp = json.load(open(DEF_EXPECTED, encoding="utf-8"))
     rec = {
         "commit": PIN_COMMIT,
         "totals": exp["totals"], "suites_run": exp["suites_run"],
         "per_suite": [{"suite": s["suite"], "answered": s.get("answered"),
                        "disagreements": s.get("disagreements")} for s in exp["results"]],
-        "aggregator_sha256": sha256_file("SUITES_ALL_20261202.json"),
-        "aggregator_bytes": os.path.getsize("SUITES_ALL_20261202.json"),
+        "aggregator_sha256": sha256_file(DEF_EXPECTED),
+        "aggregator_bytes": os.path.getsize(DEF_EXPECTED),
         "runner": "selftest", "affiliation": "selftest",
         "independent_of_author": True,
     }
-    p = "._selftest_result.json"
+    td = tempfile.mkdtemp(prefix="outs62_selftest_")
+    p = os.path.join(td, "selftest_result.json")
     json.dump(rec, open(p, "w", encoding="utf-8"))
-    ok1 = check(p, "SUITES_ALL_20261202.json", "SUITES_ALL_20261202.json")["status"] == "PASS"
+    ok1 = check(p, DEF_EXPECTED, DEF_EXPECTED)["status"] == "PASS"
 
     rec2 = dict(rec)
     rec2["per_suite"] = [dict(x) for x in rec["per_suite"]]
     rec2["per_suite"][0]["answered"] += 1
-    p2 = "._selftest_tampered.json"
+    p2 = os.path.join(td, "selftest_tampered.json")
     json.dump(rec2, open(p2, "w", encoding="utf-8"))
-    ok2 = check(p2, "SUITES_ALL_20261202.json")["status"] == "FAIL"
+    ok2 = check(p2, DEF_EXPECTED)["status"] == "FAIL"
 
     rec3 = dict(rec)
     rec3["runner"] = ""
-    p3 = "._selftest_norunner.json"
+    p3 = os.path.join(td, "selftest_norunner.json")
     json.dump(rec3, open(p3, "w", encoding="utf-8"))
-    ok3 = check(p3, "SUITES_ALL_20261202.json")["status"] == "INCOMPLETE"
+    ok3 = check(p3, DEF_EXPECTED)["status"] == "INCOMPLETE"
 
     for f in (p, p2, p3):
         os.remove(f)
+    os.rmdir(td)
     print("selftest: pass-on-clean=%s fail-on-tamper=%s incomplete-on-anonymous=%s"
           % (ok1, ok2, ok3))
     return 0 if (ok1 and ok2 and ok3) else 1
@@ -159,7 +163,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--result")
     ap.add_argument("--aggregator")
-    ap.add_argument("--expected", default="SUITES_ALL_20261202.json")
+    ap.add_argument("--expected", default=DEF_EXPECTED)
     ap.add_argument("--out")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
