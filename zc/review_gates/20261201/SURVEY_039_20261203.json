@@ -18,9 +18,10 @@
   "lifecycle-binding/v1": "lifecyclebinding_verify.py",
   "responsibility-escalation/v1": "responsibilityescalation_verify.py",
   "htx-cases/v1": "htxcases_verify.py",
-  "ave-id-resolution/v1": "aveidres_verify.py"
+  "ave-id-resolution/v1": "aveidres_verify.py",
+  "decision-record/v1": "decisionrecord_verify.py"
  },
- "covered_cases": 476,
+ "covered_cases": 638,
  "details": [
   {
    "dir": "vectors-acs-decision-record",
