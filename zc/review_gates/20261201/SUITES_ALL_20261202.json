@@ -5,13 +5,268 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 61,
+  "suites_run": 62,
   "totals": {
-    "vectors": 2992,
-    "answered": 2992,
+    "vectors": 3016,
+    "answered": 3016,
     "disagreements": 0
   },
   "results": [
+    {
+      "suite": "owasp-mcp-verification-draft",
+      "dir": "vectors-mcp-owasp",
+      "verifier": "mcpowasp_verify.py",
+      "contract": "verifier <record.json> -> {verdict, code, codeValue}; the draft defines no wire code, so a code is a finding; twelve requirements, 24 observations (12 accept / 12 reject)",
+      "corpusDigest": "774d37545d7c6b51525fd555ece2e0baa6c94887fe4b52118c44ab2bb6e52a92",
+      "expectationBasis": "per-member kind (accept|reject); the suite publishes no expected field",
+      "vectors": 24,
+      "answered": 24,
+      "disagreements": 0,
+      "unexpectedCodes": 0,
+      "reasonParityMismatch": 0,
+      "rows": [
+        {
+          "id": "v0485d4e3a7045da5",
+          "conditions": [
+            "MCPVS-1"
+          ],
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v0750d702c6997c76",
+          "conditions": [
+            "MCPVS-5"
+          ],
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v0b97895d220dbdff",
+          "conditions": [
+            "MCPVS-7"
+          ],
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v15437a45ff8f20a0",
+          "conditions": [
+            "MCPVS-10"
+          ],
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v1ec276d80064b4c1",
+          "conditions": [
+            "MCPVS-2"
+          ],
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v3011201523b79420",
+          "conditions": [
+            "MCPVS-3"
+          ],
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v419a6804dbbe1516",
+          "conditions": [
+            "MCPVS-8"
+          ],
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v59ca88c60d352d00",
+          "conditions": [
+            "MCPVS-12"
+          ],
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v61dfbac4f433a42f",
+          "conditions": [
+            "MCPVS-10"
+          ],
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v7ca58f31d62f0078",
+          "conditions": [
+            "MCPVS-6"
+          ],
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v8b1275f9de9f3277",
+          "conditions": [
+            "MCPVS-3"
+          ],
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v8f46708e1d7c1425",
+          "conditions": [
+            "MCPVS-9"
+          ],
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v953b5b4255073fce",
+          "conditions": [
+            "MCPVS-12"
+          ],
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vae1302b80de94a36",
+          "conditions": [
+            "MCPVS-1"
+          ],
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vb9f53652f0a483a5",
+          "conditions": [
+            "MCPVS-7"
+          ],
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vc29b5143f9111082",
+          "conditions": [
+            "MCPVS-9"
+          ],
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vc3b1d076622b1896",
+          "conditions": [
+            "MCPVS-11"
+          ],
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vc579e08ed0c177c7",
+          "conditions": [
+            "MCPVS-11"
+          ],
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vcd379fd2f74f1fa0",
+          "conditions": [
+            "MCPVS-4"
+          ],
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vd0ad172254fcddd8",
+          "conditions": [
+            "MCPVS-2"
+          ],
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vd6e9e91c00bb2d3f",
+          "conditions": [
+            "MCPVS-5"
+          ],
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vef59b78d5a811466",
+          "conditions": [
+            "MCPVS-4"
+          ],
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vf00978eedfd523dd",
+          "conditions": [
+            "MCPVS-6"
+          ],
+          "kind": "accept",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vfd42ff5ffbca5a6a",
+          "conditions": [
+            "MCPVS-8"
+          ],
+          "kind": "reject",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        }
+      ]
+    },
     {
       "suite": "acs-core-negative-conformance",
       "dir": "vectors-acs-core",

@@ -1321,7 +1321,38 @@ def run_acs(spec, root):
             "reasonParityMismatch": 0, "rows": rows}
 
 
+def run_mcpowasp(spec, root):
+    """This suite states, per member, only whether the deployment under test should
+    accept or refuse (`kind`); it publishes no expected judgement. The comparison is
+    therefore the verdict against that kind, and the suite reports what it compared."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows = []
+    codes_total = 0
+    for vec in man["vectors"]:
+        path = vec.get("record") or vec.get("file")
+        want = "allow" if vec["kind"] == "accept" else "deny"
+        body, code, err = call([spec["verifier"], os.path.join(d, path)])
+        got = body if isinstance(body, dict) else {}
+        if got.get("code"):
+            codes_total += 1
+        ok = got.get("verdict") == want
+        rows.append({"id": vec["id"], "conditions": vec.get("conditions"),
+                     "kind": vec["kind"], "answered": True, "agree": ok,
+                     "findings": [] if ok else ["%s: got %r want %r" % (vec["id"], got.get("verdict"), want)]})
+    return {"suite": man["suite"], "dir": spec["dir"], "verifier": spec["verifier"],
+            "contract": spec.get("contract"), "corpusDigest": man.get("corpusDigest"),
+            "expectationBasis": "per-member kind (accept|reject); the suite publishes no expected field",
+            "vectors": len(rows), "answered": len(rows),
+            "disagreements": sum(1 for r in rows if not r["agree"]),
+            "unexpectedCodes": codes_total,
+            "reasonParityMismatch": 0, "rows": rows}
+
+
 SPECS = [
+    {"dir": "vectors-mcp-owasp", "suite": "owasp-mcp-verification-draft",
+     "verifier": "mcpowasp_verify.py", "style": "records", "runner": "mcpowasp",
+     "contract": "verifier <record.json> -> {verdict, code, codeValue}; the draft defines no wire code, so a code is a finding; twelve requirements, 24 observations (12 accept / 12 reject)"},
     {"dir": "vectors-acs-core", "suite": "acs-core-negative-conformance",
      "verifier": "acs_verify.py", "style": "members", "runner": "acs",
      "contract": "verifier <member.json> -> {verdict, code, codeValue}; verdict compared for every member, code and codeValue for every denial (144 members, 20 families)"},
@@ -1550,7 +1581,7 @@ def main():
               "recorded": run_recorded, "audit": run_audit, "decision": run_decision,
               "contract": run_contract, "binding": run_binding, "restart": run_restart, "containment": run_containment,
               "refund": run_refund, "dlist": run_dlist, "observed": run_observed, "w3c": run_w3c, "aigen": run_aigen, "anchors": run_anchors, "ietf": run_ietf, "mrp": run_mrp, "aci": run_aci, "admission": run_admission, "aee": run_aee,
-              "aia": run_aia, "a2a": run_a2a, "scitt": run_scitt, "donecontract": run_donecontract, "donecheck": run_donecheck, "acs": run_acs}.get(spec["runner"], run_simple)
+              "aia": run_aia, "a2a": run_a2a, "scitt": run_scitt, "donecontract": run_donecontract, "donecheck": run_donecheck, "acs": run_acs, "mcpowasp": run_mcpowasp}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six
