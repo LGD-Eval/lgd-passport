@@ -2,6 +2,7 @@
 
 > **RETRACTED 2026-12-04: the 99-suite headline in this handoff is withdrawn; the reproducible reading is 62 suites / 3,249 vectors / 1 disagreement.**
 > Kit: release `v2026.12.04-outsider62` (sha256 `58affd70c00e806eb6fe2865ae302244a8899837a82dec3bc07e5cd27dc5ef5f`); see `CORRECTION_20261204_RETRACT_99.md`. 99 套口径已撤回，可复现读数 62 套 / 3,249 例 / 1 分歧。
+> **The PAUSED state applies to the 99-suite attempt described below, not to the 62-suite kit.** The 62-suite kit is runnable now (release `v2026.12.04-outsider62`); what is still missing is an unrelated third party actually running it. 下文 PAUSED 只针对 99 套尝试；62 套包现在可跑，缺的是无关系第三方真跑一次。
 
 We ran this handoff ourselves and it does not work as written. The runner shipped in the kit (`run_suites.py`) covers **62 suites**, while the headline figure is 99 suites / 4,261 cases. In `0.39.0` the same runner prints `3249/3249 answered, 102 disagreements, 62 suites`, exit 1. So the number in this file is not reproducible with this kit — that is our packaging defect, not a corpus finding.
 
