@@ -1,6 +1,8 @@
 # Draft — upstream note (NOT SENT)
 
-Status: drafted for the owner's approval. Nothing here has been posted, mailed or opened as an issue.
+Rev 2, 2026-12-03: the `no Python reference reader` bullet is withdrawn — see the corrected line below; upstream `main` carries `gen_vectors.py`/`check_vectors.py` for both of those suites.
+
+Status: drafted, NOT sent. Rev 1 was drawn 2026-12-03; nothing here has been posted, mailed or opened as an issue.
 Per the standing rule, outward text needs the owner's explicit yes on this exact wording.
 
 Target: `github.com/probityai/agent-evidence-vectors` — an issue, or a discussion if issues are closed.
@@ -21,7 +23,7 @@ What we found, in the form we would want if we were you:
 
 - 4,261 cases, 4,314 members, and our answers agree with `expected` on every member. No `corpusDigest` of the 62 older suites changed, so the older answers did not have to be redone.
 - Five places where our first reading was wrong and the corpus was right, kept in our notes: ambiguous-record coverage; base64url versus standard base64 in one envelope; `prev` being the hash of the whole line rather than the record; entry membership checked after kind validity in `revocation-list`; and a fractional threshold that must speak as `thresholds_invalid` rather than as a signature failure.
-- Two suites — `dns-aid-sig-binding/v1` and `ocsf-decision/v1` — ship no Python reference reader. We judged those against the published rule text and your expected codes. If either of them has a reference elsewhere that we did not find, we would rather be corrected than keep a wrong reading.
+- Correction, same day. When this note was first drawn we could not find a Python reference reader for `dns-aid-sig-binding/v1` or `ocsf-decision/v1`, and we said so. Re-reading `main` on 2026-12-03 after your 12:09 push, both directories now carry `gen_vectors.py` and `check_vectors.py`. That caveat is withdrawn: our readings of those two have a reference to be measured against, and if we differ we will say where.
 
 What we are not claiming: that a corpus is an ecosystem; that agreement with `expected` is independent evidence; or that we are first. External replications of our own numbers are zero — every answer is ours.
 
@@ -45,7 +47,7 @@ Thanks for the corpus; the vector sets are unusually well built for exactly this
 
 - 4,261 例、4,314 个成员，逐成员与 `expected` 一致。旧 62 套的 `corpusDigest` 一个没变，所以旧答案不必重做。
 - 有五次我们第一遍读错、语料是对的，留在笔记里：歧义记录的覆盖；某信封里 base64url 与标准 base64 之别；`prev` 是整行的哈希而不是记录；`revocation-list` 里条目成员资格要排在种类有效性之后查；以及一个分数阈值该说 `thresholds_invalid` 而不是签名失败。
-- 两套 —— `dns-aid-sig-binding/v1` 与 `ocsf-decision/v1` —— 没有 Python 参考读者。我们是照规则正文和你们公布的期望码判的。若它们另有一份我们没找到的参考，宁可被纠正，也不愿留一个错的读法。
+- 同日更正。这封信初稿时，这两套 —— `dns-aid-sig-binding/v1` 与 `ocsf-decision/v1` —— 我们没找到 Python 参考读者，也就照实写了。2026-12-03 你们 12:09 那次推送之后重看 `main`，两个目录里都已带 `gen_vectors.py` 与 `check_vectors.py`。那条保留意见撤回：这两套现在有参照可比，有分歧我们指出来。
 
 我们不主张：语料等于生态；与 `expected` 一致就算独立证据；或者我们第一。我们自己数字的外部复现是零 —— 每一个答案都出自我方。
 
