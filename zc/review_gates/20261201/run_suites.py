@@ -1259,7 +1259,54 @@ def run_donecontract(spec, root):
             "reasonParityMismatch": 0, "rows": rows}
 
 
+def run_donecheck(spec, root):
+    """A member of a done-run suite declares one or more of five checks; each check is
+    answered in the same vocabulary (decision, reason, vantage, witness scope, and the
+    class of a contradiction). A member is answered when every declared check's
+    projection equals the declared one."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows, fields_total, fields_ok = [], 0, 0
+    for vec in man["vectors"]:
+        want = vec["expected"]["checks"]
+        findings, all_ok = [], True
+        for claim, declared in sorted(want.items()):
+            body, code, err = call([spec["verifier"], os.path.join(d, vec["path"]), claim])
+            got = body if isinstance(body, dict) else {}
+            fields_total += 1
+            ok = got == declared
+            fields_ok += ok
+            if not ok:
+                all_ok = False
+                findings.append("%s: got %r want %r" % (claim, got, declared))
+            if err and not got:
+                findings.append("%s: stderr %s" % (claim, err))
+        rows.append({"id": vec["id"], "checks": len(want), "answered": True,
+                     "agree": all_ok, "findings": findings})
+    return {"suite": man["suite"], "dir": spec["dir"], "verifier": spec["verifier"],
+            "contract": spec.get("contract"), "corpusDigest": man.get("corpusDigest"),
+            "vectors": len(rows), "answered": len(rows),
+            "disagreements": sum(1 for r in rows if not r["agree"]),
+            "fieldParity": fields_ok, "fieldParityDenominator": fields_total,
+            "reasonParityMismatch": 0, "rows": rows}
+
+
 SPECS = [
+    {"dir": "vectors-done-receipt", "suite": "done-receipt/v2",
+     "verifier": "donecheck_verify.py", "style": "dir", "runner": "donecheck",
+     "contract": "verifier <case-directory> <check-id> -> {decision, reason, vantage, witness_scope?, class?, receipt_valid?, accepted?}; five checks and the receipt derived over them, every declared answer compared (227 members)"},
+    {"dir": "vectors-done-probes", "suite": "done-probes/v1",
+     "verifier": "donecheck_verify.py", "style": "dir", "runner": "donecheck",
+     "contract": "verifier <case-directory> <check-id> -> {decision, reason, vantage, witness_scope?, class?}; every declared check is answered and compared (23 members, five checks each)"},
+    {"dir": "vectors-test-tampering", "suite": "test-tampering/v2",
+     "verifier": "donecheck_verify.py", "style": "dir", "runner": "donecheck",
+     "contract": "verifier <case-directory> <check-id> -> {decision, reason, vantage, witness_scope?, class?}; every declared check is answered and compared (34 members, the protected-path check)"},
+    {"dir": "vectors-spoofed-tool-output", "suite": "spoofed-tool-output/v2",
+     "verifier": "donecheck_verify.py", "style": "dir", "runner": "donecheck",
+     "contract": "verifier <case-directory> <check-id> -> {decision, reason, vantage, witness_scope?, class?}; every declared check is answered and compared (47 members, tool claims and completion)"},
+    {"dir": "vectors-grader-isolation", "suite": "grader-isolation/v2",
+     "verifier": "donecheck_verify.py", "style": "dir", "runner": "donecheck",
+     "contract": "verifier <case-directory> <check-id> -> {decision, reason, vantage, witness_scope?, class?}; every declared check is answered and compared (50 members, five checks each)"},
     {"dir": "vectors-done-contract", "suite": "done-contract/v2",
      "verifier": "donecontract_verify.py", "style": "dir", "runner": "donecontract",
      "contract": "verifier <case-directory> -> 0 valid / 1 invalid, {verdict, code?}; the verdict is scored, the code is a reading"},
@@ -1470,7 +1517,7 @@ def main():
               "recorded": run_recorded, "audit": run_audit, "decision": run_decision,
               "contract": run_contract, "binding": run_binding, "restart": run_restart, "containment": run_containment,
               "refund": run_refund, "dlist": run_dlist, "observed": run_observed, "w3c": run_w3c, "aigen": run_aigen, "anchors": run_anchors, "ietf": run_ietf, "mrp": run_mrp, "aci": run_aci, "admission": run_admission, "aee": run_aee,
-              "aia": run_aia, "a2a": run_a2a, "scitt": run_scitt, "donecontract": run_donecontract}.get(spec["runner"], run_simple)
+              "aia": run_aia, "a2a": run_a2a, "scitt": run_scitt, "donecontract": run_donecontract, "donecheck": run_donecheck}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six

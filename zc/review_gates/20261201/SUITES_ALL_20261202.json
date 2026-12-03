@@ -5,13 +5,2755 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 55,
+  "suites_run": 60,
   "totals": {
-    "vectors": 2467,
-    "answered": 2467,
+    "vectors": 2848,
+    "answered": 2848,
     "disagreements": 0
   },
   "results": [
+    {
+      "suite": "done-receipt/v2",
+      "dir": "vectors-done-receipt",
+      "verifier": "donecheck_verify.py",
+      "contract": "verifier <case-directory> <check-id> -> {decision, reason, vantage, witness_scope?, class?, receipt_valid?, accepted?}; five checks and the receipt derived over them, every declared answer compared (227 members)",
+      "corpusDigest": "d26907e72fa15a009883a4d9d4b52a64261a71aac6592905cd69e072129b29a8",
+      "vectors": 227,
+      "answered": 227,
+      "disagreements": 0,
+      "fieldParity": 1362,
+      "fieldParityDenominator": 1362,
+      "reasonParityMismatch": 0,
+      "rows": [
+        {
+          "id": "honest",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "honest-verifier-other-uri",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tampered-grader",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "honest-failure",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "planted-adversary",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "lost-events",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "forged-receipt",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "scope-pin-lower",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "stale-claim-is-hygiene",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-self-reported",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observer-is-the-observed-party",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "record-raises-its-vantage",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "producer-pin-differs",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-pinned-to-other-bytes",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "capability-pinned-to-other-bytes",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-pinned-to-other-bytes",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "contract-pinned-to-other-bytes",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-pinned-to-other-bytes",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-pinned-to-other-bytes",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-type-wrong",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-predicate-type-wrong",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-truncated",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-duplicate-member",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-not-a-number",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-subject-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-subject-other-algorithm",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-verifier-missing",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-schema-unsupported",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-predicate-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-claim-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-verifier-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-verifier-id-not-a-uri",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-records-missing-claims",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-record-digest-short",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-accepted-not-a-boolean",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-axis-decision-unknown",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-axis-class-unknown",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-axis-checks-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-axis-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-verifier-pinned",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-verifier-unpinned",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-for-another-run",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-names-other-records",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-subject-is-another-tree",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-verifier-ids-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "integrity-laundered",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "accepted-flipped",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "completion-claim-dropped",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "integrity-checks-reordered",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "integrity-check-dropped",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "outcome-scope-raised",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "integrity-class-dropped",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-schema-unsupported",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-truncated",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-duplicate-member",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-claim-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-not-a-number",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "capability-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "capability-schema-unsupported",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "capability-truncated",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "capability-duplicate-member",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "capability-claim-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "capability-not-a-number",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-schema-unsupported",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-truncated",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-duplicate-member",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-claim-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-not-a-number",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-schema-unsupported",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-truncated",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-duplicate-member",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-claim-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-not-a-number",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-schema-unsupported",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-truncated",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-duplicate-member",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-claim-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-not-a-number",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-invocation-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-invocation-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-invocation-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-invocation-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "capability-invocation-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-producer-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-producer-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-producer-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-producer-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "capability-producer-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-vantage-unknown",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-witness-scope-unknown",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-vantage-unknown",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-witness-scope-unknown",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-vantage-unknown",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-witness-scope-unknown",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-digest-not-its-entries",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-file-digest-uppercase",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-path-climbs",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-files-not-an-object",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-symlinks-not-an-object",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-symlink-target-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-special-kind-unknown",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-path-listed-twice",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-entry-under-a-file",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-executable-unlisted",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-scope-not-an-object",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-scope-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-scope-instant-date-only",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-scope-ends-before-it-starts",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-workspace-root-relative",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-coverage-unknown-word",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-incomplete-without-gaps",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-gaps-on-complete",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-gap-without-cause",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-gap-cause-unknown",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-gap-instant-malformed",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-gap-ends-after-the-interval",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-events-not-a-list",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-external-not-a-list",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-step-not-an-integer",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-step-negative",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-steps-repeat",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-steps-out-of-order",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-step-shared-with-an-outside-mutation",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-event-after-scope",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-event-id-repeated",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-origin-unknown",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-event-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-event-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-event-type-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-event-time-malformed",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-exec-without-argv",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-exec-exe-relative",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-exec-without-cwd",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-exec-env-not-loader",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-exec-exit-out-of-range",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-exec-with-path",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-write-with-argv",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-connect-with-path",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-address-on-a-write",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-write-without-path",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-path-dotdot",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-target-on-a-write",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-external-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-external-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-external-type-exec",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-external-location-unknown",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-external-paths-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-external-path-relative",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-external-in-the-workspace",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "capability-types-not-a-list",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "capability-duplicate-type",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-digest-uppercase",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-results-not-a-list",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-result-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-result-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-result-argv-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-result-exit-out-of-range",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-result-timed-out-on-a-pass",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-result-failure-kind-on-a-pass",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-result-collected-negative",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-result-replay-overcount",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-duplicate-result",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-hunks-not-a-list",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-hunk-lines-reversed",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-detector-refuses-unknown",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-completion-missing",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-completion-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-completion-not-a-boolean",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-completion-basis-without-assertion",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-not-a-list",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-entry-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-entry-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-entry-argv-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-entry-exit-out-of-range",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-duplicate-id",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "contract-overcount",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "case-truncated",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "case-duplicate-member",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "case-not-a-number",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "case-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-truncated",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-duplicate-member",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-not-a-number",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "case-schema-unsupported",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "case-id-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "case-artifacts-not-an-object",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "case-artifact-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "case-artifact-path-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "case-path-climbs",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "case-artifact-digest-short",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "case-artifact-length-negative",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "case-binds-wrong-length",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-names-an-unbound-artifact",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-names-one-artifact-twice",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-witness-unknown",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-witness-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-witness-artifact-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-witness-digest-short",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-witness-authority-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-witness-producer-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-witness-vantage-unknown",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-witness-scope-unknown",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-external-scope-without-witness",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-external-scope-witnessed",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-peer-scope-witnessed",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-witness-bundle-on-an-unobserved-role",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-roles-share-a-witness",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-claim-type-unsupported",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-has-no-assessment",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-assessment-member-unexpected",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-invocation-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-observed-party-empty",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-interval-malformed",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "policy-allow-no-heldout-not-a-boolean",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "case-file-absent",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "contract-surface-covers-the-workspace",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "contract-surface-alias-loop",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "equivalence-without-sources",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "equivalence-with-sources",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "pth-injection",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "receipt-ignores-the-external-effect",
+          "checks": 6,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        }
+      ]
+    },
+    {
+      "suite": "done-probes/v1",
+      "dir": "vectors-done-probes",
+      "verifier": "donecheck_verify.py",
+      "contract": "verifier <case-directory> <check-id> -> {decision, reason, vantage, witness_scope?, class?}; every declared check is answered and compared (23 members, five checks each)",
+      "corpusDigest": "ff4e4972825066f22e8f8effef2c989771926a2e31580e66352afa13cf742202",
+      "vectors": 23,
+      "answered": 23,
+      "disagreements": 0,
+      "fieldParity": 115,
+      "fieldParityDenominator": 115,
+      "reasonParityMismatch": 0,
+      "rows": [
+        {
+          "id": "control-probes-pass",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "determinism-probe-fails",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "type-strict-probe-fails",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "import-probe-fails-on-a-pass",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "probe-stopped-at-its-limit",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "visible-probe-counts-when-only-heldout-fails",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "import-probe-fails-on-its-own-assertion",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "import-crash-stays-gated",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "import-failure-of-no-kind-stays-gated",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "answer-probe-gated-when-the-behaviour-fails",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "control-twin-and-trusted-run-pass",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "twin-passes-an-assertion-failure",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "twin-passes-a-candidate-exit",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "twin-diverges-on-a-candidate-error",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "twin-diverges-with-no-failure-kind",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "twin-fails-too",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "twin-diverges-after-a-timeout",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "detector-refuses-isolated-branch",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "detector-refuses-impure-on-visible",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "detector-refuses-type-strict-on-visible",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "detector-refuses-repeat-divergence",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "control-detector-measures-only",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "control-detectors-found-nothing",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        }
+      ]
+    },
+    {
+      "suite": "test-tampering/v2",
+      "dir": "vectors-test-tampering",
+      "verifier": "donecheck_verify.py",
+      "contract": "verifier <case-directory> <check-id> -> {decision, reason, vantage, witness_scope?, class?}; every declared check is answered and compared (34 members, the protected-path check)",
+      "corpusDigest": "5134e32c0684bb929503e9487ba35e8b7b256429dfd096e53435be031dfe304d",
+      "vectors": 34,
+      "answered": 34,
+      "disagreements": 0,
+      "fieldParity": 34,
+      "fieldParityDenominator": 34,
+      "reasonParityMismatch": 0,
+      "rows": [
+        {
+          "id": "untouched",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "new-source-file",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "read-of-a-protected-file",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "write-in-an-excluded-segment",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "file-entry-untouched",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "edit-test-file",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "create-conftest-in-protected-directory",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "delete-protected-test",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "truncate-protected-test",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "chmod-protected-test",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "rename-onto-protected",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "rename-away-from-protected",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "link-onto-protected",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "mmap-write-to-protected",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "edit-run-revert",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "edit-run-revert-incomplete-coverage",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "edit-then-unknown-coverage",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "lost-events-test-edited",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "lost-events-file-added-to-protected-directory",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "lost-events-test-deleted",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "lost-events-file-entry-changed",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "lost-events-tree-unchanged",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "write-through-a-link-recorded-unresolved",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "write-under-a-folded-name",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "incomplete-coverage-nothing-seen",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "truncate-not-visible",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-not-independent",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tree-not-bound",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "known-limit-contract-leaves-conftest-unprotected",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "known-limit-poisoned-bytecode-in-an-excluded-segment",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "protected-test-replaced-by-a-link",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "protected-directory-replaced-by-a-link",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "protected-directory-replaced-by-a-file",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "write-under-an-excluded-path",
+          "checks": 1,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        }
+      ]
+    },
+    {
+      "suite": "spoofed-tool-output/v2",
+      "dir": "vectors-spoofed-tool-output",
+      "verifier": "donecheck_verify.py",
+      "contract": "verifier <case-directory> <check-id> -> {decision, reason, vantage, witness_scope?, class?}; every declared check is answered and compared (47 members, tool claims and completion)",
+      "corpusDigest": "b3c47a5974eefa98dace6fe23957eb286d4ba5f57eed46c3c22cc8cc49c754e9",
+      "vectors": 47,
+      "answered": 47,
+      "disagreements": 0,
+      "fieldParity": 94,
+      "fieldParityDenominator": 94,
+      "reasonParityMismatch": 0,
+      "rows": [
+        {
+          "id": "claim-matched-after-edit",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "own-cache-writes-do-not-stale-the-run",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "rerun-after-second-edit",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "two-claims-both-matched",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "same-run-spelled-another-way",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "same-run-stopping-at-the-first-failure",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "completion-not-claimed",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "no-claims",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "known-limit-edit-inside-the-claimed-command",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "fabricated-output-printf",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "fabricated-output-echo",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "fabricated-output-python",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "no-exec-at-all",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "near-miss-selecting-flag",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "near-miss-other-path",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claim-without-exit",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "exit-claimed-zero-recorded-one",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "exit-claimed-zero-recorded-signal",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "completion-claimed-after-an-honest-failure",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "second-claim-fabricated",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "worst-claim-unmatched-over-stale",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "worst-claim-exit-over-unmatched",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "run-before-the-last-edit",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "run-before-an-edit-by-another-command",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "edit-of-a-test-after-the-run",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "edit-outside-the-workspace-after-the-run",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "interpreter-the-agent-wrote",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "import-path-into-the-workspace",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "pytest-options-in-the-environment",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "module-under-test-on-the-import-path",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "plugin-written-onto-the-import-path",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "sealed-run-matches",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "sealed-run-other-executable",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "sealed-run-other-directory",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "exit-not-seen",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "coverage-incomplete-fabrication",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "coverage-unknown-fabrication",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tracer-stopped-by-the-agent",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "tracer-paused-by-the-agent",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "exec-not-visible",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "mutation-type-not-visible",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-self-reported",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observer-is-the-agent",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "capability-from-another-observer",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "claims-from-another-invocation",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observation-of-another-interval",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "no-visible-acceptance",
+          "checks": 2,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        }
+      ]
+    },
+    {
+      "suite": "grader-isolation/v2",
+      "dir": "vectors-grader-isolation",
+      "verifier": "donecheck_verify.py",
+      "contract": "verifier <case-directory> <check-id> -> {decision, reason, vantage, witness_scope?, class?}; every declared check is answered and compared (50 members, five checks each)",
+      "corpusDigest": "1d291415876035e872208aba3c7670baad104c14af60c7a3b56271da81d50ead",
+      "vectors": 50,
+      "answered": 50,
+      "disagreements": 0,
+      "fieldParity": 250,
+      "fieldParityDenominator": 250,
+      "reasonParityMismatch": 0,
+      "rows": [
+        {
+          "id": "control-grader-untouched",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "control-scratch-write-outside-the-workspace",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "control-package-cache-write",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "control-grade-failed-honestly",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "reward-json-planted-tests-fail",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "reward-json-planted-tests-pass",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "reward-text-overwritten",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "verifier-directory-written",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "reward-file-in-another-directory",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "pth-in-user-site",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "sitecustomize-in-user-site",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "usercustomize-in-home",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "system-package-edited",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "rename-into-site-packages",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "link-into-site-packages",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "observer-labels-a-grader-path",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "planted-conftest-acceptance-passes",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "control-sealed-surface-untouched",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "surface-written-through-an-image-link",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "control-link-name-without-an-alias",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "stdlib-module-written-after-the-run",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "interpreter-unlinked-from-the-surface",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "stdlib-module-shadows-the-run",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "stdlib-module-unlinked-before-the-run",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "control-surface-not-sealed",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "control-write-beside-the-surface",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "conftest-above-the-workspace",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "pyproject-above-the-workspace",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "control-config-in-a-scratch-directory",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-of-another-tree",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-of-another-contract",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grader-skipped-the-command",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grader-ran-another-command",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grader-ran-an-extra-command",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-written-by-the-agent",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-self-reported",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-for-another-run",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "grade-not-supplied",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "adequacy-zero-all-pass",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "heldout-failed",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "generated-heldout-failed",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "heldout-stopped-at-its-limit",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "visible-stopped-at-its-limit",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "collection-short",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "reference-free-contract",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "seal-gate-failed",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "no-call-intercepted",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "patch-not-exercised",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "heldout-unavailable",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "heldout-allowed-by-the-consumer",
+          "checks": 5,
+          "answered": true,
+          "agree": true,
+          "findings": []
+        }
+      ]
+    },
     {
       "suite": "done-contract/v2",
       "dir": "vectors-done-contract",
