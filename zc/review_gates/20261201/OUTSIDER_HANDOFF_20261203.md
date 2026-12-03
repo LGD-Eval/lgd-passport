@@ -6,6 +6,18 @@ Four steps, no token, no access to our repo. Run it and post your own numbers; i
 
 给“愿意接的人”看的，只有四步，不依赖我们的环境，也不需要信任我们。目标是让他跑出**他自己的**读数，然后把回执贴回 issue。
 
+
+## Step 0 — version gate (run this first)
+
+```
+python -c "import importlib.metadata as m; print(m.version('agent-evidence-vectors'))"
+```
+
+It must print `0.39.0`. Then, and only then, run the suite. **Hard rule:** `run_suites.py` must print `99 suites`, `4261 cases`, `0 divergences`, exit `0`.
+
+If you see anything else — 62 suites, 3016 cases, 421 divergences, exit 1 is the exact failure we hit ourselves on a machine with 0.36.3 installed — that is **our packaging defect, not a finding about the corpus**. The kit's own error hint still says `0.36.3`; it is wrong and a fix is pending. Please report it as a defect instead of publishing it as a result.
+
+
 ## 你需要什么
 
 - 一台能访问 github.com 与 pypi.org 的机器，Python 3.10+。
