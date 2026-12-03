@@ -1291,7 +1291,40 @@ def run_donecheck(spec, root):
             "reasonParityMismatch": 0, "rows": rows}
 
 
+def run_acs(spec, root):
+    """Every member of the ACS negative-conformance suite is one request and one
+    expected judgement: a verdict drawn from {allow, deny, unmeasurable}, and for a
+    denial a registered wire code. The code is compared for both name and value."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows, code_ok, code_total = [], 0, 0
+    for vec in man["vectors"]:
+        path = vec.get("file") or vec.get("path")
+        want = vec["expected"]
+        body, code, err = call([spec["verifier"], os.path.join(d, path)])
+        got = body if isinstance(body, dict) else {}
+        ok = got.get("verdict") == want.get("verdict")
+        if want.get("code"):
+            code_total += 1
+            same = got.get("code") == want.get("code") and got.get("codeValue") == want.get("codeValue")
+            code_ok += same
+            ok = ok and same
+        else:
+            ok = ok and got.get("code") is None
+        findings = [] if ok else ["%s: got %r want %r" % (vec["id"], got, want)]
+        rows.append({"id": vec["id"], "answered": True, "agree": ok, "findings": findings})
+    return {"suite": man["suite"], "dir": spec["dir"], "verifier": spec["verifier"],
+            "contract": spec.get("contract"), "corpusDigest": man.get("corpusDigest"),
+            "vectors": len(rows), "answered": len(rows),
+            "disagreements": sum(1 for r in rows if not r["agree"]),
+            "codeParity": code_ok, "codeParityDenominator": code_total,
+            "reasonParityMismatch": 0, "rows": rows}
+
+
 SPECS = [
+    {"dir": "vectors-acs-core", "suite": "acs-core-negative-conformance",
+     "verifier": "acs_verify.py", "style": "members", "runner": "acs",
+     "contract": "verifier <member.json> -> {verdict, code, codeValue}; verdict compared for every member, code and codeValue for every denial (144 members, 20 families)"},
     {"dir": "vectors-done-receipt", "suite": "done-receipt/v2",
      "verifier": "donecheck_verify.py", "style": "dir", "runner": "donecheck",
      "contract": "verifier <case-directory> <check-id> -> {decision, reason, vantage, witness_scope?, class?, receipt_valid?, accepted?}; five checks and the receipt derived over them, every declared answer compared (227 members)"},
@@ -1517,7 +1550,7 @@ def main():
               "recorded": run_recorded, "audit": run_audit, "decision": run_decision,
               "contract": run_contract, "binding": run_binding, "restart": run_restart, "containment": run_containment,
               "refund": run_refund, "dlist": run_dlist, "observed": run_observed, "w3c": run_w3c, "aigen": run_aigen, "anchors": run_anchors, "ietf": run_ietf, "mrp": run_mrp, "aci": run_aci, "admission": run_admission, "aee": run_aee,
-              "aia": run_aia, "a2a": run_a2a, "scitt": run_scitt, "donecontract": run_donecontract, "donecheck": run_donecheck}.get(spec["runner"], run_simple)
+              "aia": run_aia, "a2a": run_a2a, "scitt": run_scitt, "donecontract": run_donecontract, "donecheck": run_donecheck, "acs": run_acs}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six

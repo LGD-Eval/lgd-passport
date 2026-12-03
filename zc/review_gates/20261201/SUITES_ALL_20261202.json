@@ -5,13 +5,892 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 60,
+  "suites_run": 61,
   "totals": {
-    "vectors": 2848,
-    "answered": 2848,
+    "vectors": 2992,
+    "answered": 2992,
     "disagreements": 0
   },
   "results": [
+    {
+      "suite": "acs-core-negative-conformance",
+      "dir": "vectors-acs-core",
+      "verifier": "acs_verify.py",
+      "contract": "verifier <member.json> -> {verdict, code, codeValue}; verdict compared for every member, code and codeValue for every denial (144 members, 20 families)",
+      "corpusDigest": "aa6859a34ffcf42a7600657b86bfbf7b9e8651f58344af33dafaeb493c281d0a",
+      "vectors": 144,
+      "answered": 144,
+      "disagreements": 0,
+      "codeParity": 26,
+      "codeParityDenominator": 26,
+      "reasonParityMismatch": 0,
+      "rows": [
+        {
+          "id": "v0035b4504ed79b9d",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v0118a9be95bc651c",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v0577dc8ccd4d7e47",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v05935d4e2d816888",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v07180a3ca8f10123",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v09451dcf233c2115",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v0c6dcb9ff13af3c9",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v0d2892bb1e77fcb0",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v0e1b9d0f75f54e9c",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v0e394a2a77fc7e8d",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v100f74962fbb8b94",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v102e75a9ba9db495",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v10351021bf6e46b1",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v11f9eb2783c2e375",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v13ec89c059e7e71d",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v142a717729cabcc7",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v1449cddb48f82d09",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v1bf79e310bf7ab30",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v1ce4aeb611285368",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v1e4a323dafeda46e",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v204003ad3a0dcacb",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v20dead38ddd9ae2a",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v25f01d8fe1e91bf5",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v28a228c72a0a72e8",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v2aa5e37455fda245",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v2d172bf817c9b0ca",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v317a035acc0101c3",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v31ce9cd718b96f51",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v34a0f1903d69dbc1",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v352a1fe095822cb9",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v352dbb9b4c521a26",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v36627efbb93cdb48",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v37ab95af193da84e",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v3a740f95d71db4bb",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v3c03d4e4ce213e9c",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v3e946bcfde26bbe2",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v412653087b92cb07",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v43ef9dfd999c84e8",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v448a61c91554a125",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v470cf0c2707b2987",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v47ac76a1803fdb29",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v47fe406faef9af58",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v4cfeaa01784088e3",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v4f1f941aca13438d",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v4f2144a08f62c639",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v52d6a327464b38ca",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v5341fdd5169de461",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v55187b175296fcc8",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v57106f0a71dd1d62",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v573876edff0016da",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v5855843136b72a87",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v58b380041d50cb9a",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v5c3813f48b81ccf3",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v5d50c302e4834fad",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v650e4e7924e597b8",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v661266c5c87cb206",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v663664f03dec5517",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v667232917ce85547",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v676ce54e23de4b38",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v699f3f41215849ca",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v6b9826ebb2401bb8",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v6c7d02933d0845ab",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v71d1f3d3c1c2107f",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v71d2a298de4428f3",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v78927805373a6c06",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v7b0b32fb369136c1",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v7cdac6c8af6db2fe",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v7d14727c84d2020d",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v804dfd8ecd7da169",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v80af4427990f6034",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v82b6d110b4d68e7c",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v83363b5d7f051859",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v8557c978bf12ca55",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v85f225380d40f147",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v88176a8db9aee0c7",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v89ea07928daff608",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v8a5f343c721f2f14",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v8b8bb4f181c906e6",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v8d6218889aeda7c7",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v8f6f24211861584a",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v911a0022574698eb",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v934c6c4f64dc3142",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v93c6cced4a3b9f13",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v942ce3819be57a7d",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v95efcfe1aeba3995",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v98892a47c65b871e",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v98c73932834256a4",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v9c3c0467f619607e",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "v9d271115ecc2144a",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "va00ef569d09bf7d5",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "va200b64093301e14",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "va216214d32d8d5f7",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "va26320f07c64f16d",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "va2b212fbc0966f59",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "va2fea96983583972",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "va3cc0f12ae4e8a35",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "va6d6e952d417c5a1",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "va8eebd3334b97257",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vabdcee4722b26a44",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vac8eb35a1249aefc",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vae2037ee96435463",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vb10df32610db1173",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vb2374eaafd283548",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vb327029d05966b58",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vb87b86b4930665ca",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vbd5dc2450805e76b",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vbf0b0f4b67a00b59",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vc0ee2db9cf47e0c1",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vc1100bbd3f8f6a5f",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vc190a6c639182d4e",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vc1e9581730d60b8e",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vc292f5a9ed89dacd",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vc333473269d1b3a9",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vc38320dadcd56b7f",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vc540b5eb806ea07c",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vc5e61899449daf41",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vc8ce2001e9dd7d34",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vc8e379465f4a677b",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vc97666f6b2388930",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vcfbc617d0218ad1a",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vd4d655cdc5da676f",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vd4df6378ea74234d",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vd5116e55bb3e8050",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vd57793caa251dec6",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vd67cd207a4eb6798",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vdce9b2950ad74fc4",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vdddfe7d991c3f2cc",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vdea95625fa2056cf",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "ve0b07adbd63ede48",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "ve4913ae6f9a72e29",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "ve69abbaf514cc33f",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "ve7274cd800b89ef2",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vee03180733ac4538",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "veed45c58b4e3a95b",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vef655ce2a45f618b",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vf0317aa29d78b3c1",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vf08f4493cfae6ceb",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vf3679e6ac60fd250",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vf53a8639739cf0ca",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vf7ace2bd183ec0bf",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vf80a81054d3f0862",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vfacb1e4dabfd1d80",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vfcab242ddb38d018",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        },
+        {
+          "id": "vff6b4d46f470f2ad",
+          "answered": true,
+          "agree": true,
+          "findings": []
+        }
+      ]
+    },
     {
       "suite": "done-receipt/v2",
       "dir": "vectors-done-receipt",
