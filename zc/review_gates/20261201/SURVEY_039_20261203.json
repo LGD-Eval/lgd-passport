@@ -11,9 +11,10 @@
   "status-receipt-binding/v1": "statusreceipt_verify.py",
   "print-witness/v1": "printwitness_verify.py",
   "delegation-chain/v1": "delegationchain_verify.py",
-  "key-revocation-list/v1": "keyrevocation_verify.py"
+  "key-revocation-list/v1": "keyrevocation_verify.py",
+  "revocation-list/v1": "revocationlist_verify.py"
  },
- "covered_cases": 106,
+ "covered_cases": 193,
  "details": [
   {
    "dir": "vectors-acs-decision-record",
