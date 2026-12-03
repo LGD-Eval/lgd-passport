@@ -1,5 +1,8 @@
 # lgd-passport — come and break it
 
+> **RETRACTED 2026-12-04: the "99 suites / 4,261 vectors / 0 disagreements" reading below is withdrawn.**
+> The package ships 98 suite directories and the published runner covers 62; the only reproducible reading is **62 suites / 3,249 vectors / 1 disagreement** (a corpus contradiction between CS54 and CS55).
+> See `CORRECTION_20261204_RETRACT_99.md` and `RUN_62SPECS_20261204_v7.json`.
 An offline verifier and a negative-control vector set for **agent passports**, delegation chains and RFC 9421 signed requests. Two independent implementations (Python and Node, no shared code) that must agree, byte for byte.
 
 The whole point is not that it passes. The point is that **every rejection happens for the stated reason**, and each rejection carries a stable error code — so a negative that fails because the signature is junk is counted as a failure, not as coverage.
