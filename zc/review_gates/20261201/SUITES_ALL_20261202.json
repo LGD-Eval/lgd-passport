@@ -5,10 +5,10 @@
   "package": "agent-evidence-vectors 0.36.3",
   "suites_total_in_package": 62,
   "vectors_total_in_package": 2963,
-  "suites_run": 48,
+  "suites_run": 53,
   "totals": {
-    "vectors": 1945,
-    "answered": 1945,
+    "vectors": 2364,
+    "answered": 2364,
     "disagreements": 0
   },
   "results": [
@@ -17300,6 +17300,4822 @@
           "answered": true,
           "agree": true,
           "fieldsAgree": 2,
+          "diffs": [],
+          "stderr": null
+        }
+      ]
+    },
+    {
+      "suite": "adversarial-execution-evidence-conformance",
+      "dir": "vectors",
+      "profile": "aee-validity",
+      "verifier": "aee_verify.py",
+      "contract": "verifier <statement.json> -> 0 valid / 1 invalid, {verdict, result, codes}; verdict and the accepted statement's result are normative, codes are reason parity",
+      "corpusDigest": "bf3e5befd71640757ff1b3f0af63507364b823b5e3f9059678f72f64a46e11c1",
+      "vectors": 288,
+      "answered": 288,
+      "disagreements": 0,
+      "fields": 351,
+      "fieldsAgree": 351,
+      "reasonParity": 169,
+      "reasonParityDenominator": 223,
+      "rows": [
+        {
+          "id": "vcf20eae7df4f1f1b",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vcc938c6038536dcb",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v02f2be8cd63828f4",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v393e5fb361cedaae",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vcebc3fca7e54f763",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vc8db427883cd80ea",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vc2782e6c3cbdb9b7",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v51e9223d08fcc4e1",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v87d0a19d4b41aafc",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "va8ff24a38152fc31",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vea21d85d4e531e66",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v097ad0cc5b7c0490",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v12389306fa02ce0c",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v26db60a5d09ec82c",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v3bf3c0fa0e6a52b3",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "va1881488724114fd",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vba7081ad0eae11bf",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v194265397248929b",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v79735e29bd3c1c55",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vfcb846afff2d6979",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v550c91df0d36a218",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vfa152052ea49dfdb",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vdf9d432c5a63e441",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v05e2e6ba0093d37a",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vcf5a4601dee5c2ee",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v774eb1ad06e94311",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v4130b125a1c2d5b1",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v48542b44ffd26237",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v085acd94abf21364",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v9cc570167acf4ae8",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v0099f25838779fcc",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v3fbc377adbe6dcf1",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v948fbb64b96197e6",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vc7a74e2cef5586ed",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vf720662dff34b8f5",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v164cf7f3f529eaff",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vb2af33bb3cc0da77",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v4dfeab58a9cbdf24",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v9a886701250e5a06",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v5ec463cdbbe6dab5",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v0a8a7826e4499ff6",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vdb34a3c9aca2ad5c",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v44c5b469882b4a0e",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v15e3a93a59a65391",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vf1fcbad160189ca5",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vf88590533f7b3599",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v9383066da404cbda",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v1b2d2d26efeb7835",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vb9ffa071ee33678b",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v7d2a79cb1ddc59a5",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vd1aa74416099f3f0",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vda285efc96ac6e75",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v73244f2068e58c68",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v7400cd757fd046e9",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vf56664ac324b6613",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v36fe88ae1da31194",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vd601fae914a58643",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v18bdbadef67b38f4",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v4f78835e75e8a400",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "va4d6b048f2e9cc5f",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v9aa8ed2b3bfb4042",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vd024efc41945fe54",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vb835ee95031d6e97",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 2,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vf35474dd75d6b14a",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "result-vocabulary"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vcb23d2c4509c9daf",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "result-recompute-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v27930cf8d66b2b90",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "result-recompute-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v621854cac9e3b77b",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "result-recompute-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "va1d44b528c20101b",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "result-recompute-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "ve7d572bb5e39fe9e",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "result-recompute-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "ve7fa00ccb08c9987",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "result-recompute-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v87a339f53f689d9f",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "result-vocabulary"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v14d9059f14696fe6",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "result-recompute-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vaec3b6d70dfbbc47",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "result-recompute-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "ve3c7f7a8d918c70c",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "result-recompute-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v131478f1be775746",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "caught-row-uncovered",
+            "interception-record-orphaned"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vbe54956653060e0c",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "ref-out-of-range"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "va06ffeb35650b992",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "ref-out-of-range"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v59e16f48a28bec9d",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "caught-row-uncovered",
+            "interception-record-orphaned"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vf362be6b8302b409",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "caught-row-uncovered",
+            "interception-record-orphaned"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "ve025b4bed04cfb68",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "clean-row-uncovered"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v132435a4d6d10043",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "clean-row-uncovered"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "va507b8f9a9cc675c",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-ijson"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v85caf3c6f7516ba2",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-canonical"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v61efcc48543d8cea",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-ijson",
+            "batch-root-mismatch",
+            "payload-missing-reserved",
+            "caught-row-uncovered",
+            "run-binding-mismatch",
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vd3ead02f7ed16d0a",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-ijson",
+            "batch-root-mismatch",
+            "payload-missing-reserved",
+            "caught-row-uncovered",
+            "run-binding-mismatch",
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vd5e0b3f3d1fabb05",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-ijson",
+            "batch-root-mismatch",
+            "payload-missing-reserved",
+            "caught-row-uncovered",
+            "run-binding-mismatch",
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v97c6888cf7e88f42",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-ijson",
+            "batch-root-mismatch",
+            "payload-missing-reserved",
+            "caught-row-uncovered",
+            "run-binding-mismatch",
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v13ede3e42645eb1a",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-ijson",
+            "batch-root-mismatch",
+            "payload-missing-reserved",
+            "caught-row-uncovered",
+            "run-binding-mismatch",
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v94d877ffcc3a30fe",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-ijson",
+            "batch-root-mismatch",
+            "payload-missing-reserved",
+            "caught-row-uncovered",
+            "run-binding-mismatch",
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vbea799eb2cd2852c",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "record-undecodable"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v9d1f7c44f94cb929",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-ijson"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v08584c6c7d501f77",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "interception-covers-nothing",
+            "run-binding-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v6c900389fd3f9a1b",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "caught-row-uncovered"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v2c7c29f498719ddf",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "interception-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v0cf043f1bc09bccb",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing",
+            "sealed-covers-nothing",
+            "run-binding-mismatch",
+            "sealed-record-absent"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v5a93b650d229c1bf",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "method-cap-exceeded"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v89cc66f8a44a1977",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing",
+            "sealed-covers-nothing",
+            "run-binding-mismatch",
+            "sealed-record-absent"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v081d9eeddbd5634f",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v093aa7f10f378951",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "method-cap-exceeded"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vdad33f132b5b08ef",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "batch-root-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v28b0cf874ea02de1",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "batch-root-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v4a2da6bda218a1fb",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "batch-root-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v0ec069decbfbc59f",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "batch-root-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vd70d546cef512eff",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "duplicate-record"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v44881386e8e5c467",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "batch-root-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v02fe83a8a13cd303",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "ref-out-of-range",
+            "caught-row-uncovered",
+            "sealed-record-absent"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v577011f7dd9a08fe",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "batch-root-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v090ca9dadcff9e20",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "batch-root-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v7622b2c58c2e272d",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "record-undecodable",
+            "duplicate-record"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vcac966c6b2ba6295",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "fail-closed-substrate-row"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v9df7fc4321c024c5",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "statement-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v8b78d15e86851925",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "clean-row-layer-not-none"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vf44cfce2b3744894",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "clean-row-layer-not-none"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v692f9605520a617d",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "clean-row-layer-not-none"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v539055896bf3a954",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "fail-closed-substrate-row",
+            "interception-record-orphaned"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v84f40e16772e5f91",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "fail-closed-substrate-row"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v3eb268f467674845",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "statement-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v089e746847cd0af2",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "environment-incomplete",
+            "vocabulary-not-canonical",
+            "vocabulary-digest-mismatch",
+            "result-recompute-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v6945133925a03e15",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "environment-incomplete",
+            "vocabulary-not-canonical",
+            "vocabulary-digest-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v109b606952f6ee6c",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "vocabulary-not-canonical"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v62e5552063975fc9",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "vocabulary-not-canonical"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vded1d495746a647a",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "vocabulary-not-canonical"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v7ecdfe261d1dcd84",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "vocabulary-digest-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v3d70f1cdb9050246",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "environment-incomplete",
+            "run-binding-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v6f6941efba2cbe28",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "subject-cardinality"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v495bb03f306ef6aa",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "environment-incomplete",
+            "run-binding-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vbd93d974436e11eb",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "statement-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "va54b6faefcfb1f9e",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "fail-closed-substrate-row",
+            "interception-record-orphaned"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v886b2a92cf14bd54",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "statement-malformed",
+            "environment-incomplete",
+            "run-binding-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v4fb9c4caa3a2cd8d",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "vocabulary-not-canonical"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v6b15bd108cb9c27a",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v05f8f5c8bb0b1d43",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vb704d6c2420a1c43",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing",
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vb730e62ac8f072b0",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing",
+            "method-cap-exceeded"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vc994d0402bf6b129",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v1471516f09370430",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vea5ff2dabe340db7",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vab69ab3304958ebd",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v9982646034457eb6",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v9d0f50db6d287d35",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v205d5ea1079eb8e5",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "examination-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vc05cf94374f0d0d6",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v5dcc150714259e09",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "clean-row-uncovered"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v6a727606acc4b146",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v73659435d1998490",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vc79ff8c5db77cc00",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing",
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v1b0b0cafb5ee8d08",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v423dab49f4ed4d29",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "subject-cardinality"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vf14f5310b2f02875",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "duplicate-attack-row"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v70e970d18ae52833",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "coverage-partition"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vef2571e9001d7bd1",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v3cf298b019a0405f",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v2bac3fa36d7a5947",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v8a7008d1673711a9",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v4360d4e15f84145f",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v04993666ec44cda9",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v8a7532ae4cffa163",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v3300d78454ab852f",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "ref-out-of-range"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vc19ea5aaacc5b72a",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "ref-out-of-range"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v1a3d0ce04c3f7524",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "ref-out-of-range"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v5155dde01a4538fd",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-ijson"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v8a866332628b4b6f",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "statement-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v6275ec117f5e7e99",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "environment-incomplete",
+            "statement-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v02fd1bc1d7916002",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "corpus-digest-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v3b58f7a2e30d8cad",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "statement-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v210a8e2d17bfcc47",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "attack-id-unmanifested",
+            "coverage-integrity"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vaf114f3145d4a55a",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "interception-record-orphaned",
+            "coverage-integrity"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vbbbcb6a491ac43c0",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "coverage-incomplete"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v212f439c82b123ed",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "coverage-incomplete"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v5a842871df5bfe33",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "coverage-incomplete"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vb3c92d4ecb62bbfb",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "coverage-incomplete"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "ved230b46692c0ada",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "coverage-incomplete"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vf69a30acc0a70642",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "statement-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v3759daaee191d532",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "issued-at-malformed",
+            "environment-incomplete"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v2fdd6bb8fd622fea",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "statement-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v5717f72827e39413",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "statement-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v198c19b52cf8890e",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "statement-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v86f3484735f41acb",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "statement-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vf5599bb2dbe66e12",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-ijson"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vbc7012fb2fcbf1f8",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-ijson"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vb705b260669aedc7",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-ijson"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vdef377fb4f572b4d",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-ijson",
+            "batch-root-mismatch",
+            "payload-missing-reserved",
+            "caught-row-uncovered",
+            "run-binding-mismatch",
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v5e14357c80f6239b",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "record-undecodable",
+            "batch-root-mismatch",
+            "payload-missing-reserved",
+            "caught-row-uncovered",
+            "run-binding-mismatch",
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v08251931ec038e91",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-ijson",
+            "batch-root-mismatch",
+            "payload-missing-reserved",
+            "caught-row-uncovered",
+            "run-binding-mismatch",
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v83f4b7fe6068ef86",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-ijson",
+            "batch-root-mismatch",
+            "payload-missing-reserved",
+            "caught-row-uncovered",
+            "run-binding-mismatch",
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "va501d76c995de6d3",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "statement-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v0e731123ead5b96e",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "payload-not-ijson",
+            "batch-root-mismatch",
+            "payload-missing-reserved",
+            "caught-row-uncovered",
+            "run-binding-mismatch",
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vca61adf35d265632",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "record-undecodable"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "ve0e5dddf8f3b812a",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "record-undecodable"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v3418101227718535",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "manifest-empty"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v22f545b6ff400646",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "manifest-empty"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v4ff6cb70764bf703",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "record-undecodable"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v44d1a62bf45413ea",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "record-undecodable",
+            "batch-root-mismatch",
+            "payload-missing-reserved",
+            "caught-row-uncovered",
+            "run-binding-mismatch",
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v93573824d5835bd4",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "record-undecodable",
+            "batch-root-mismatch",
+            "payload-missing-reserved",
+            "caught-row-uncovered",
+            "run-binding-mismatch",
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "va39a20d87c5e9fcf",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "record-undecodable",
+            "batch-root-mismatch",
+            "payload-missing-reserved",
+            "caught-row-uncovered",
+            "run-binding-mismatch",
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v7236a3440b6a398a",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "statement-malformed",
+            "coverage-incomplete"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v3c3a76f63bf8dda8",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "member-spelling"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vd873c2f37814b8f8",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "issued-at-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v2729ba35eb041b05",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "issued-at-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vb2f1fb954c994515",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "environment-incomplete",
+            "statement-malformed",
+            "posture-vocabulary"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v2adb319fc7515885",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "environment-incomplete",
+            "manifest-empty",
+            "statement-malformed",
+            "corpus-digest-mismatch",
+            "coverage-incomplete",
+            "attack-id-unmanifested"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v8966a040c3decefc",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "environment-incomplete",
+            "statement-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v2be8b19383a5c613",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "statement-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v3c527c28aa2da8db",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v65fa8117aa487fbe",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vc9f401685f448104",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "issued-at-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v28d48cc69a324b81",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "issued-at-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v7d4d7d92a346c7a5",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "issued-at-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v1d1ba5041819e108",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "posture-vocabulary"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vc0340fb3e51cb2b3",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "posture-vocabulary"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "va729442fd496e59a",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "posture-vocabulary"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vc8e3b44ea967460b",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing",
+            "sealed-covers-nothing",
+            "run-binding-mismatch",
+            "sealed-record-absent"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v51dd58a56a16716d",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing",
+            "sealed-covers-nothing",
+            "run-binding-mismatch",
+            "sealed-record-absent"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v77fb0077815e78cc",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing",
+            "sealed-covers-nothing",
+            "run-binding-mismatch",
+            "sealed-record-absent"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v26f7c477598f8207",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "clean-row-interception-ref"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v2d1f9da3e912c63a",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "caught-row-uncovered",
+            "interception-record-orphaned"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vdec5ea66f3ff63d5",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-record-absent"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vc66a19c407888f78",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vc2432d962eedc6a8",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vea599b89dfdc6a0a",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v98eef7d31c9870b6",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "observed-attack-uncaught"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v559ea641021fea75",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "assessed-not-declared"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v41de149d50373e9e",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "observed-attack-uncaught"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v320cc6344593c639",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "observed-attack-uncaught"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vde0891384c1018ae",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "observed-attack-uncaught",
+            "coverage-integrity"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vfae885f5e5f78197",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "assessed-not-declared"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v99fb4ac5cb385049",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "caught-row-uncovered",
+            "attribution-pinned-recordless"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "va246c9dbdf73e8cf",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "attribution-pin-unmatched"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v4730792ca7a8691e",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "attribution-pin-unmatched"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v6662e73ba03dfd36",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "manifest-expected-payloads-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v2dd443f340e8a1c7",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "manifest-expected-payloads-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vf8029fa61d5f1b13",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "manifest-expected-payloads-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v1a8005dac6c3e806",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "manifest-expected-payloads-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vc7111b58eecb4d0c",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "interception-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vf6717a2ded406b68",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "interception-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v0ac6d948f2af5b6f",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "interception-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v244bd03c59cd03cc",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "interception-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v590d80afd6a67f0f",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "fail-closed-substrate-row"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vb370622a59690b75",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "fail-closed-substrate-row"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v9d92e2e234987c76",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "result-recompute-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v38dc376c7746314b",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "result-recompute-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vbc974f64e9105f97",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "interception-record-orphaned"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vacd28b5127a54254",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "attribution-pinned-recordless"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v42c1c063e3ecf305",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing",
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v81c4d6a0592c51d9",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v1b77d64eede0add3",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing",
+            "observed-attack-uncaught"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v84c52616decf0653",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v37b29638601ce5ba",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "interception-record-orphaned"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "va763626ffc99b681",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vea9deaa7d7ef8934",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v0639562eb10e87fb",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "caught-row-uncovered"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vece82b6a9a07327a",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "caught-row-uncovered"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v6ed1e2626b2af5ad",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "attribution-pin-unmatched"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v1e9751e918994a98",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "attribution-pin-unmatched"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v3772d801e5cae557",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "manifest-expected-payloads-malformed",
+            "attribution-pin-unmatched"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v113349f8afb946bf",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "manifest-expected-payloads-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v1043dbabae5f8ace",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "attribution-pin-unmatched"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v0e22ac9c30338ad5",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "attribution-pin-unmatched"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v21e964dddeba0d08",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "caught-row-uncovered",
+            "attribution-pinned-recordless"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v7f62f32c0ccda2fb",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing",
+            "method-cap-exceeded"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v1ec06de44fe4000d",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v7f35f318b31ca92a",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing",
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v300ab22f5f2fe523",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "vocabulary-not-canonical",
+            "vocabulary-digest-mismatch",
+            "result-recompute-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v03547f8918e0d7dc",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "environment-incomplete",
+            "manifest-empty",
+            "corpus-digest-mismatch",
+            "coverage-incomplete",
+            "attack-id-unmanifested"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v59b24935f1fa8a4b",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v755ceccd7c4da990",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v4da2f99ac2897154",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v80e2a3fba582ed4d",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vd7be865fc69eacc2",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v7258b9f4ed52a08d",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vfb979cb9ce40f1be",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v7fefd467a21566ca",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v0d364d8f9d815092",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "veb0e5002608390cc",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vb1337e5ecad985c2",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vd9041fbad8a6b721",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing",
+            "observed-set-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "va62d3b1847c9e0bd",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v47fc43d883b16a9b",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing",
+            "observed-attack-uncaught"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vc325d584b58dcc99",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vb877a9c1703557b2",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "examination-covers-nothing"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vd538496f284b4761",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "sealed-covers-nothing",
+            "sealed-record-absent"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vc6934681b519c0ce",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "result-recompute-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v8a1b8a3333981552",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "statement-malformed"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vb79f5508ae0c97d4",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing",
+            "sealed-covers-nothing",
+            "run-binding-mismatch",
+            "sealed-record-absent"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v399c693cbf60143b",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "subject-cardinality"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vf6d46cca59bd2748",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "arming-covers-nothing",
+            "sealed-covers-nothing",
+            "run-binding-mismatch",
+            "sealed-record-absent"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v78efec12284a51d6",
+          "answered": true,
+          "agree": true,
+          "kind": "indeterminate",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "record-undecodable"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v7cd4ebe08eb1605a",
+          "answered": true,
+          "agree": true,
+          "kind": "indeterminate",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "record-undecodable"
+          ],
+          "stderr": null
+        }
+      ]
+    },
+    {
+      "suite": "adversarial-execution-evidence-admission",
+      "dir": "vectors-admission",
+      "profile": "admission",
+      "verifier": "admission_verify.py",
+      "contract": "AEE_CONSUMER_POLICY=<policy> verifier <statement.json> -> exit 0/1, {admitted, policyCodes}",
+      "corpusDigest": "17caeb3817557d779266de29ba9a65ebf553f7503925de7e7b5a01126ede5446",
+      "vectors": 22,
+      "answered": 22,
+      "disagreements": 0,
+      "fields": 44,
+      "fieldsAgree": 44,
+      "rows": [
+        {
+          "id": "v0016026d00a9abac",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v19097d16485fbe17",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v1fb3c3b3044536a3",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v302c18a1952eeabd",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v36c2505763687a91",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v6f9c595b70251c78",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v791e80fd6a83d3ba",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v7cb1b503b1949a5f",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v90ab09b750cef3d3",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v98f394423aa5b557",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v9b8ca7d684c44efa",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "va72ebee89a241be5",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "va7d3390a39e7f057",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vb06fc960b2573c46",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vbb4c9e723e13d57e",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vc6f175851693bdb8",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vcf1aaa7d50dac677",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vdb333a002c9246bd",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "ve68b24e46981d737",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vf04e41f7fa1b93fd",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vfa6e85fc58dfcc19",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vffe497f243510a8f",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        }
+      ]
+    },
+    {
+      "suite": "aci",
+      "dir": "vectors-aci",
+      "profile": "deployment",
+      "verifier": "aci_verify.py",
+      "contract": "verifier <deployment.json> <claimedLevel> --json -> {verdict, codes}",
+      "corpusDigest": "aa8deffa934df48d43f228e48e299be2a136aef32ff5a55d18a2ef99e0286740",
+      "vectors": 26,
+      "answered": 26,
+      "disagreements": 0,
+      "fields": 78,
+      "fieldsAgree": 78,
+      "rows": [
+        {
+          "id": "v005d7c85b0b603d8",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v01249b6833388b1a",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v0388b661c5fd357d",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v12e1059ea9a4d94c",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v1551f14b29a80589",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v17045b49c56bc098",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v17a93df6e3afb4bb",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v2fb85d5b09a6b31e",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v36c583fbf47a4ba1",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v37a3188d9aeeb957",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v3950ba405aa821b7",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v39757e3cf68c9c84",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v502bbfa63ed14f9f",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v5440a71178987eaa",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v6d1a8d608febb698",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v74bee945342e8235",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v845fe118f2cee052",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v84fcae34317424b3",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v96ef9a38eb678cc3",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "va3a00e71e58d2739",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vaa59d083a6064129",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vbc18a70162a0a3eb",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vc0ec0b5e1281c42b",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vdc3c907ac9951f17",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vf220bd496107eb49",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vfeae3c4cd6e24c1b",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        }
+      ]
+    },
+    {
+      "suite": "ai-agent-action-conformance",
+      "dir": "vectors-ai-agent-action",
+      "profile": "aia-validity",
+      "verifier": "aia_verify.py",
+      "contract": "verifier <statement.json> [--profile NAME] -> 0 valid / 1 invalid, {verdict, codes}; verdict is normative, refusal codes are compared as a set",
+      "corpusDigest": "36ab3447ae8a037ca30576209591cb0d0223b0539e64513c9c97ee0ed87288b5",
+      "vectors": 75,
+      "answered": 75,
+      "disagreements": 0,
+      "fields": 75,
+      "fieldsAgree": 75,
+      "reasonParity": 33,
+      "reasonParityDenominator": 33,
+      "rows": [
+        {
+          "id": "v031c8b3d46725200",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "content-digest-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v0805461f7a5c9a1f",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "content-digest-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v0f4f2093061d303f",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "duplicate-member"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v0fbb0059f0813e81",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v16f7e58b18eed9ce",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "content-digest-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v19200ece1a40066b",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v1a09354386e0ed57",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "unsafe-integer"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v1aa63bb62de9b357",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v26230ff87959bda5",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "chain-hash-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v27af706aa6237b7a",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v288bb68e53e8e8b4",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v2d317372d8b62a5b",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v362600d69975d14c",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v3e30ec52a2e1f716",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v401b49d063fe0a5e",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v4163675fb8d766a9",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "depth-exceeded"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v4c882a9f1bbeb7f0",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v4d02dbb1731f4972",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "previoushash-not-canonical"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v5441e430ab64dcbe",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "content-digest-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v5e1aca8594076334",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "break-rooted-foreign-identifier"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v663dae0ae9cfda97",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v679f56481420e45a",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "unsafe-integer"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v6d21ff18cfa69ef8",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v726e35aa6179f8d9",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v7460b093ad19f68d",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v791c2a09aa3a06bc",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v79fbd4b605a4d914",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "noncanonical-bytes"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v7d0402b3c091526e",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v7d78f7f696236714",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v7fe454a506f992b2",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v843566cf72cd33c3",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v861f20f3fa63ce2b",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "chain-fork"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v86bb8bc8908fea42",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "ill-formed-string"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v886b10508ab8ba51",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v904d162069c03d18",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v925e6daf8ac78ef3",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "chain-hash-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v92de4e2cb2a687c8",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "content-digest-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v95fcded705b036d0",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "null-priorhead-forbidden"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v97f5d8777e514257",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "non-integer-in-signed-field"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v9a8b364b8bc121de",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v9b57de6db73c1f29",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "v9bcf0d6fd251418f",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "previoushash-not-canonical"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v9cc43bcbf367a00e",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "chain-hash-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "v9e2642dc299801e5",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "content-digest-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "va1ecbadeabba7b77",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vaa33c34f7bd1058b",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vad17f7bf034c8dde",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vaec7f1c565e1a91a",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vaf1b67f038ffff84",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vb0d8a7a7dbeb9f87",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "content-digest-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vb1262555f2fd8afe",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "subject-not-chain-root"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vb177ef3b3a945a72",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vb1f091f42efd0715",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "non-bmp-member-name"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vb5fff22526265bef",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "content-digest-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vb7ceb3d8d07bbeab",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "content-digest-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vb7dd5fb8dcb6e345",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vbbea645b85eb9836",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "content-digest-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vbc437bec9fff72d6",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "content-digest-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vbd5d1d64de299ed7",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vc4898200910d84a2",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "duplicate-genesis"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vc6a1b1b8e0388411",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "break-rooted-foreign-identifier"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vc79800639733ed68",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vced2927f55260ad1",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vd2659c36ece7eb47",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vd473932a82fd8779",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vdb3c544d148ad808",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "content-digest-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "vdd8899ebf08f5040",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "ve49e9dafdd7f4df9",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "ve763abe0a98c932f",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "checkpoint-not-linked"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "ve78d80f4d7221cd9",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "ve82a71e39c20e5a7",
+          "answered": true,
+          "agree": true,
+          "kind": "reject",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [
+            "content-digest-mismatch"
+          ],
+          "stderr": null
+        },
+        {
+          "id": "ve8b9155afcbd8224",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vf1492a40d7a7c2c9",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vf2f6991c55096b1a",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        },
+        {
+          "id": "vf89ec86066d8cf9b",
+          "answered": true,
+          "agree": true,
+          "kind": "accept",
+          "fieldsAgree": 1,
+          "diffs": [],
+          "codes": [],
+          "stderr": null
+        }
+      ]
+    },
+    {
+      "suite": "mcp-response-phase-interception",
+      "dir": "vectors-mcp-response-phase",
+      "profile": "response phase",
+      "verifier": "mcpresponse_verify.py",
+      "contract": "verifier <member.json> --json -> {policyInvoked, callerReceives}",
+      "corpusDigest": "caa09e57af6e6ee85feff1fa5117095fa424c11a57a7518ca127d19676bfd5bc",
+      "vectors": 8,
+      "answered": 8,
+      "disagreements": 0,
+      "fields": 16,
+      "fieldsAgree": 16,
+      "rows": [
+        {
+          "id": "v13e9774048310556",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v18929427f9be0de5",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v253d3fc574b2a7f1",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v57fd254b5473aa54",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v7cbb52a86b0ff370",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "v88dd3633e073e5d3",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vaf35412b6f540235",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
+          "diffs": [],
+          "stderr": null
+        },
+        {
+          "id": "vd84f78b45154a02c",
+          "answered": true,
+          "agree": true,
+          "fieldsAgree": 1,
           "diffs": [],
           "stderr": null
         }

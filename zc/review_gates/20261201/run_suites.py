@@ -42,10 +42,10 @@ def corpus_root() -> str:
     raise SystemExit("corpus not found: pip install agent-evidence-vectors==0.36.3")
 
 
-def call(argv, timeout=120):
+def call(argv, timeout=120, env=None):
     try:
         r = subprocess.run([sys.executable] + argv, cwd=HERE, capture_output=True,
-                           text=True, timeout=timeout)
+                           text=True, timeout=timeout, env=env)
     except subprocess.TimeoutExpired:
         return None, None, "TIMEOUT"
     body = None
@@ -321,6 +321,226 @@ def run_dlist(spec, root):
 
 
 
+
+
+
+
+
+
+def run_aee(spec, root):
+    """Statement validity: verdict is normative, the carried result on an
+    accepted statement is normative, and the refusal codes are the rail's own
+    vocabulary. Code agreement is reported as reason parity and never scored."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows, hits, fields, parity, parity_n = [], 0, 0, 0, 0
+    for vec in man["vectors"]:
+        body, code, err = call([spec["verifier"], os.path.join(d, vec["file"]), "--json"])
+        got = body if isinstance(body, dict) else {}
+        exp = vec["expected"]
+        v_ok = got.get("verdict") == exp["verdict"]
+        r_ok = (exp.get("result") is None) or (got.get("result") == exp["result"])
+        fields += 1 + (1 if exp.get("result") else 0)
+        hits += v_ok + (r_ok if exp.get("result") else 0)
+        if exp.get("codes"):
+            parity_n += 1
+            parity += bool(set(got.get("codes") or []) & set(exp["codes"]))
+        agree = v_ok and r_ok
+        rows.append({"id": vec["id"], "answered": bool(got), "agree": agree,
+                     "kind": vec.get("kind"), "fieldsAgree": v_ok + (r_ok if exp.get("result") else 0),
+                     "diffs": [] if agree else ["%s: verdict %r result %r, expected %r %r"
+                                                % (vec.get("conditions"), got.get("verdict"),
+                                                   got.get("result"), exp["verdict"],
+                                                   exp.get("result"))],
+                     "codes": got.get("codes") or [], "stderr": err if not got else None})
+    return {"suite": man["suite"], "dir": spec["dir"], "profile": "aee-validity",
+            "verifier": spec["verifier"], "contract": spec.get("contract"),
+            "corpusDigest": man.get("corpusDigest"),
+            "vectors": len(rows), "answered": sum(1 for r in rows if r["answered"]),
+            "disagreements": sum(1 for r in rows if not r["agree"]),
+            "fields": fields, "fieldsAgree": hits,
+            "reasonParity": parity, "reasonParityDenominator": parity_n,
+            "rows": rows}
+
+
+def run_a2a(spec, root):
+    """Two targets per vector: the primitive, and the signing input an Agent
+    Card signature covers. Each vector is scored against the target that owns
+    it, so an answer for the wrong target is neither counted nor excused."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows, fields, hits = [], 0, 0
+    for vec in man["vectors"]:
+        vd = json.load(open(os.path.join(d, vec["path"])))
+        grp = os.path.dirname(vec["path"])
+        targets = ["card-signing-input"] + ([] if grp.startswith("a2-") else ["rfc8785"])
+        text = vd.get("input_raw")
+        if text is None:
+            text = json.dumps(vd["input"], ensure_ascii=False)
+        fd, tmp = tempfile.mkstemp(suffix=".json")
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        ok = True
+        got = None
+        for tgt in targets:
+            body, code, err = call([spec["verifier"], tgt, tmp])
+            got = body if isinstance(body, dict) else None
+            if vd["disposition"] == "MUST-ACCEPT":
+                good = bool(got) and got.get("canonical_utf8_hex") == vd["expected"]["canonical_utf8_hex"]
+            elif vd.get("rejecting_clause") == "a2a-spec-8.4.1-rule-3":
+                good = code == 1 or (bool(got) and got.get("canonical_utf8_hex") != text.encode().hex())
+            else:
+                good = code == 1
+            ok = ok and good
+            fields += 1
+            hits += 1 if good else 0
+        os.unlink(tmp)
+        rows.append({"id": vd["id"], "answered": bool(got), "agree": ok, "kind": vd["disposition"],
+                     "fieldsAgree": 1 if ok else 0, "codes": [],
+                     "diffs": [] if ok else ["%s: target %s did not answer" % (vd["id"], targets)],
+                     "stderr": None})
+    return {"suite": man["suite"], "dir": spec["dir"], "profile": "a2a-canonicalization",
+            "verifier": spec["verifier"], "contract": spec.get("contract"),
+            "corpusDigest": man.get("corpusDigest"),
+            "vectors": len(rows), "answered": sum(1 for r in rows if r["answered"]),
+            "disagreements": sum(1 for r in rows if not r["agree"]),
+            "fields": fields, "fieldsAgree": hits,
+            "reasonParity": 0, "reasonParityDenominator": 0,
+            "rows": rows}
+
+
+def run_aia(spec, root):
+    """Action records: verdict is normative, and where the corpus names the
+    refusal code that code is the answer to. The deployment profile travels on
+    the command line; it is a claim by the consumer, not part of the record."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows, fields, hits, parity, parity_n = [], 0, 0, 0, 0
+    for vec in man["vectors"]:
+        argv = [spec["verifier"], os.path.join(d, vec["file"])]
+        if vec.get("profile"):
+            argv += ["--profile", vec["profile"]]
+        body, code, err = call(argv)
+        got = body if isinstance(body, dict) else {}
+        exp = vec["expected"]
+        v_ok = got.get("verdict") == exp["verdict"]
+        fields += 1
+        hits += v_ok
+        if exp.get("codes"):
+            parity_n += 1
+            parity += sorted(got.get("codes") or []) == sorted(exp["codes"])
+        rows.append({"id": vec["id"], "answered": bool(got), "agree": v_ok,
+                     "kind": vec.get("kind"), "fieldsAgree": 1 if v_ok else 0,
+                     "diffs": [] if v_ok else ["%s: verdict %r, expected %r"
+                                                % (vec.get("conditions"), got.get("verdict"), exp["verdict"])],
+                     "codes": got.get("codes") or [], "stderr": err if not got else None})
+    return {"suite": man["suite"], "dir": spec["dir"], "profile": "aia-validity",
+            "verifier": spec["verifier"], "contract": spec.get("contract"),
+            "corpusDigest": man.get("corpusDigest"),
+            "vectors": len(rows), "answered": sum(1 for r in rows if r["answered"]),
+            "disagreements": sum(1 for r in rows if not r["agree"]),
+            "fields": fields, "fieldsAgree": hits,
+            "reasonParity": parity, "reasonParityDenominator": parity_n,
+            "rows": rows}
+
+
+def run_admission(spec, root):
+    """Statement plus consumer policy, answered through the contract's exit
+    status: 0 admitted, 1 not admitted, 2 cannot answer. The policy path travels
+    in AEE_CONSUMER_POLICY, never on the command line."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows, fields, hits = [], 0, 0
+    for vec in man["vectors"]:
+        env = dict(os.environ)
+        env["AEE_CONSUMER_POLICY"] = os.path.join(d, vec["policy"]) if vec.get("policy") else "/nonexistent"
+        body, code, err = call([spec["verifier"], os.path.join(d, vec["file"])], env=env)
+        got = body if isinstance(body, dict) else {}
+        exp = vec["expected"]
+        v_ok = got.get("admitted") == exp["admitted"] and code == (0 if exp["admitted"] else 1)
+        c_ok = set(got.get("policyCodes") or []) == set(exp.get("policyCodes") or [])
+        agree = v_ok and c_ok
+        fields += 2
+        hits += v_ok + c_ok
+        rows.append({"id": vec["id"], "answered": bool(got), "agree": agree,
+                     "fieldsAgree": int(agree),
+                     "diffs": [] if agree else ["%s: admitted %r codes %r, expected %r %r"
+                                                % (vec.get("label"), got.get("admitted"),
+                                                   got.get("policyCodes"), exp["admitted"],
+                                                   exp.get("policyCodes"))],
+                     "stderr": err if not got else None})
+    return {"suite": man["suite"], "dir": spec["dir"], "profile": "admission",
+            "verifier": spec["verifier"], "contract": spec.get("contract"),
+            "corpusDigest": man.get("corpusDigest"),
+            "vectors": len(rows), "answered": sum(1 for r in rows if r["answered"]),
+            "disagreements": sum(1 for r in rows if not r["agree"]),
+            "fields": fields, "fieldsAgree": hits, "rows": rows}
+
+
+def run_aci(spec, root):
+    """One deployment per member; the claimed level is the declaration under
+    test, so it is passed in and the reader derives everything else."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows, fields, hits = [], 0, 0
+    for vec in man["vectors"]:
+        body, code, err = call([spec["verifier"], os.path.join(d, vec["file"]), str(vec["level"]), "--json"])
+        got = body if isinstance(body, dict) else {}
+        exp = vec["expected"]
+        v_ok = got.get("verdict") == vec["kind"]
+        c_ok = set(got.get("codes") or []) == set(exp.get("codes") or [])
+        agree = v_ok and c_ok
+        fields += 3
+        hits += v_ok + c_ok + (bool(got) and set(exp.get("codes") or []) <= set(got.get("codes") or []))
+        rows.append({"id": vec["id"], "answered": bool(got), "agree": agree,
+                     "fieldsAgree": int(agree),
+                     "diffs": [] if agree else ["%s: %s %s, expected %s %s"
+                                                % ((vec.get("note") or "")[:60], got.get("verdict"),
+                                                   got.get("codes"), vec["kind"], exp.get("codes"))],
+                     "stderr": err if not got else None})
+    return {"suite": man["suite"], "dir": spec["dir"], "profile": "deployment",
+            "verifier": spec["verifier"], "contract": spec.get("contract"),
+            "corpusDigest": man.get("corpusDigest"),
+            "vectors": len(rows), "answered": sum(1 for r in rows if r["answered"]),
+            "disagreements": sum(1 for r in rows if not r["agree"]),
+            "fields": fields, "fieldsAgree": hits, "rows": rows}
+
+
+def run_mrp(spec, root):
+    """Two-sided criterion: an accept member must declare what a conformant
+    response phase derives; a reject member must differ from it on exactly one
+    axis. The verifier never sees the declaration."""
+    d = os.path.join(root, spec["dir"])
+    man = suite_manifest(d)
+    rows, fields, hits = [], 0, 0
+    for vec in man["vectors"]:
+        body, code, err = call([spec["verifier"], os.path.join(d, vec["file"]), "--json"])
+        got = body if isinstance(body, dict) else {}
+        exp = vec["expected"]
+        axes = []
+        if got.get("policyInvoked") != exp["policyInvoked"]:
+            axes.append("policyInvoked")
+        if got.get("callerReceives") != exp["callerReceives"]:
+            axes.append("callerReceives")
+        if vec["kind"] == "accept":
+            agree = not axes
+        else:
+            agree = len(axes) == 1
+        fields += 2
+        hits += (bool(got) and len(axes) == (0 if vec["kind"] == "accept" else 1)) + \
+            (bool(got) and len(axes) <= 1)
+        rows.append({"id": vec["id"], "answered": bool(got), "agree": agree,
+                     "fieldsAgree": int(agree),
+                     "diffs": [] if agree else ["%s: axes %s for a %s member"
+                                                % (vec.get("label") or vec["conditions"],
+                                                   axes, vec["kind"])],
+                     "stderr": err if not got else None})
+    return {"suite": man["suite"], "dir": spec["dir"], "profile": "response phase",
+            "verifier": spec["verifier"], "contract": spec.get("contract"),
+            "corpusDigest": man.get("corpusDigest"),
+            "vectors": len(rows), "answered": sum(1 for r in rows if r["answered"]),
+            "disagreements": sum(1 for r in rows if not r["agree"]),
+            "fields": fields, "fieldsAgree": hits, "rows": rows}
 
 
 def run_ietf(spec, root):
@@ -1084,6 +1304,21 @@ SPECS = [
      "verifier": "observed_verify.py", "style": "observed", "runner": "observed"},
     {"dir": "vectors-w3c-report", "suite": "w3c-report-v01-conformance",
      "verifier": "w3c_verify.py", "style": "w3c", "runner": "w3c"},
+    {"dir": "vectors", "suite": "adversarial-execution-evidence-conformance",
+     "verifier": "aee_verify.py", "style": "aee", "runner": "aee",
+     "contract": "verifier <statement.json> -> 0 valid / 1 invalid, {verdict, result, codes}; verdict and the accepted statement's result are normative, codes are reason parity"},
+    {"dir": "vectors-admission", "suite": "adversarial-execution-evidence-admission",
+     "verifier": "admission_verify.py", "style": "admission", "runner": "admission",
+     "contract": "AEE_CONSUMER_POLICY=<policy> verifier <statement.json> -> exit 0/1, {admitted, policyCodes}"},
+    {"dir": "vectors-aci", "suite": "aci",
+     "verifier": "aci_verify.py", "style": "aci", "runner": "aci",
+     "contract": "verifier <deployment.json> <claimedLevel> --json -> {verdict, codes}"},
+    {"dir": "vectors-ai-agent-action", "suite": "ai-agent-action-conformance",
+     "verifier": "aia_verify.py", "style": "aia", "runner": "aia",
+     "contract": "verifier <statement.json> [--profile NAME] -> 0 valid / 1 invalid, {verdict, codes}; verdict is normative, refusal codes are compared as a set"},
+    {"dir": "vectors-mcp-response-phase", "suite": "mcp-response-phase-interception",
+     "verifier": "mcpresponse_verify.py", "style": "mrp", "runner": "mrp",
+     "contract": "verifier <member.json> --json -> {policyInvoked, callerReceives}"},
     {"dir": "vectors-ietf-agent-record-drafts", "suite": "ietf-agent-record-drafts-conformance",
      "verifier": "ietf_verify.py", "style": "ietf", "runner": "ietf",
      "contract": "verifier <case.json> --json"},
@@ -1153,7 +1388,8 @@ def main():
         fn = {"a2a": run_a2a, "receipt": run_receipt, "firing": run_firing,
               "recorded": run_recorded, "audit": run_audit, "decision": run_decision,
               "contract": run_contract, "binding": run_binding, "restart": run_restart, "containment": run_containment,
-              "refund": run_refund, "dlist": run_dlist, "observed": run_observed, "w3c": run_w3c, "aigen": run_aigen, "anchors": run_anchors, "ietf": run_ietf}.get(spec["runner"], run_simple)
+              "refund": run_refund, "dlist": run_dlist, "observed": run_observed, "w3c": run_w3c, "aigen": run_aigen, "anchors": run_anchors, "ietf": run_ietf, "mrp": run_mrp, "aci": run_aci, "admission": run_admission, "aee": run_aee,
+              "aia": run_aia, "a2a": run_a2a}.get(spec["runner"], run_simple)
         try:
             results.append(fn(spec, root))
         except Exception as exc:  # one broken suite must not hide the other six
