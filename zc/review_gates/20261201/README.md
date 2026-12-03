@@ -155,7 +155,7 @@ Boundaries, stated in the same breath: **I ran these.** A self-run is recorded a
 
 On 2026-12-03 the upstream corpus `agent-evidence-vectors` moved from the `0.36.3` this page is pinned to, to `0.39.0`: **99 suites**, of which the 62 above are the old ones, with **37 new suites / 1,298 cases**. Not one `corpusDigest` of the 62 changed.
 
-So `62 of 62` is 62 of a set that is now 99. It stays true of `0.36.3` and says nothing about what `pip install agent-evidence-vectors` gives you today. We have answered **15 of the 37** new suites, **638 cases**, each at exact parity with the corpus' own `expected` — verdict, code and every reported dimension, member by member. The other 22 are listed with the case count each one puts at stake in [`SURVEY_039_20261203.md`](SURVEY_039_20261203.md); the gap is published, not estimated. External replications are still **0**: every one of those answers is ours.
+So `62 of 62` is 62 of a set that is now 99. It stays true of `0.36.3` and says nothing about what `pip install agent-evidence-vectors` gives you today. We have answered **20 of the 37** new suites, **714 cases**, each at exact parity with the corpus' own `expected` — verdict, code and every reported dimension, member by member. The other 22 are listed with the case count each one puts at stake in [`SURVEY_039_20261203.md`](SURVEY_039_20261203.md); the gap is published, not estimated. External replications are still **0**: every one of those answers is ours.
 
 
 ## Tone discipline
