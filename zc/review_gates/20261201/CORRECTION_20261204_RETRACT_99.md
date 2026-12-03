@@ -88,3 +88,22 @@ Reproduction: release `v2026.12.04-outsider74` in this repository — `outsider7
 刻意排除：21 套派生 spec 仍有分歧（640 例，常见原因是验器读 `case.json` 而用例给的是 `record.json`），以及 3 套 MANIFEST 缺跑法所需键。把它们算进来只会抬高数字，不会多证明一条读数。
 
 复现：本仓 release `v2026.12.04-outsider74`——`outsider74-kit-20261204.zip`，sha256 `98f16a224f0135e2078ef3d0f83bdc90f762f24d92824900b54fe61e7610ffb6`；在作者目录之外解包，运行 `run_suites_plus.py`。外部复现仍为 **0**；在无关系第三方交回执之前，交接保持 `PAUSED`。
+## Coverage update 2 — 2026-12-04 / 覆盖更新二
+
+After fixing four defects in my own driver (entry filename read from `verifierContract`; file-shaped vectors no longer treated as directories; `--json` actually appended; comparator aware of `verdict`, `authorization/settlement.state` and `registration_credit`), disagreements fell from **640 to 14** with zero corpus edits.
+
+**Reading now: 94 suites / 4,253 vectors / all answered / 1 disagreement / 93 clean suites.**
+
+Reproduction: `v2026.12.04-outsider94`, `outsider94-kit-20261204.zip`, sha256 `b3eefb7226e085abc62e0250cbd3b7b6c7c05fec3b42a46231df49b965866c11`; unpack outside the authoring directory, run `run_suites_all4.py`. The same bytes were re-run there and produced a byte-identical receipt.
+
+Explicitly not counted: `agent-identity-statement` (46, suite-level contract), `catalog-trust-manifest` (115, no reader), `revocation-list` (87, no reader), `dns-aid-sig` (33, wrong reader), `ave-id-resolution` (13, verifier silent — reported unanswered). The single disagreement remains CS54/CS55. External reproduction is still **0**.
+
+---
+
+修掉我方驱动的四个缺陷（入口文件名改读 `verifierContract`；文件型向量不再当目录；真正追加 `--json`；比较器识别 `verdict`、`authorization/settlement.state` 与 `registration_credit`）后，分歧从 **640 降到 14**，语料一个字节未改。
+
+**当前读数：94 套 / 4,253 例 / 全部有回答 / 1 分歧 / 93 套零分歧。**
+
+复现：`v2026.12.04-outsider94`，`outsider94-kit-20261204.zip`，sha256 `b3eefb7226e085abc62e0250cbd3b7b6c7c05fec3b42a46231df49b965866c11`；在作者目录之外解包后运行 `run_suites_all4.py`。同一份字节在该目录重跑，回执逐字节一致。
+
+明确不计：`agent-identity-statement`（46，套件级契约）、`catalog-trust-manifest`（115，无读法）、`revocation-list`（87，无读法）、`dns-aid-sig`（33，读法不对）、`ave-id-resolution`（13，验器无输出，记为未答）。唯一分歧仍是 CS54/CS55。外部复现仍为 **0**。
