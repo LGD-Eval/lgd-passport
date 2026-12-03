@@ -4,6 +4,12 @@ An offline verifier and a negative-control vector set for **agent passports**, d
 
 The whole point is not that it passes. The point is that **every rejection happens for the stated reason**, and each rejection carries a stable error code — so a negative that fails because the signature is junk is counted as a failure, not as coverage.
 
+## Beyond our own cases: an external corpus, answered
+
+We also answer **other people's** published conformance corpora as an external verifier, and publish every member's expected judgment next to our answer. At `agent-evidence-vectors==0.36.3`: 62 of 62 suites, 2,963 distinct cases answered 3,016 times (one case set is answered on two targets; in five `done-*` families a member yields five or six answers), **0 disagreements**. Replayed on a second machine, block for block — `zc/review_gates/20261201/CROSSHOST_62_20261203.md`.
+
+Every answer so far is ours. External replications: **0**. That is why the kit exists: one command installs the pinned corpus, fetches this repository at a pinned commit, runs all 62 suites and writes a result file with your host fingerprint; our checker then answers PASS / FAIL / INCOMPLETE, and a record without your name on it returns INCOMPLETE rather than passing. Start here: [`zc/review_gates/20261201/OUTSIDER62_INVITE_20261203.md`](zc/review_gates/20261201/OUTSIDER62_INVITE_20261203.md).
+
 ## Run it in 30 seconds
 
 ```bash
