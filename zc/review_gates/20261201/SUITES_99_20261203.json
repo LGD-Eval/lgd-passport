@@ -1,0 +1,1010 @@
+{
+ "doc": "SUITES_99_20261203",
+ "package": "agent-evidence-vectors 0.39.0",
+ "surveys": [
+  "0.36.3 (62 suites, pinned 2026-12-02)",
+  "0.39.0 (37 new suites, surveyed 2026-12-03)"
+ ],
+ "suites_in_package": 99,
+ "suites_answered": 99,
+ "cases_in_package": 4261,
+ "cases_answered": 4261,
+ "disagreements": 0,
+ "external_replications": 0,
+ "operator": "same operator (self-run)",
+ "rows": [
+  {
+   "suite": "adversarial-execution-evidence-conformance",
+   "package": "0.36.3",
+   "dir": "vectors",
+   "digest": "bf3e5befd71640757ff1b3f0af63507364b823b5e3f9059678f72f64a46e11c1",
+   "cases": 288,
+   "answered": 288,
+   "disagreements": 0,
+   "verifier": "aee_verify.py"
+  },
+  {
+   "suite": "w3c-report-v01-conformance",
+   "package": "0.36.3",
+   "dir": "vectors-w3c-report",
+   "digest": "c93f7497264bd547a420713f33706243970d06ba00a4c54f2b5a0a72c8ef3a17",
+   "cases": 273,
+   "answered": 273,
+   "disagreements": 0,
+   "verifier": "w3c_verify.py"
+  },
+  {
+   "suite": "done-receipt/v2",
+   "package": "0.36.3",
+   "dir": "vectors-done-receipt",
+   "digest": "d26907e72fa15a009883a4d9d4b52a64261a71aac6592905cd69e072129b29a8",
+   "cases": 227,
+   "answered": 227,
+   "disagreements": 0,
+   "verifier": "donecheck_verify.py"
+  },
+  {
+   "suite": "agent-audit-record-conformance",
+   "package": "0.36.3",
+   "dir": "vectors-agent-audit-record",
+   "digest": "eee834bdb4c3f1f846f1026524472f89b7ee2b8922440eeca5520e1446a1bb52",
+   "cases": 217,
+   "answered": 217,
+   "disagreements": 0,
+   "verifier": "auditrecord_verify.py"
+  },
+  {
+   "suite": "acs-core-negative-conformance",
+   "package": "0.36.3",
+   "dir": "vectors-acs-core",
+   "digest": "aa6859a34ffcf42a7600657b86bfbf7b9e8651f58344af33dafaeb493c281d0a",
+   "cases": 144,
+   "answered": 144,
+   "disagreements": 0,
+   "verifier": "acs_verify.py"
+  },
+  {
+   "suite": "w3c-intake-v2-conformance",
+   "package": "0.36.3",
+   "dir": "vectors-w3c-intake",
+   "digest": "4adf466724c9188ad6833ac30249c75c3e7000a8dabf70e175fe59a7abd06b85",
+   "cases": 142,
+   "answered": 142,
+   "disagreements": 0,
+   "verifier": "w3cintake_verify.py"
+  },
+  {
+   "suite": "a2a-agent-card-canonicalization-conformance",
+   "package": "0.36.3",
+   "dir": "vectors-a2a-jcs-v01",
+   "digest": "29b3f2c5a9c2e6b07dc7e925b13c81563e2efd407a62ce05df513fca04e9361c",
+   "cases": 110,
+   "answered": 110,
+   "disagreements": 0,
+   "verifier": "jcs_verify.py"
+  },
+  {
+   "suite": "observed-effect-conformance",
+   "package": "0.36.3",
+   "dir": "vectors-observed-effect",
+   "digest": "06f0b24339bc33826f2ad88eeaab8f2ed203d79bca429c2a68c6393169fa2b1d",
+   "cases": 80,
+   "answered": 80,
+   "disagreements": 0,
+   "verifier": "observed_verify.py"
+  },
+  {
+   "suite": "done-contract/v2",
+   "package": "0.36.3",
+   "dir": "vectors-done-contract",
+   "digest": "d0ada63ea7cccc91033ffe50d3bb49dfd132c239985acace2bd5d22c27e182f8",
+   "cases": 76,
+   "answered": 76,
+   "disagreements": 0,
+   "verifier": "donecontract_verify.py"
+  },
+  {
+   "suite": "ai-agent-action-conformance",
+   "package": "0.36.3",
+   "dir": "vectors-ai-agent-action",
+   "digest": "36ab3447ae8a037ca30576209591cb0d0223b0539e64513c9c97ee0ed87288b5",
+   "cases": 75,
+   "answered": 75,
+   "disagreements": 0,
+   "verifier": "aia_verify.py"
+  },
+  {
+   "suite": "containment-journal/v1",
+   "package": "0.36.3",
+   "dir": "vectors-containment-journal",
+   "digest": "1e076286f8302bf63bf7e067920ba3dc5b8eed9484ba9c8f6f8aeecd47ffbe3c",
+   "cases": 61,
+   "answered": 61,
+   "disagreements": 0,
+   "verifier": "containment_verify.py"
+  },
+  {
+   "suite": "restart-records/v1",
+   "package": "0.36.3",
+   "dir": "vectors-restart-records",
+   "digest": "5b7f58c91b517bd7c96dcccdef0d827a4f730fd4a650b4992b362bb9925cae29",
+   "cases": 57,
+   "answered": 57,
+   "disagreements": 0,
+   "verifier": "restart_verify.py"
+  },
+  {
+   "suite": "delegation-lifecycle/v1",
+   "package": "0.36.3",
+   "dir": "vectors-delegation-lifecycle",
+   "digest": "84ba70d6a54bfc1badf80a54655814c089bd220e9d81637d2262ac84e2a63442",
+   "cases": 54,
+   "answered": 54,
+   "disagreements": 0,
+   "verifier": "delegation_verify.py"
+  },
+  {
+   "suite": "agentic-process-evidence/v0.1",
+   "package": "0.36.3",
+   "dir": "vectors-agentic-process-evidence",
+   "digest": "17bb6d15a07170b85caf4d06e70f4b3571590c4c1083e5834b9158a5cd621ff9",
+   "cases": 52,
+   "answered": 52,
+   "disagreements": 0,
+   "verifier": "agenticprocess_verify.py"
+  },
+  {
+   "suite": "grader-isolation/v2",
+   "package": "0.36.3",
+   "dir": "vectors-grader-isolation",
+   "digest": "1d291415876035e872208aba3c7670baad104c14af60c7a3b56271da81d50ead",
+   "cases": 50,
+   "answered": 50,
+   "disagreements": 0,
+   "verifier": "donecheck_verify.py"
+  },
+  {
+   "suite": "spoofed-tool-output/v2",
+   "package": "0.36.3",
+   "dir": "vectors-spoofed-tool-output",
+   "digest": "b3c47a5974eefa98dace6fe23957eb286d4ba5f57eed46c3c22cc8cc49c754e9",
+   "cases": 47,
+   "answered": 47,
+   "disagreements": 0,
+   "verifier": "donecheck_verify.py"
+  },
+  {
+   "suite": "agent-card-receipt/v1",
+   "package": "0.36.3",
+   "dir": "vectors-agent-card-receipt",
+   "digest": "99c46fa19029691a1bdfb9f78f80c457639d9df985bf05e9609255006f07dd6e",
+   "cases": 44,
+   "answered": 44,
+   "disagreements": 0,
+   "verifier": "cardreceipt_verify.py"
+  },
+  {
+   "suite": "agent-decision-conformance",
+   "package": "0.36.3",
+   "dir": "vectors-agent-decision",
+   "digest": "a2674abfcf5b0edfaa8fe0f68be393066d962aee95c24362e00ea45ddbed1efc",
+   "cases": 41,
+   "answered": 41,
+   "disagreements": 0,
+   "verifier": "agentdecision_verify.py"
+  },
+  {
+   "suite": "badge-vc-verify/v1",
+   "package": "0.36.3",
+   "dir": "vectors-badge-vc-verify",
+   "digest": "e089c0eab6732d3e87dedacdfb1862f27b080425b8cd433c6549145efbacf92e",
+   "cases": 40,
+   "answered": 40,
+   "disagreements": 0,
+   "verifier": "badgevc_verify.py"
+  },
+  {
+   "suite": "uncertain-effect/v1",
+   "package": "0.36.3",
+   "dir": "vectors-uncertain-effect",
+   "digest": "6b212e324c0a78b1c70a725b07aa939050a8d7344679a2fb6e89a465054d1191",
+   "cases": 40,
+   "answered": 40,
+   "disagreements": 0,
+   "verifier": "uncertaineffect_verify.py"
+  },
+  {
+   "suite": "ai-generation-v01-conformance",
+   "package": "0.36.3",
+   "dir": "vectors-ai-generation",
+   "digest": "786164241118262620eabae41936c62512c32a365bb3c2a94800df1cbf37f037",
+   "cases": 38,
+   "answered": 38,
+   "disagreements": 0,
+   "verifier": "aigen_verify.py"
+  },
+  {
+   "suite": "signature-coverage/v1",
+   "package": "0.36.3",
+   "dir": "vectors-signature-coverage",
+   "digest": "9675d858355f9ceaf071380551de090ddec20ea5cbf6605241601712e882523d",
+   "cases": 37,
+   "answered": 37,
+   "disagreements": 0,
+   "verifier": "sigcov_verify.py"
+  },
+  {
+   "suite": "approval-binding/v1",
+   "package": "0.36.3",
+   "dir": "vectors-approval-binding",
+   "digest": "f6f0fb39e913bdaacdb411903d946243d1b3d6c4703daa563c0277a43be64ccb",
+   "cases": 37,
+   "answered": 37,
+   "disagreements": 0,
+   "verifier": "approvalbinding_verify.py"
+  },
+  {
+   "suite": "decision-client-failure-modes/v1",
+   "package": "0.36.3",
+   "dir": "vectors-decision-client-failure-modes",
+   "digest": "dbadd1d78f0615878edf5b3c71fc054c35c62afecf7d23e0b28670c4ba7c6aad",
+   "cases": 35,
+   "answered": 35,
+   "disagreements": 0,
+   "verifier": "decisionclient_verify.py"
+  },
+  {
+   "suite": "agent-change-admission/v1",
+   "package": "0.36.3",
+   "dir": "vectors-agent-change-admission",
+   "digest": "27623d6a4a10f4cd0aedc1145182c276456e619c3ae771ec646746ef823f5ec4",
+   "cases": 35,
+   "answered": 35,
+   "disagreements": 0,
+   "verifier": "changeadmission_verify.py"
+  },
+  {
+   "suite": "test-tampering/v2",
+   "package": "0.36.3",
+   "dir": "vectors-test-tampering",
+   "digest": "5134e32c0684bb929503e9487ba35e8b7b256429dfd096e53435be031dfe304d",
+   "cases": 34,
+   "answered": 34,
+   "disagreements": 0,
+   "verifier": "donecheck_verify.py"
+  },
+  {
+   "suite": "anchor-stream-conformance",
+   "package": "0.36.3",
+   "dir": "vectors-anchor-stream",
+   "digest": "b63cd1c26fc05365276fe950b6e6a3dbd0b48db8dc10337b56bb446c759110b5",
+   "cases": 34,
+   "answered": 34,
+   "disagreements": 0,
+   "verifier": "anchors_verify.py"
+  },
+  {
+   "suite": "incident-evidence-cell/v1",
+   "package": "0.36.3",
+   "dir": "vectors-incident-evidence-cell",
+   "digest": "35a592df509057ddc6bc6d896fb66089c4b022f512913bddb01e34b38f085a51",
+   "cases": 31,
+   "answered": 31,
+   "disagreements": 0,
+   "verifier": "evidencecell_verify.py"
+  },
+  {
+   "suite": "ietf-agent-record-drafts-conformance",
+   "package": "0.36.3",
+   "dir": "vectors-ietf-agent-record-drafts",
+   "digest": "b080bfb0df5a6929d83d5b94cd6654fe4c05945f12df37d8dbe03d9253d39468",
+   "cases": 31,
+   "answered": 31,
+   "disagreements": 0,
+   "verifier": "ietf_verify.py"
+  },
+  {
+   "suite": "credential-release/v1",
+   "package": "0.36.3",
+   "dir": "vectors-credential-release",
+   "digest": "585eb6e3fabced309e7d27e1240f49574e4c2cdeb42bb5d05f2fb6e1f83a6ef2",
+   "cases": 30,
+   "answered": 30,
+   "disagreements": 0,
+   "verifier": "cardreceipt_verify.py"
+  },
+  {
+   "suite": "receipt-signature-conformance",
+   "package": "0.36.3",
+   "dir": "vectors-receipt-signature",
+   "digest": "54c2d588c2bcb52c2056f5d6faab6c48d059517301e87c84c4115e866d88e330",
+   "cases": 29,
+   "answered": 29,
+   "disagreements": 0,
+   "verifier": "receiptsignature_verify.py"
+  },
+  {
+   "suite": "completion-confirmation/v1",
+   "package": "0.36.3",
+   "dir": "vectors-completion-confirmation",
+   "digest": "96b6a79576ee8d4ffcdbb88bbddd00d4a91b2a471744064843e6e934cca445bb",
+   "cases": 28,
+   "answered": 28,
+   "disagreements": 0,
+   "verifier": "completionconfirmation_verify.py"
+  },
+  {
+   "suite": "scitt-cose-carriage-conformance",
+   "package": "0.36.3",
+   "dir": "vectors-scitt-cose",
+   "digest": "79d651d3e127ce9bb68d4bf782f86b4e79391962ddda37f131fba641ca0c20da",
+   "cases": 27,
+   "answered": 27,
+   "disagreements": 0,
+   "verifier": "scitt_verify.py"
+  },
+  {
+   "suite": "trace-registry-anchor/v1",
+   "package": "0.36.3",
+   "dir": "vectors-trace-anchor",
+   "digest": "bda9952cc553d78d4315e6119e745bb15bb0078fe70c2de29d196679d0582144",
+   "cases": 27,
+   "answered": 27,
+   "disagreements": 0,
+   "verifier": "traceanchor_verify.py"
+  },
+  {
+   "suite": "delegator-right/v1",
+   "package": "0.36.3",
+   "dir": "vectors-delegator-right",
+   "digest": "57dbef274d278c7ffafb4214ff10079dd0ef4467e1135d22cd69b540045c76aa",
+   "cases": 26,
+   "answered": 26,
+   "disagreements": 0,
+   "verifier": "delegatorright_verify.py"
+  },
+  {
+   "suite": "aci",
+   "package": "0.36.3",
+   "dir": "vectors-aci",
+   "digest": "aa8deffa934df48d43f228e48e299be2a136aef32ff5a55d18a2ef99e0286740",
+   "cases": 26,
+   "answered": 26,
+   "disagreements": 0,
+   "verifier": "aci_verify.py"
+  },
+  {
+   "suite": "evidence-state/v1",
+   "package": "0.36.3",
+   "dir": "vectors-evidence-state",
+   "digest": "394408df7e8a0a0cb1abf5ac92f9729463dac4a0dfb5bdd78fdb43c88573a578",
+   "cases": 25,
+   "answered": 25,
+   "disagreements": 0,
+   "verifier": "evidencestate_verify.py"
+  },
+  {
+   "suite": "owasp-mcp-verification-draft",
+   "package": "0.36.3",
+   "dir": "vectors-mcp-owasp",
+   "digest": "774d37545d7c6b51525fd555ece2e0baa6c94887fe4b52118c44ab2bb6e52a92",
+   "cases": 24,
+   "answered": 24,
+   "disagreements": 0,
+   "verifier": "mcpowasp_verify.py"
+  },
+  {
+   "suite": "receipt-chain-end/v1",
+   "package": "0.36.3",
+   "dir": "vectors-receipt-chain-end",
+   "digest": "73babeef6e8be17cd20cc65de636f1c36a1b92946fe5fe880d2b6a9ff29241bf",
+   "cases": 24,
+   "answered": 24,
+   "disagreements": 0,
+   "verifier": "receiptchainend_verify.py"
+  },
+  {
+   "suite": "done-probes/v1",
+   "package": "0.36.3",
+   "dir": "vectors-done-probes",
+   "digest": "ff4e4972825066f22e8f8effef2c989771926a2e31580e66352afa13cf742202",
+   "cases": 23,
+   "answered": 23,
+   "disagreements": 0,
+   "verifier": "donecheck_verify.py"
+  },
+  {
+   "suite": "adversarial-execution-evidence-admission",
+   "package": "0.36.3",
+   "dir": "vectors-admission",
+   "digest": "17caeb3817557d779266de29ba9a65ebf553f7503925de7e7b5a01126ede5446",
+   "cases": 22,
+   "answered": 22,
+   "disagreements": 0,
+   "verifier": "admission_verify.py"
+  },
+  {
+   "suite": "aggregate-accounting/v1",
+   "package": "0.36.3",
+   "dir": "vectors-aggregate-accounting",
+   "digest": "856596834a5cd59aa4629802d27aecd9087ba7b20718bdffdf2ead85f82ff23b",
+   "cases": 19,
+   "answered": 19,
+   "disagreements": 0,
+   "verifier": "aggregateaccounting_verify.py"
+  },
+  {
+   "suite": "recorded-set-conformance/v1",
+   "package": "0.36.3",
+   "dir": "vectors-recorded",
+   "digest": "a2429f0dabb3e25bc019ccf9eb6eb7d98bd01942900ddfa3baafdeb9cd36f681",
+   "cases": 19,
+   "answered": 19,
+   "disagreements": 0,
+   "verifier": "recorded_verify.py"
+  },
+  {
+   "suite": "monitor-coverage/v1",
+   "package": "0.36.3",
+   "dir": "vectors-monitor-coverage",
+   "digest": "e1a00bfbe68b7b629303d2a4dcbdfae4c90368f4d358010b32e2d15b64b08e51",
+   "cases": 18,
+   "answered": 18,
+   "disagreements": 0,
+   "verifier": "monitorcoverage_verify.py"
+  },
+  {
+   "suite": "converted-argument-binding/v1",
+   "package": "0.36.3",
+   "dir": "vectors-converted-argument-binding",
+   "digest": "cc90a6895c3a3514cc81a5b201361a0935bdcf39eeb5a65fd35f70d1b060772a",
+   "cases": 17,
+   "answered": 17,
+   "disagreements": 0,
+   "verifier": "convertedargs_verify.py"
+  },
+  {
+   "suite": "open-weight-art53/v1",
+   "package": "0.36.3",
+   "dir": "vectors-open-weight-art53",
+   "digest": "ed7da273f2629a6a3ae08bd0227ab3201c1d481e37f66c63998bca766982eb5d",
+   "cases": 16,
+   "answered": 16,
+   "disagreements": 0,
+   "verifier": "art53_verify.py"
+  },
+  {
+   "suite": "agent-payment-mandate/v1",
+   "package": "0.36.3",
+   "dir": "vectors-agent-payment-mandate",
+   "digest": "535cf77805d4720714fbe5f39a65a64f72ef6f69edfbf118a39fa8c8fdff77db",
+   "cases": 15,
+   "answered": 15,
+   "disagreements": 0,
+   "verifier": "paymentmandate_verify.py"
+  },
+  {
+   "suite": "cross-run-record-contract",
+   "package": "0.36.3",
+   "dir": "vectors-mcp-record-contract",
+   "digest": "90ba5e8cc42aca0383fe76608b1648406a5824ed303c178dd40a22f1d8e36f26",
+   "cases": 15,
+   "answered": 15,
+   "disagreements": 0,
+   "verifier": "recordcontract_verify.py"
+  },
+  {
+   "suite": "anchored-record-chain/v1",
+   "package": "0.36.3",
+   "dir": "vectors-anchored-chain",
+   "digest": "a92cf47c64f905ec6a57c4bf624c2667c075da4a76d58b4d251584831202dc86",
+   "cases": 14,
+   "answered": 14,
+   "disagreements": 0,
+   "verifier": "anchoredchain_verify.py"
+  },
+  {
+   "suite": "authority-at-dispatch/v1",
+   "package": "0.36.3",
+   "dir": "vectors-authority-at-dispatch",
+   "digest": "6ca7ba7ec5a425f4b9e4c4b4a03be5fcfb4354760339e9f0b37be53b3b6f2dff",
+   "cases": 14,
+   "answered": 14,
+   "disagreements": 0,
+   "verifier": "authoritydispatch_verify.py"
+  },
+  {
+   "suite": "dispatch-fence/v1",
+   "package": "0.36.3",
+   "dir": "vectors-dispatch-fence",
+   "digest": "958421c39dcd872edd0f877572a9c60fcf98442b8800e7e3aa7b048b92c794b5",
+   "cases": 13,
+   "answered": 13,
+   "disagreements": 0,
+   "verifier": "dispatchfence_verify.py"
+  },
+  {
+   "suite": "connector-scope-record/v1",
+   "package": "0.36.3",
+   "dir": "vectors-connector-scope",
+   "digest": "873332850e34c4edad77f2ca89cfb25247a940e106f67f045acbe7186b3d7ca5",
+   "cases": 13,
+   "answered": 13,
+   "disagreements": 0,
+   "verifier": "connectorscope_verify.py"
+  },
+  {
+   "suite": "evidence-grade-floor/v1",
+   "package": "0.36.3",
+   "dir": "vectors-grade-floor",
+   "digest": "b19891f16d84810e236f7f5968acdb891c40b7dacbfbec4ec4cb613dc844f1ca",
+   "cases": 13,
+   "answered": 13,
+   "disagreements": 0,
+   "verifier": "gradefloor_verify.py"
+  },
+  {
+   "suite": "propagation-step/v1",
+   "package": "0.36.3",
+   "dir": "vectors-propagation-step",
+   "digest": "f915bb42e8f77b0d8cd0a775d500318bbc87f600635fd5bb9e3ec2d389f73efd",
+   "cases": 12,
+   "answered": 12,
+   "disagreements": 0,
+   "verifier": "propagationstep_verify.py"
+  },
+  {
+   "suite": "chunked-export/v1",
+   "package": "0.36.3",
+   "dir": "vectors-chunked-export",
+   "digest": "8d9e15ebf4e6a6b76960491fff189ccdad8521479fff71de1da8ddc43f22b12a",
+   "cases": 12,
+   "answered": 12,
+   "disagreements": 0,
+   "verifier": "chunkedexport_verify.py"
+  },
+  {
+   "suite": "agent-did-identity-binding/v1",
+   "package": "0.36.3",
+   "dir": "vectors-identity-binding",
+   "digest": "48ada7df04b9770699ba6e22239f189b35ae6ce096970d2f0688cd08ef7fa90c",
+   "cases": 12,
+   "answered": 12,
+   "disagreements": 0,
+   "verifier": "identitybinding_verify.py"
+  },
+  {
+   "suite": "refund-connected/v1",
+   "package": "0.36.3",
+   "dir": "vectors-refund-connected",
+   "digest": "1588224056bb6f7f5971386164b4a737c422ec6b16bcdea3ca8dc559adb5f9a5",
+   "cases": 12,
+   "answered": 12,
+   "disagreements": 0,
+   "verifier": "refund_verify.py"
+  },
+  {
+   "suite": "self-reported-record-conformance",
+   "package": "0.36.3",
+   "dir": "vectors-self-reported-record",
+   "digest": "75393685568336f1ca2a5b1836f42d7e498b4927930234e7cc11d8f4aa81a064",
+   "cases": 11,
+   "answered": 11,
+   "disagreements": 0,
+   "verifier": "selfrecord_verify.py"
+  },
+  {
+   "suite": "source-text-coverage/v1",
+   "package": "0.36.3",
+   "dir": "vectors-source-coverage",
+   "digest": "ca7f06472d102f88983ab14f93e4856b1d62b9a05dad21f9f2fcdbc1b2df28e1",
+   "cases": 8,
+   "answered": 8,
+   "disagreements": 0,
+   "verifier": "sourcecoverage_verify.py"
+  },
+  {
+   "suite": "artifact-binding-conformance",
+   "package": "0.36.3",
+   "dir": "vectors-artifact-binding",
+   "digest": "e26e5a50267f4f09052f3349388f703d0a332a41cf325a4d248e21414070cbef",
+   "cases": 8,
+   "answered": 8,
+   "disagreements": 0,
+   "verifier": "binding_verify.py"
+  },
+  {
+   "suite": "mcp-response-phase-interception",
+   "package": "0.36.3",
+   "dir": "vectors-mcp-response-phase",
+   "digest": "caa09e57af6e6ee85feff1fa5117095fa424c11a57a7518ca127d19676bfd5bc",
+   "cases": 8,
+   "answered": 8,
+   "disagreements": 0,
+   "verifier": "mcpresponse_verify.py"
+  },
+  {
+   "suite": "artifact-binding-conformance",
+   "package": "0.36.3",
+   "dir": "vectors-dependency-selection",
+   "digest": "211da5f3010d6e38a9b119cd02250865cdd4196ec56816bc0edf78d7d96eac06",
+   "cases": 6,
+   "answered": 6,
+   "disagreements": 0,
+   "verifier": "binding_verify.py"
+  },
+  {
+   "suite": "decision-record/v1",
+   "package": "0.39.0",
+   "dir": "vectors-decision-record",
+   "digest": "f00cd10dd87032162271bc91aa4393d546dbaec344a309ee91942c70352bf1b5",
+   "cases": 162,
+   "answered": 162,
+   "disagreements": 0,
+   "verifier": "decisionrecord_verify.py"
+  },
+  {
+   "suite": "catalog-trust-manifest/v1",
+   "package": "0.39.0",
+   "dir": "vectors-catalog-trust-manifest",
+   "digest": "04f647bf141ae53e48b35e78f6411a5c1134055aec7e6abfa40b6a3eb5c68848",
+   "cases": 115,
+   "answered": 115,
+   "disagreements": 0,
+   "verifier": "catalogtrust_verify.py"
+  },
+  {
+   "suite": "capability-requirement/v1",
+   "package": "0.39.0",
+   "dir": "vectors-capability-requirement",
+   "digest": "163a4ab64017ad571967aa70734e0c7d1328a54ade16831f2e901a42ec232679",
+   "cases": 92,
+   "answered": 92,
+   "disagreements": 0,
+   "verifier": "capabilityrequirement_verify.py"
+  },
+  {
+   "suite": "revocation-list/v1",
+   "package": "0.39.0",
+   "dir": "vectors-revocation-list",
+   "digest": "87dfad7dbf20b990cad89a83c05a0d76cd1c8d31cfa613b71c739e436d89be95",
+   "cases": 87,
+   "answered": 87,
+   "disagreements": 0,
+   "verifier": "revocationlist_verify.py"
+  },
+  {
+   "suite": "credential-reachability/v1",
+   "package": "0.39.0",
+   "dir": "vectors-credential-reachability",
+   "digest": "c965700e60eeed555cee2bec753af9020e93e7db065ba303494ddacd51e5d00b",
+   "cases": 58,
+   "answered": 58,
+   "disagreements": 0,
+   "verifier": "credreach_verify.py"
+  },
+  {
+   "suite": "assertion-grade/v1",
+   "package": "0.39.0",
+   "dir": "vectors-assertion-grade",
+   "digest": "57905bda97e20196bb66a6c5486fe7e372c5854be3829cae15298e8422449514",
+   "cases": 53,
+   "answered": 53,
+   "disagreements": 0,
+   "verifier": "assertion_verify.py"
+  },
+  {
+   "suite": "physical-completion/v1",
+   "package": "0.39.0",
+   "dir": "vectors-physical-completion",
+   "digest": "09939a5bf7c2752538c0452769c2135972dc3ab658e018f2b4fb1f2bc82876c2",
+   "cases": 48,
+   "answered": 48,
+   "disagreements": 0,
+   "verifier": "physical_verify.py"
+  },
+  {
+   "suite": "agent-identity-statement/v1",
+   "package": "0.39.0",
+   "dir": "vectors-agent-identity-statement",
+   "digest": "1bc7805288cff8b9a27a671cc8d425c54278e5b57aa2e146a756499cc9ad118b",
+   "cases": 46,
+   "answered": 46,
+   "disagreements": 0,
+   "verifier": "agentid_verify.py"
+  },
+  {
+   "suite": "oasf-record/v1",
+   "package": "0.39.0",
+   "dir": "vectors-oasf-record",
+   "digest": "1ec7eec314a2d98df13be892af77514a0854c4d633c073f9b02f6a39d57dd5e8",
+   "cases": 43,
+   "answered": 43,
+   "disagreements": 0,
+   "verifier": "oasf_verify.py"
+  },
+  {
+   "suite": "lifecycle-binding/v1",
+   "package": "0.39.0",
+   "dir": "vectors-lifecycle-binding",
+   "digest": "066433e09f4fb757bdca7387bb8f5248bdbc80f2165bf790776c8fbc7974efdb",
+   "cases": 42,
+   "answered": 42,
+   "disagreements": 0,
+   "verifier": "lifecyclebinding_verify.py"
+  },
+  {
+   "suite": "telemetry-evidence/v1",
+   "package": "0.39.0",
+   "dir": "vectors-telemetry-evidence",
+   "digest": "345b94589c79fa21f2a01c055c7e5da2f7d37137666cf345aa1661a4152eb50c",
+   "cases": 36,
+   "answered": 36,
+   "disagreements": 0,
+   "verifier": "telemetry_verify.py"
+  },
+  {
+   "suite": "refusal-reason-priority/v1",
+   "package": "0.39.0",
+   "dir": "vectors-refusal-reason-priority",
+   "digest": "372fe137c3ce46096ffa0f8d1348d907219189900669a5badee4578e0040ad65",
+   "cases": 33,
+   "answered": 33,
+   "disagreements": 0,
+   "verifier": "refusal_verify.py"
+  },
+  {
+   "suite": "ocsf-decision/v1",
+   "package": "0.39.0",
+   "dir": "vectors-ocsf-decision",
+   "digest": "f0ceef28cc6129acdc0028e3a02139d1604f89d0a2a1b13f1d198ae654b0bfcb",
+   "cases": 33,
+   "answered": 33,
+   "disagreements": 0,
+   "verifier": "ocsfverify.py"
+  },
+  {
+   "suite": "principal-action/v1",
+   "package": "0.39.0",
+   "dir": "vectors-principal-action",
+   "digest": "db30b58a7ca32c8b8c31135b4b09ed75d16c9c5c757562ba553b9eefbacf7225",
+   "cases": 33,
+   "answered": 33,
+   "disagreements": 0,
+   "verifier": "principal_verify.py"
+  },
+  {
+   "suite": "dns-aid-sig-binding/v1",
+   "package": "0.39.0",
+   "dir": "vectors-dns-aid-sig-v01",
+   "digest": "b85cffefc7f2aa9e37cf47b9422f3337198298558510c6425e23d1d4bb8ffd6b",
+   "cases": 33,
+   "answered": 33,
+   "disagreements": 0,
+   "verifier": "dnsverify.py"
+  },
+  {
+   "suite": "execution-billing-finality/v1",
+   "package": "0.39.0",
+   "dir": "vectors-execution-billing-finality",
+   "digest": "2d17ec29a8a81736b780aebd4a11e4cb1e306927078a9050d380fe1572360b4c",
+   "cases": 32,
+   "answered": 32,
+   "disagreements": 0,
+   "verifier": "billing_verify.py"
+  },
+  {
+   "suite": "actor-marker-survival/v1",
+   "package": "0.39.0",
+   "dir": "vectors-actor-marker-survival",
+   "digest": "3652a5f9d522dd944f2b225fac13c086704b2af1e7d6ce1e94d0795469d3d334",
+   "cases": 30,
+   "answered": 30,
+   "disagreements": 0,
+   "verifier": "actormarker_verify.py"
+  },
+  {
+   "suite": "status-receipt-binding/v1",
+   "package": "0.39.0",
+   "dir": "vectors-status-receipt-binding",
+   "digest": "94fa1607e2c3044a1d4c5c984a6ac2be6c8beef7ec3f09a33767e736539263d8",
+   "cases": 24,
+   "answered": 24,
+   "disagreements": 0,
+   "verifier": "statusreceipt_verify.py"
+  },
+  {
+   "suite": "synthetic-agent-registration-classification/v1",
+   "package": "0.39.0",
+   "dir": "vectors-agent-registration-classification",
+   "digest": "81e499ef59b0ad8b82679b59045ad5bc819696630ac53b419303f1f69dbb28af",
+   "cases": 24,
+   "answered": 24,
+   "disagreements": 0,
+   "verifier": "regclass_verify.py"
+  },
+  {
+   "suite": "agent-request-proof/v1",
+   "package": "0.39.0",
+   "dir": "vectors-agent-request-proof",
+   "digest": "0e7b5cf14e78a86af6ee68b38cdc788cd38aca135f1345e47f55d976d78738cd",
+   "cases": 22,
+   "answered": 22,
+   "disagreements": 0,
+   "verifier": "reqproof_verify.py"
+  },
+  {
+   "suite": "budget-lineage/v1",
+   "package": "0.39.0",
+   "dir": "vectors-budget-lineage",
+   "digest": "e9f39729e43f3200958350bd3bf2151ead073dabfccc03db37c72292887ac12e",
+   "cases": 21,
+   "answered": 21,
+   "disagreements": 0,
+   "verifier": "budgetlineage_verify.py"
+  },
+  {
+   "suite": "x402-payment-binding/v1",
+   "package": "0.39.0",
+   "dir": "vectors-x402-payment-binding",
+   "digest": "787d9edabc2f19a78a53fb7ca7368df78a8494524c1ae6462611309768c83de8",
+   "cases": 21,
+   "answered": 21,
+   "disagreements": 0,
+   "verifier": "x402bind_verify.py"
+  },
+  {
+   "suite": "delegation-chain/v1",
+   "package": "0.39.0",
+   "dir": "vectors-delegation-chain",
+   "digest": "25218b83bb9118b118ba505c5d251c09175cbabefa640caa9b4d9edace2c27f0",
+   "cases": 20,
+   "answered": 20,
+   "disagreements": 0,
+   "verifier": "delegationchain_verify.py"
+  },
+  {
+   "suite": "cbor-receipt-chain/v1",
+   "package": "0.39.0",
+   "dir": "vectors-cbor-receipt-chain",
+   "digest": "a2e52b0c14afab41ef76dd50d6417d5e3006859eb8d7fbbd484a473cb7d956de",
+   "cases": 18,
+   "answered": 18,
+   "disagreements": 0,
+   "verifier": "cborchain_verify.py"
+  },
+  {
+   "suite": "agent-principal-binding/v1",
+   "package": "0.39.0",
+   "dir": "vectors-principal-binding",
+   "digest": "1f703765f8f45fb634bd38530fad063c939e1223bb0e4d3fec7c9d8bcd8686d5",
+   "cases": 18,
+   "answered": 18,
+   "disagreements": 0,
+   "verifier": "principalbinding_verify.py"
+  },
+  {
+   "suite": "x402-evidence-join/v1",
+   "package": "0.39.0",
+   "dir": "vectors-x402-evidence-join",
+   "digest": "3a60948d4fe366c1919bc63f66d6f75b6a0a9a0da60878fd66ab163575a6ced4",
+   "cases": 17,
+   "answered": 17,
+   "disagreements": 0,
+   "verifier": "x402join_verify.py"
+  },
+  {
+   "suite": "web-bot-auth-key-directory-observation/v1",
+   "package": "0.39.0",
+   "dir": "vectors-key-directory-observation",
+   "digest": "5be11db5f049b597510a0bb9a00536937293e1664ceb0582b6b03c387cb9b398",
+   "cases": 17,
+   "answered": 17,
+   "disagreements": 0,
+   "verifier": "kdobs_verify.py"
+  },
+  {
+   "suite": "empty-interval-statement/v1",
+   "package": "0.39.0",
+   "dir": "vectors-empty-interval-statement",
+   "digest": "1fe67f2406e75a05a2df2bdf340521a306b90eaa865a8c8e7f17fb911b70e3cf",
+   "cases": 16,
+   "answered": 16,
+   "disagreements": 0,
+   "verifier": "eis_verify.py"
+  },
+  {
+   "suite": "control-decision-conformance",
+   "package": "0.39.0",
+   "dir": "vectors-acs-decision-record",
+   "digest": "3f4bf1ae704a35b247e2292a98d861cdc082ec8fac50d275efc43436bbbe419f",
+   "cases": 15,
+   "answered": 15,
+   "disagreements": 0,
+   "verifier": "acsdr_verify.py"
+  },
+  {
+   "suite": "key-revocation-list/v1",
+   "package": "0.39.0",
+   "dir": "vectors-key-revocation-list",
+   "digest": "f790ade490e286f1bb61af246d49a25caf58bbb90a0c56f5bbcb03b6ab46fe77",
+   "cases": 13,
+   "answered": 13,
+   "disagreements": 0,
+   "verifier": "keyrevocation_verify.py"
+  },
+  {
+   "suite": "ave-id-resolution/v1",
+   "package": "0.39.0",
+   "dir": "vectors-ave-id-resolution",
+   "digest": "5e3741be300ea425c4180ade6636531bd3b73361a7f4d3a99e9faef546c0c8fe",
+   "cases": 13,
+   "answered": 13,
+   "disagreements": 0,
+   "verifier": "aveidres_verify.py"
+  },
+  {
+   "suite": "htx-cases/v1",
+   "package": "0.39.0",
+   "dir": "vectors-htx-cases",
+   "digest": "95179ad520809e3d6a6288f3d9b4894c3d11b5cb19f416c36ebf9784f35539ee",
+   "cases": 12,
+   "answered": 12,
+   "disagreements": 0,
+   "verifier": "htxcases_verify.py"
+  },
+  {
+   "suite": "print-witness/v1",
+   "package": "0.39.0",
+   "dir": "vectors-print-witness",
+   "digest": "c4a4e7e9486da01099af900dedda951dcabffdde05c42ef0dd95c997bb073fd9",
+   "cases": 12,
+   "answered": 12,
+   "disagreements": 0,
+   "verifier": "printwitness_verify.py"
+  },
+  {
+   "suite": "mcp-authz-observation/v1",
+   "package": "0.39.0",
+   "dir": "vectors-mcp-authz",
+   "digest": "102cc531fa1b870d4004ada53ec35dc4bff5ce741b5cb7806358637094eac594",
+   "cases": 11,
+   "answered": 11,
+   "disagreements": 0,
+   "verifier": "mcpaz_verify.py"
+  },
+  {
+   "suite": "dns-aid-rrset/v1",
+   "package": "0.39.0",
+   "dir": "vectors-dns-aid-rrset-v01",
+   "digest": "e4b706b02bec52dd9b6059d707686658ea7a2c5a45ec1b0b82cd5f136c07b2f2",
+   "cases": 11,
+   "answered": 11,
+   "disagreements": 0,
+   "verifier": "dnsaid_rrset_verify.py"
+  },
+  {
+   "suite": "responsibility-escalation/v1",
+   "package": "0.39.0",
+   "dir": "vectors-responsibility-escalation",
+   "digest": "d8372db7e2425d6d86a33a175e894afb4c63f344ab70828c89bdcf9826f90686",
+   "cases": 9,
+   "answered": 9,
+   "disagreements": 0,
+   "verifier": "responsibilityescalation_verify.py"
+  },
+  {
+   "suite": "rsa-digestinfo/v1",
+   "package": "0.39.0",
+   "dir": "vectors-rsa-digestinfo",
+   "digest": "74ece9efabfaee28f046dc0cdc615195548df3eaaffc4e2e0fa2d1462c482bee",
+   "cases": 8,
+   "answered": 8,
+   "disagreements": 0,
+   "verifier": "rsa_digestinfo_verify.py"
+  }
+ ],
+ "members_answered": 4314,
+ "cases_in_package_old": 2963,
+ "cases_in_package_new": 1298
+}
