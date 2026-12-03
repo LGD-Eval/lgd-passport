@@ -65,3 +65,26 @@ python prove_cs54_cs55_contradiction.py
 ## 没变的部分
 
 外部复现仍然是 **0**。这是同操作者自跑，S9/G5 必须由无关系第三方出具。在有人拿这个包在外跑出回执之前，交接包保持 `PAUSED`。
+## Coverage update 2026-12-04 / 覆盖更新 2026-12-04
+
+The withdrawal above stands. What changed since: coverage of the readable set moved from 62 to **74 suites**, without touching a corpus file.
+
+**74 suites / 3,708 vectors / all answered / 1 disagreement / 73 clean suites.**
+
+The 12 added suites each read clean on their own `MANIFEST` contract — every vector answered, zero disagreement — so they are proven readings, not padding: `acs-decision-record`, `actor-marker-survival`, `budget-lineage`, `decision-record`, `delegation-chain`, `execution-billing-finality`, `ocsf-decision`, `physical-completion`, `refusal-reason-priority`, `rsa-digestinfo`, `telemetry-evidence`, `x402-payment-binding`.
+
+Still excluded on purpose: 21 suites whose derived spec disagrees (640 vectors; the usual cause is a verifier that reads `case.json` while the case ships `record.json`) and 3 whose MANIFEST lacks the key the runner needs. Their inclusion would raise the count without proving one more reading.
+
+Reproduction: release `v2026.12.04-outsider74` in this repository — `outsider74-kit-20261204.zip`, sha256 `98f16a224f0135e2078ef3d0f83bdc90f762f24d92824900b54fe61e7610ffb6`; unpack outside the authoring directory and run `run_suites_plus.py`. External reproduction remains **0**; the handoff stays `PAUSED` until an unrelated party files a receipt.
+
+---
+
+上面撤回结论不变。此后变化的是可读集合的覆盖：从 62 套到 **74 套**，未改动任何语料文件。
+
+**74 套 / 3,708 例 / 全部有回答 / 1 例分歧 / 73 套零分歧。**
+
+新增的 12 套都在各自 `MANIFEST` 契约下读到全答且零分歧，因此是"已证明的读数"而非凑数：`acs-decision-record`、`actor-marker-survival`、`budget-lineage`、`decision-record`、`delegation-chain`、`execution-billing-finality`、`ocsf-decision`、`physical-completion`、`refusal-reason-priority`、`rsa-digestinfo`、`telemetry-evidence`、`x402-payment-binding`。
+
+刻意排除：21 套派生 spec 仍有分歧（640 例，常见原因是验器读 `case.json` 而用例给的是 `record.json`），以及 3 套 MANIFEST 缺跑法所需键。把它们算进来只会抬高数字，不会多证明一条读数。
+
+复现：本仓 release `v2026.12.04-outsider74`——`outsider74-kit-20261204.zip`，sha256 `98f16a224f0135e2078ef3d0f83bdc90f762f24d92824900b54fe61e7610ffb6`；在作者目录之外解包，运行 `run_suites_plus.py`。外部复现仍为 **0**；在无关系第三方交回执之前，交接保持 `PAUSED`。
