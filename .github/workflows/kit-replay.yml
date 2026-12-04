@@ -15,7 +15,8 @@ permissions:
 
 env:
   KIT_TAG: v2026.12.04-interop-cose
-  KIT_ZIP: interop-kit-cose-r4.zip
+  KIT_ZIP: interop-kit-cose-r5.zip
+  KIT_ASSET_ID: "832330999"
   PINNED: agent-evidence-vectors==0.39.0
 
 jobs:
