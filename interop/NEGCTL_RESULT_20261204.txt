@@ -1,0 +1,11 @@
+subject-digest     expect subject-anchor-mismatch          python=ok     node=ok
+corpus-digest      expect corpus-anchor-mismatch           python=ok     node=ok
+no-policy          expect corpus-anchor-unpinned|scope-unp python=ok     node=ok
+sealed-signature   expect substrate-row-unattested         python=ok     node=ok
+sealed-absent      expect substrate-row-unattested         python=ok     node=ok
+result-flipped     expect result-not-accepted              python=ok     node=ok
+issuance-lag       expect issuance-lag-exceeded            python=ok     node=ok
+published-key      expect observation-key-published        python=ok     node=ok
+clean-row-artifact expect clean-row-unintercepted          python=ok     node=ok
+demanded-class     expect demanded-class-unassessed        python=ok     node=ok
+10 of 10 mutations caught in both languages (exact code sets)
