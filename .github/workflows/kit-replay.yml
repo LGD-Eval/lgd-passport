@@ -1,0 +1,94 @@
+name: replay the interop kit against frozen expectations
+
+# Any fork can run this. It downloads a pinned release asset, checks its own hashes,
+# scores three corpora with two implementations, and compares every number to
+# EXPECTATIONS_FROZEN.json, which was timestamped before any outside replay existed.
+# A red run here is a finding about the kit, not about your machine.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["kit-*"]
+
+permissions:
+  contents: read
+
+env:
+  KIT_TAG: v2026.12.04-interop-cose
+  KIT_ZIP: interop-kit-cose-r4.zip
+  PINNED: agent-evidence-vectors==0.39.0
+
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: fetch the kit
+        shell: bash
+        run: |
+          curl -sSL -o kit.zip \
+            "https://github.com/zhaoxinghua09-cell/lgd-passport/releases/download/${KIT_TAG}/${KIT_ZIP}"
+          python -c "import zipfile,sys; zipfile.ZipFile('kit.zip').extractall('.')"
+          ls interop-kit-cose
+
+      - name: install the pinned harness and readers' dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "${{ env.PINNED }}" -r interop-kit-cose/requirements.txt
+
+      - name: check the kit's own hashes
+        shell: bash
+        run: |
+          cd interop-kit-cose
+          sha256sum -c SHA256SUMS
+
+      - name: score the three corpus layers (posix)
+        if: runner.os != 'Windows'
+        shell: bash
+        env:
+          PY: python
+          CLI: agent-evidence-vectors
+        run: |
+          cd interop-kit-cose
+          bash run.sh
+
+      - name: score the three corpus layers (windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          PY: python
+          CLI: agent-evidence-vectors
+        run: |
+          cd interop-kit-cose
+          ./run.ps1
+
+      - name: compare every number to the frozen expectations
+        shell: bash
+        env:
+          PY: python
+          CLI: agent-evidence-vectors
+        run: |
+          cd interop-kit-cose
+          python verify_frozen.py --from-reports .
+
+      - name: keep the reports and the diff
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frozen-replay-${{ matrix.os }}
+          path: |
+            interop-kit-cose/out_*.json
+          if-no-files-found: warn
