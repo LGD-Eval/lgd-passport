@@ -1,0 +1,95 @@
+{
+  "_what": "Numbers a replay is held to. Frozen and published before any outside replay.",
+  "_honest_scope": "The freeze follows the author's own runs. It proves the numbers were not moved after publication; it does not prove they were unknown before the first run. Frozen-before-external-replay is the property this file does carry.",
+  "tool": {
+    "agent-evidence-vectors": "0.39.0",
+    "python": "3.12",
+    "node": "22"
+  },
+  "kit_files": {
+    "ADMISSION_READER_20261204.md": "e288c320dbcceae7a1878026f58caa323e361202fa90c5a08f0f0dcb34e52cee",
+    "COSE_CARRIAGE_READER_20261204.md": "96e233b341a69955de75b2f688f539fb9dff7795d61e50d87b08827b054ebc23",
+    "README.md": "d5332e6f02e14629c4a106a57ac7b469abf4fb08c2fdb67f04fcd4255ab8db07",
+    "REPLAY_INVITATION.md": "8ff2855c300a764a4ed6c3e567dca92c4fcaf076cdd5112bfc9c82db561c9c73",
+    "aee_admission_reader.mjs": "53ddf0a71ab39aad9d6f41d964fe3fda1fc6ca6870368136ec593a619207e10a",
+    "aee_admission_reader.py": "a8bf2d7018e06103d1e09c9b43c6fdbdbbc8ed843255fe5e369f01d96c7b5248",
+    "aee_rail_dispatch.py": "ea6fcc56b2396a94dc9448c1d795e12798a99234588498d3aa3bd0f7826c1d27",
+    "check_exp_direction.py": "7fa27f45cc2814487bdd12e3136547673ef13f7eea10171215ac89b7ff8840a2",
+    "freetsa_cacert.pem": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
+    "kit-replay.yml": "4a707e2d6a52879c3c8ed571ac9c20247014cae9131220530633763d9b29a668",
+    "matrix99_v2.csv": "d6ca96d9be73fa7bd9570713deb43a67205a88856d90fe60a2c1a276c6c8894e",
+    "requirements.txt": "12647352b074a080bc92bfd794105f644f7f6c4c625d6fc40bfaac49839479e9",
+    "run.ps1": "6281ceb2541a98d3fd4a45e3f1c14014f60e7b272fbfb68e002d206330e42f47",
+    "run.sh": "a018c9e99c4dbd695c7d1d8f8a5b9249182d9660fca1dd28c283d7c7f16ab399",
+    "scitt_cose_reader.py": "0ffa222e2cf07a8136e9448fa1d62264b414239ec7fce043870d75f27be7b2a5",
+    "verify_frozen.py": "fb01f810fdfe3e20afcf6f8773bbcc74363df13cfdf7aa5f88dd06d2f0bccaf7"
+  },
+  "suites": {
+    "vectors": {
+      "totals": {
+        "vectors": 288,
+        "pass": 288,
+        "fail": 0,
+        "conform": 288,
+        "reasonParityMismatch": 0,
+        "suiteRefusals": 0,
+        "notExercised": 0
+      },
+      "per_case_sha256": "8c655f08675b5f6d49b10e506b7976d294c4d982853cc05e0ff7058c55269a23",
+      "corpusDigest": "bf3e5befd71640757ff1b3f0af63507364b823b5e3f9059678f72f64a46e11c1",
+      "suiteRevision": 32
+    },
+    "vectors-scitt-cose": {
+      "totals": {
+        "vectors": 27,
+        "pass": 26,
+        "fail": 1,
+        "conform": 26,
+        "reasonParityMismatch": 0,
+        "suiteRefusals": 0,
+        "notExercised": 0
+      },
+      "per_case_sha256": "c206d7d3628b4a19a07d86c0e5776d4b32d55b111ecc8dd099cce80a23cd4f19",
+      "corpusDigest": "79d651d3e127ce9bb68d4bf782f86b4e79391962ddda37f131fba641ca0c20da",
+      "suiteRevision": null
+    },
+    "vectors-admission": {
+      "totals": {
+        "vectors": 22,
+        "pass": 22,
+        "fail": 0,
+        "conform": 22,
+        "reasonParityMismatch": 0,
+        "suiteRefusals": 0,
+        "notExercised": 0
+      },
+      "per_case_sha256": "785ba847b424a07bd1f81c4cf1636bbf2b469632f6c09666adbe879dda6b16b1",
+      "corpusDigest": null,
+      "suiteRevision": null
+    },
+    "vectors-admission-node": {
+      "totals": {
+        "vectors": 22,
+        "pass": 22,
+        "fail": 0,
+        "conform": 22,
+        "reasonParityMismatch": 0,
+        "suiteRefusals": 0,
+        "notExercised": 0
+      },
+      "per_case_sha256": "785ba847b424a07bd1f81c4cf1636bbf2b469632f6c09666adbe879dda6b16b1",
+      "corpusDigest": null,
+      "suiteRevision": null
+    }
+  },
+  "how_to_check": [
+    "unzip the release asset",
+    "bash run.sh   (or pwsh run.ps1)",
+    "python verify_frozen.py --from-reports ."
+  ],
+  "expected_failures": {
+    "vectors-scitt-cose": [
+      "vc1d2e16ca13eaeb3 -- the corpus declares statement-expired while exp sits +82800 s after verificationTime; filed as probityai/agent-evidence-vectors#821"
+    ]
+  }
+}
