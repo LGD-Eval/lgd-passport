@@ -1,0 +1,18 @@
+four-way differential, vectors-admission (22 members)
+languages: python 3.12 (aee_admission_reader.py), node 22 (aee_admission_reader.mjs),
+           go 1.23 (interop/aee_admission_reader.go), rust 1.100 (interop/rust/src/main.rs)
+fields compared per member: verdict, sorted policyCodes, result — taken from four harness reports
+members: 22 / 22 / 22 / 22
+differing members: 0
+harness per language: 22 vectors, 22 pass, 0 fail
+negative controls --strict (exact code sets): 10 of 10 mutations caught in every language
+
+cross-version note, stated so it is not mistaken for five results
+  agent-evidence-vectors 0.35.0, 0.36.3, 0.37.1, 0.38.0, 0.39.0 were each installed and the same
+  readers replayed against their own harness: 22/22 every time, per language.
+  BUT the corpus is not five corpora. Hashing every file in corpora/vectors-admission shows
+  0.37.1, 0.38.0 and 0.39.0 identical, and 0.35.0 and 0.36.3 differing in exactly one file:
+  README.md, where a shield badge URL and a repository link changed. Statements, policies and
+  MANIFEST are byte-identical across all five releases.
+  So this is one suite read five times, not five readings. It supports the claim that the readers
+  do not depend on the README's wording; it does not support any claim about new vectors.
