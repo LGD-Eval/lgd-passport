@@ -1,0 +1,8 @@
+three-way differential, vectors-admission (22 members)
+languages: python (aee_admission_reader.py), node (aee_admission_reader.mjs), go (aee_admission_reader.go, go1.23.0)
+fields compared per member: verdict, sorted policyCodes, result
+members: 22 / 22 / 22
+differing members: 0
+
+harness, each language: 22 vectors, 22 pass, 0 fail
+negative controls, --strict (exact code sets): 10 of 10 mutations caught in every language
