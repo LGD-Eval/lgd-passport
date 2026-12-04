@@ -1,12 +1,23 @@
 name: replay the interop kit against frozen expectations
 
 # Any fork can run this. It downloads a pinned release asset, checks its own hashes,
-# scores three corpora with two implementations, and compares every number to
-# EXPECTATIONS_FROZEN.json, which was timestamped before any outside replay existed.
-# A red run here is a finding about the kit, not about your machine.
+# scores three corpora with two implementations, compares every number to
+# EXPECTATIONS_FROZEN.json, and writes who.json — the receipt this repository asks
+# outsiders to paste back. A red run here is a finding about the kit, not about your machine.
+#
+# You do not need to write anything: the job summary of your own run carries the receipt.
 
 on:
   workflow_dispatch:
+    inputs:
+      relationship:
+        description: "How you relate to this repository (e.g. unrelated, reviewed-it, colleague)"
+        required: false
+        default: ""
+      note:
+        description: "One line about the conditions (optional)"
+        required: false
+        default: ""
   push:
     tags: ["kit-*"]
 
@@ -85,11 +96,31 @@ jobs:
           cd interop-kit-cose
           python verify_frozen.py --from-reports .
 
-      - name: keep the reports and the diff
+      - name: write the receipt (who.json) into this run's summary
+        if: always()
+        shell: bash
+        env:
+          RELATIONSHIP: ${{ inputs.relationship }}
+          NOTE: ${{ inputs.note }}
+        run: |
+          cd interop-kit-cose
+          python receipt.py \
+            --relationship "${RELATIONSHIP:-unspecified}" \
+            --note "${NOTE:-run from a fork of this repository on GitHub Actions}" || true
+          {
+            echo '## who.json'
+            echo ''
+            echo '```json'
+            cat who.json 2>/dev/null || echo '{"error":"receipt.py wrote nothing"}'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: keep the reports, the diff and the receipt
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: frozen-replay-${{ matrix.os }}
           path: |
             interop-kit-cose/out_*.json
+            interop-kit-cose/who.json
           if-no-files-found: warn
