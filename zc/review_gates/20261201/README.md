@@ -2,7 +2,7 @@
 
 > **RETRACTED 2026-12-04: the "99 suites / 4,261 vectors / 0 disagreements" reading below is withdrawn.**
 > The package ships 98 suite directories and the published runner covers 62; the only reproducible reading is **62 suites / 3,249 vectors / 1 disagreement** (a corpus contradiction between CS54 and CS55).
-> See `CORRECTION_20261204_RETRACT_99.md` and `RUN_62SPECS_20261204_v7.json`.
+> See `CORRECTION_20261204_RETRACT_99.md`; the suite table it rests on is `SUITES_99_20261203.json` and the cross-host re-run is `CROSSHOST_62_20261203.md`. (The per-run receipt for the 62-spec pass was never committed, so it is not cited here.)
 > **New here?** Open `START_HERE.md` first — three tracks to check this yourself in about 15 minutes, no network needed.
 
 This directory turns "the basic requirements for taking part in an international standards body" into **gates that can be judged as failing**. Each of the nine requirements maps to one or more of G1–G12; each gate has a machine criterion (missing evidence = red), and the gate checker carries its own poisoned samples so that a checker that always passes gets caught.
