@@ -1,0 +1,13 @@
+[package]
+name = "aee_admission_reader"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde_json = "1"
+ed25519-dalek = "2"
+base64 = "0.22"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
